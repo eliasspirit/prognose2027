@@ -1,1246 +1,1029 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
+<meta name="theme-color" content="#080b19">
 <title>ELIAS SPIRIT – Prognosen 2027</title>
 
 <style>
 :root {
-    --gold: #d9b66f;
-    --gold-light: #f5dda4;
-    --dark: #080b18;
-    --panel: rgba(17, 22, 42, .88);
-    --muted: #b7b9c8;
+  --gold: #e8c77b;
+  --gold2: #fff0bd;
+  --dark: #080b19;
+  --panel: rgba(15, 21, 43, .88);
+  --muted: #b9bfd0;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-    margin: 0;
-    color: #f5f1e8;
-    background:
-        radial-gradient(ellipse at 50% 0%, #263052 0%, transparent 48%),
-        radial-gradient(circle at 90% 60%, #29203d 0%, transparent 35%),
-        var(--dark);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.8;
+  margin: 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #28345e 0%, transparent 42%),
+    radial-gradient(circle at 10% 45%, #19254b 0%, transparent 30%),
+    radial-gradient(circle at 90% 70%, #251d43 0%, transparent 32%),
+    #070a16;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
 }
-button, input { font: inherit; }
+body::before {
+  content: "✦       ·        ✧       ✦       ·        ✧       ·       ✦";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  color: rgba(255,230,170,.25);
+  font-size: 30px;
+  letter-spacing: 30px;
+  line-height: 100px;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff55 1px, transparent 2px),
+    radial-gradient(circle at 75% 30%, #e8c77b88 1px, transparent 2px),
+    radial-gradient(circle at 40% 75%, #ffffff66 1px, transparent 2px);
+  background-size: 170px 150px, 230px 190px, 190px 210px;
+}
+button, input, select { font: inherit; }
 button { cursor: pointer; }
+.hidden { display: none !important; }
+.container { width: min(1120px, 92%); margin: auto; }
 header {
-    position: relative;
-    text-align: center;
-    padding: 45px 18px 30px;
-    border-bottom: 1px solid rgba(217,182,111,.25);
-    overflow: hidden;
+  padding: 22px 0;
+  border-bottom: 1px solid #e8c77b40;
+  background: #070a16c9;
+  position: relative;
+  z-index: 3;
 }
-header:before {
-    content: "✦";
-    position: absolute;
-    font-size: 210px;
-    color: rgba(217,182,111,.06);
-    left: calc(50% - 105px);
-    top: -90px;
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
 .brand {
-    position: relative;
-    color: var(--gold-light);
-    letter-spacing: 6px;
-    font-family: Arial, sans-serif;
-    font-size: clamp(24px, 5vw, 42px);
-    font-weight: bold;
+  color: var(--gold2);
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: 5px;
+  font-weight: bold;
+  text-shadow: 0 0 22px #e8c77b66;
 }
-.tagline {
-    color: var(--muted);
-    letter-spacing: 2px;
-    font-size: 13px;
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #fff;
+  text-align: center;
+  margin-top: 5px;
 }
-.gold { color: var(--gold-light); }
-.container { width: min(1080px, 92%); margin: auto; }
+.language-button, .outline-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold2);
+  border-radius: 30px;
+  padding: 10px 17px;
+}
+.language-button:hover, .outline-button:hover {
+  background: #e8c77b20;
+}
+.hero {
+  text-align: center;
+  padding: 65px 15px 40px;
+  position: relative;
+}
+.planet {
+  width: min(300px, 65vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  background:
+    radial-gradient(circle at 32% 28%, #fff4c4 0%, #cba45b 9%, #6c5680 28%, #28365e 55%, #10172d 75%);
+  box-shadow: 0 0 50px #cba45b55, 0 0 130px #596cb555;
+  position: relative;
+}
+.planet::after {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 22%;
+  border: 2px solid #e8c77b99;
+  border-radius: 50%;
+  top: 42%;
+  left: -25%;
+  transform: rotate(-17deg);
+  box-shadow: 0 0 20px #e8c77b66;
+}
+.hero h1 {
+  font-size: clamp(32px, 6vw, 60px);
+  color: var(--gold2);
+  margin: 12px 0;
+}
+.hero p {
+  color: #d7dbea;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 720px;
+  margin: 12px auto;
+}
+.gold { color: var(--gold2); }
 .panel {
-    background: var(--panel);
-    border: 1px solid rgba(217,182,111,.28);
-    border-radius: 18px;
-    padding: 25px;
-    margin: 22px auto;
-    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+  background: var(--panel);
+  border: 1px solid #e8c77b55;
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 38px);
+  box-shadow: 0 15px 60px #0007;
+  backdrop-filter: blur(12px);
+  margin: 25px auto;
 }
-h1, h2, h3 { color: var(--gold-light); line-height: 1.35; }
-h1 { font-size: clamp(28px, 5vw, 46px); }
-h2 { font-size: clamp(23px, 4vw, 32px); }
-h3 { font-size: 22px; }
-p { margin: 10px 0 16px; }
-.muted { color: var(--muted); }
-button, .link-button {
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    padding: 11px 22px;
-    background: linear-gradient(135deg, #f1d79c, #b88d48);
-    color: #171321;
-    font-weight: bold;
-    text-decoration: none;
-    display: inline-block;
+.panel h2 {
+  color: var(--gold2);
+  text-align: center;
+  font-size: clamp(24px, 4vw, 34px);
+  margin-top: 0;
 }
-button:hover, .link-button:hover { filter: brightness(1.12); }
-input {
-    background: #10152a;
-    color: white;
-    border: 1px solid rgba(217,182,111,.5);
-    border-radius: 10px;
-    padding: 12px;
+.panel p { line-height: 1.8; color: #e1e4ee; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 25px 0;
 }
-input:focus { outline: 2px solid var(--gold); }
-.hidden { display: none !important; }
+.field label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--gold2);
+}
+.field input, .field select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #bca56c;
+  background: #0a1024;
+  color: white;
+  font-size: 17px;
+}
+.primary-button {
+  display: inline-block;
+  background: linear-gradient(120deg, #a77c37, #f3d996, #a77c37);
+  color: #171323;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 8px;
+  box-shadow: 0 0 24px #e8c77b33;
+}
+.primary-button:hover { filter: brightness(1.12); }
 .center { text-align: center; }
-.language-bar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 15px;
-}
-.language-bar button {
-    background: transparent;
-    color: var(--gold-light);
-}
-.language-bar button.active {
-    background: var(--gold);
-    color: #171321;
-}
 .progress {
-    width: 100%;
-    height: 8px;
-    background: #292d40;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 20px 0;
+  height: 9px;
+  background: #252d48;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 25px 0;
 }
-.progress-inner {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #a77a37, #f6dfa6);
-    transition: width .2s linear;
+.progress > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #a77c37, #fff0bd);
+  transition: width .15s linear;
 }
 .countdown {
-    font-size: 42px;
-    color: var(--gold-light);
-    font-family: Arial, sans-serif;
+  color: var(--gold2);
+  font-size: 48px;
+  font-weight: bold;
 }
 .zodiac {
-    font-size: 45px;
-    color: var(--gold-light);
-}
-.navigation {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 9px;
-    margin: 25px auto;
-}
-.navigation a {
-    color: var(--gold-light);
-    border: 1px solid rgba(217,182,111,.35);
-    border-radius: 22px;
-    padding: 7px 13px;
-    text-decoration: none;
-    font-size: 14px;
-}
-.navigation a:hover { background: rgba(217,182,111,.15); }
-.forecast-card {
-    background: linear-gradient(145deg, rgba(28,34,59,.96), rgba(13,17,34,.96));
-    border: 1px solid rgba(217,182,111,.3);
-    border-radius: 17px;
-    padding: 22px;
-    margin: 18px 0;
-}
-.country-title {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid rgba(217,182,111,.25);
-    padding-bottom: 12px;
-}
-.flag { font-size: 36px; }
-.symbols { color: var(--gold-light); letter-spacing: 5px; }
-.arabic {
-    direction: rtl;
-    text-align: right;
-    font-family: Tahoma, Arial, sans-serif;
-    line-height: 2.1;
-}
-.arabic .country-title { flex-direction: row; }
-.arabic .symbols { letter-spacing: 2px; }
-.category {
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-footer {
-    text-align: center;
-    padding: 40px 15px;
-    color: var(--muted);
-    border-top: 1px solid rgba(217,182,111,.2);
+  color: var(--gold2);
+  font-size: 23px;
+  margin: 15px 0;
 }
 .socials {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
 }
 .socials a {
-    color: var(--gold-light);
-    text-decoration: none;
-    border: 1px solid rgba(217,182,111,.4);
-    padding: 8px 17px;
-    border-radius: 25px;
+  color: var(--gold2);
+  text-decoration: none;
+  border: 1px solid #e8c77b77;
+  border-radius: 25px;
+  padding: 10px 17px;
 }
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 25px auto;
+}
+nav a {
+  color: var(--gold2);
+  text-decoration: none;
+  border: 1px solid #e8c77b55;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+nav a:hover { background: #e8c77b20; }
+.section-title {
+  color: var(--gold2);
+  font-size: clamp(27px, 5vw, 42px);
+  text-align: center;
+  margin: 55px 0 10px;
+}
+.section-subtitle {
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+.forecast-card {
+  background: linear-gradient(145deg, #121b37f2, #0b1022f2);
+  border: 1px solid #d5b66c66;
+  border-radius: 18px;
+  margin: 18px 0;
+  padding: 24px;
+  box-shadow: 0 12px 35px #0005;
+  scroll-margin-top: 20px;
+}
+.forecast-card h3 {
+  color: var(--gold2);
+  font-size: 25px;
+  margin: 0 0 14px;
+}
+.flag { font-size: 30px; margin-right: 9px; }
+.forecast-card p {
+  line-height: 1.9;
+  color: #e0e5f1;
+  white-space: pre-line;
+}
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.audio-controls button {
+  color: var(--gold2);
+  background: #202b4a;
+  border: 1px solid #d5b66c88;
+  padding: 9px 14px;
+  border-radius: 20px;
+}
+.audio-controls button:hover { background: #354365; }
+footer {
+  text-align: center;
+  color: #aeb6ca;
+  padding: 45px 15px;
+  border-top: 1px solid #e8c77b33;
+  margin-top: 60px;
+}
+.rtl { direction: rtl; text-align: right; }
+.rtl .brand small { text-align: center; }
+.rtl .flag { margin-right: 0; margin-left: 9px; }
+.rtl .forecast-card p { text-align: right; }
+.rtl .field label { text-align: right; }
 @media(max-width:600px) {
-    .panel { padding: 18px; }
-    header { padding-top: 32px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; }
+  .hero { padding-top: 35px; }
+  .forecast-card { padding: 18px; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="brand">ELIAS SPIRIT</div>
-    <div class="tagline" data-de="EIN BLICK AUF DAS, WAS KOMMEN KÖNNTE" data-ar="نظرة على ما قد تحمله الايام القادمة">
-        EIN BLICK AUF DAS, WAS KOMMEN KÖNNTE
-    </div>
-    <div class="language-bar">
-        <button id="deButton" class="active" onclick="setLanguage('de')">Deutsch</button>
-        <button id="arButton" onclick="setLanguage('ar')">العربية</button>
-    </div>
+  <div class="container header-inner">
+    <div class="brand">ELIAS SPIRIT<small id="brandSub">PROGNOSEN · 2027</small></div>
+    <button class="language-button" id="languageToggle" type="button">العربية</button>
+  </div>
 </header>
 
 <main class="container">
+  <section class="hero">
+    <div class="planet" aria-hidden="true"></div>
+    <h1 id="heroTitle">Ein Blick hinter den Horizont</h1>
+    <p id="heroText">ELIAS SPIRIT hat seine Prognosen für das Jahr 2027 vorbereitet. Nimm dir einen Augenblick Zeit und entdecke die Themen und Länder, die dich interessieren.</p>
+  </section>
 
-<!-- ALTERSPRÜFUNG -->
-<section id="ageGate" class="panel center">
-    <div class="gold" style="font-size:42px">✧</div>
-    <h1 data-de="Manches liegt noch hinter dem Horizont." data-ar="في اشياء بعدها مخباية ورا الافق">
-        Manches liegt noch hinter dem Horizont.
-    </h1>
-    <p data-de="Willkommen bei ELIAS SPIRIT. Gib bitte dein Geburtsdatum ein, um fortzufahren."
-       data-ar="اهلا وسهلا فيك مع الياس سبيريت. حط تاريخ ميلادك حتى تقدر تكمل.">
-       Willkommen bei ELIAS SPIRIT. Gib bitte dein Geburtsdatum ein, um fortzufahren.
-    </p>
-    <p class="muted" data-de="Diese Prognoseseite ist für Besucher ab 18 Jahren bestimmt."
-       data-ar="هالصفحة مخصصة للزوار اللي عمرهم 18 سنة وفوق.">
-       Diese Prognoseseite ist für Besucher ab 18 Jahren bestimmt.
-    </p>
-    <p>
-        <label id="birthLabel" for="birthDate">Dein Geburtsdatum</label><br><br>
-        <input type="date" id="birthDate">
-    </p>
-    <button onclick="checkAge()" id="ageButton">Geburtsdatum bestätigen</button>
-    <p id="ageError" class="gold"></p>
-    <div id="ageProgress" class="hidden">
-        <p id="checkingText">Dein Alter wird überprüft ...</p>
-        <div class="progress"><div class="progress-inner" id="ageProgressInner"></div></div>
-        <p id="ageResult"></p>
+  <section id="ageSection" class="panel">
+    <h2 id="ageTitle">Willkommen bei ELIAS SPIRIT</h2>
+    <p class="center" id="ageDescription">Bitte gib dein Geburtsdatum ein. Die Prognoseseite ist für Besucher ab 18 Jahren vorgesehen.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label id="dayLabel" for="birthDay">Geburtstag</label>
+        <select id="birthDay"><option value="">Tag auswählen</option></select>
+      </div>
+      <div class="field">
+        <label id="monthLabel" for="birthMonth">Geburtsmonat</label>
+        <select id="birthMonth"><option value="">Monat auswählen</option></select>
+      </div>
+      <div class="field">
+        <label id="yearLabel" for="birthYear">Geburtsjahr</label>
+        <input id="birthYear" type="number" min="1900" max="2026" placeholder="z. B. 1990">
+      </div>
     </div>
-</section>
-
-<!-- WARTEBEREICH -->
-<section id="waiting" class="hidden">
-    <div class="panel center">
-        <div class="gold" style="font-size:50px">🌍 ✦ 🌙</div>
-        <h1 data-de="Dein Blick auf 2027 beginnt gleich."
-            data-ar="رح تبلش رحلتك مع توقعات 2027 بعد شوي">
-            Dein Blick auf 2027 beginnt gleich.
-        </h1>
-        <p id="waitingMessage">
-            ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen.
-            Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!
-        </p>
-        <div class="countdown" id="countdown">30</div>
-        <div class="progress"><div class="progress-inner" id="waitProgress"></div></div>
-        <p class="muted" data-de="Du kannst selbst entscheiden, ob du warten möchtest."
-           data-ar="انت حر اذا بدك تنطر. ما حدا مجبورك تضل.">
-           Du kannst selbst entscheiden, ob du warten möchtest.
-        </p>
+    <div class="center">
+      <button class="primary-button" id="checkAge" type="button">Geburtsdatum bestätigen</button>
     </div>
+    <p class="center" id="ageError" role="alert"></p>
+  </section>
 
-    <div class="panel center">
-        <div class="zodiac" id="waitZodiac">✦</div>
-        <h2 id="zodiacTitle">Dein Sternzeichen</h2>
-        <p id="zodiacForecast"></p>
-        <p class="muted" data-de="ELIAS SPIRIT wird auch einen ausführlichen Ausblick für alle Sternzeichen veröffentlichen."
-           data-ar="الياس سبيريت رح ينشر كمان توقعات مفصلة لكل الابراج.">
-           ELIAS SPIRIT wird auch einen ausführlichen Ausblick für alle Sternzeichen veröffentlichen.
-        </p>
+  <section id="checkingSection" class="panel hidden center" aria-live="polite">
+    <h2 id="checkingTitle">ELIAS SPIRIT prüft deine Altersangabe</h2>
+    <p id="checkingText">Einen kleinen Augenblick bitte. Die Prüfung wird durchgeführt.</p>
+    <div class="progress"><div id="checkingProgress"></div></div>
+    <p id="checkingStatus">Deine Angaben werden geprüft …</p>
+  </section>
+
+  <section id="waitingSection" class="panel hidden center" aria-live="polite">
+    <h2 id="waitingTitle">ELIAS SPIRIT hat deine Prognosen vorbereitet</h2>
+    <p id="waitingMessage">ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen. Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!</p>
+    <div class="countdown" id="countdown">30</div>
+    <p id="waitingSmall">Du kannst warten oder die Prognosen direkt öffnen.</p>
+    <div class="progress"><div id="waitingProgress"></div></div>
+    <div class="zodiac" id="zodiacResult"></div>
+    <p id="zodiacForecast"></p>
+    <p id="fullZodiacNote">ELIAS SPIRIT bereitet weitere ausführliche Prognosen für alle Sternzeichen vor.</p>
+    <div class="socials">
+      <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook · ELIAS SPIRIT</a>
+      <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok · ELIAS SPIRIT</a>
     </div>
+    <button class="primary-button" id="openNow" type="button">Prognosen jetzt ansehen</button>
+  </section>
 
-    <div class="panel center">
-        <h2 data-de="Bleib mit ELIAS SPIRIT verbunden"
-            data-ar="خليك على تواصل مع الياس سبيريت">
-            Bleib mit ELIAS SPIRIT verbunden
-        </h2>
-        <p data-de="Folge Elias auf Facebook und TikTok, um neue Veröffentlichungen nicht zu verpassen."
-           data-ar="تابع الياس على فيسبوك وتيك توك حتى يوصلك كل جديد.">
-           Folge Elias auf Facebook und TikTok, um neue Veröffentlichungen nicht zu verpassen.
-        </p>
-        <div class="socials">
-            <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
-        </div>
+  <section id="forecastPage" class="hidden">
+    <div class="hero">
+      <h1 id="forecastHeading">Die Prognosen von ELIAS SPIRIT – 2027</h1>
+      <p id="forecastIntro">Wähle ein Land oder ein Thema. Du kannst jeden Abschnitt lesen oder dir von deinem Gerät vorlesen lassen.</p>
     </div>
-</section>
-
-<!-- PROGNOSEN -->
-<section id="forecasts" class="hidden">
-
-    <div class="panel center">
-        <div class="gold" style="font-size:45px">✧ 🌍 ✧</div>
-        <h1 data-de="Die Prognosen für 2027"
-            data-ar="توقعات سنة 2027">
-            Die Prognosen für 2027
-        </h1>
-        <p data-de="Gedanken, Eindrücke und persönliche Vorhersagen von ELIAS SPIRIT."
-           data-ar="افكار وانطباعات وتوقعات شخصية من الياس سبيريت.">
-           Gedanken, Eindrücke und persönliche Vorhersagen von ELIAS SPIRIT.
-        </p>
-        <p class="muted" data-de="Was kommt, zeigt die Zeit. Am Ende liegt alles in Gottes Hand und im Schicksal."
-           data-ar="الايام هي اللي بتكشف شو جايي، وبالاخر كل شي بايد الله والقدر.">
-           Was kommt, zeigt die Zeit. Am Ende liegt alles in Gottes Hand und im Schicksal.
-        </p>
-    </div>
-
-    <nav class="navigation">
-        <a href="#world">🌍 Welt</a>
-        <a href="#lebanon">🇱🇧 Libanon</a>
-        <a href="#syria">🇸🇾 Syrien</a>
-        <a href="#iraq">🇮🇶 Irak</a>
-        <a href="#kuwait">🇰🇼 Kuwait</a>
-        <a href="#nature">🌦️ Natur</a>
-        <a href="#technology">💻 Technologie</a>
-        <a href="#travel">✈️ Reisen</a>
-        <a href="#people">🎭 Menschen</a>
-    </nav>
-
-    <!-- WELT -->
-    <section id="world" class="panel">
-        <div class="category">🌍 WORLD FORECASTS · 2027</div>
-        <h2 data-de="Die Welt im Jahr 2027" data-ar="العالم بسنة 2027">Die Welt im Jahr 2027</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🌍</span>
-                <h3 data-de="Weltweite Entwicklungen" data-ar="تطورات عالمية">Weltweite Entwicklungen</h3>
-                <span class="symbols">🌐 🏛️ ⚖️</span>
-            </div>
-            <div class="de-text">
-                <p>2027 könnte ein Jahr mit vielen politischen Veränderungen und überraschenden Entscheidungen werden. In verschiedenen Teilen der Welt könnten Regierungen unter Druck geraten. Politische Gespräche, neue Bündnisse und schwierige Verhandlungen könnten die internationale Lage prägen.</p>
-                <p>Die Beziehungen zwischen den großen Mächten bleiben ein wichtiges Thema. Besonders die Spannungen zwischen den USA, China, Russland und europäischen Staaten könnten immer wieder für neue Diskussionen sorgen. Entscheidungen einzelner Staatsführer könnten Auswirkungen auf Handel, Sicherheit und internationale Beziehungen haben.</p>
-                <p>Auch die wirtschaftliche Lage könnte viele Menschen beschäftigen. Preise, Energieversorgung, Lebensmittel und die Entwicklung der Finanzmärkte könnten im Mittelpunkt stehen. In mehreren Ländern könnten Bürger mehr Unterstützung und Veränderungen verlangen.</p>
-                <p>2027 könnte außerdem ein Jahr sein, in dem technologische Entwicklungen den Alltag noch stärker verändern. Künstliche Intelligenz, digitale Dienstleistungen und neue Formen der Kommunikation werden voraussichtlich eine größere Rolle spielen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>سنة 2027 ممكن تحمل معها تغييرات سياسية وقرارات مفاجئة بمناطق مختلفة من العالم. في حكومات ممكن تواجه ضغوط كبيرة، وممكن نشوف مفاوضات وتحالفات جديدة ونقاشات صعبة بين الدول.</p>
-                <p>العلاقات بين الدول الكبرى رح تضل من اهم الملفات. التوتر بين الولايات المتحدة والصين وروسيا وبعض الدول الاوروبية ممكن يرجع يطلع على الواجهة بسبب قرارات سياسية واقتصادية.</p>
-                <p>الوضع الاقتصادي كمان رح يشغل بال ناس كتير. اسعار المواد الغذائية والطاقة والاسواق المالية ممكن تكون من المواضيع الاساسية، وفي دول ممكن يرتفع فيها صوت الناس للمطالبة بتحسين المعيشة وتغييرات سياسية.</p>
-                <p>كمان التكنولوجيا والذكاء الاصطناعي والخدمات الرقمية ممكن يصير الهم حضور اكبر بحياة الناس اليومية.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇺🇸</span>
-                <h3>USA – Vereinigte Staaten</h3>
-                <span class="symbols">🏛️ 💵 🌐</span>
-            </div>
-            <div class="de-text">
-                <p>Die politische Lage in den Vereinigten Staaten könnte weiterhin stark von Diskussionen über Regierung, Wirtschaft und internationale Beziehungen geprägt sein. Entscheidungen der politischen Führung könnten im In- und Ausland für unterschiedliche Reaktionen sorgen.</p>
-                <p>Die wirtschaftliche Entwicklung, die Lage der Bevölkerung und die Diskussion über Preise und Arbeitsplätze könnten wichtige Themen bleiben. Auch die Beziehungen zu China, Europa und dem Nahen Osten könnten neue Wendungen nehmen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الوضع السياسي بالولايات المتحدة ممكن يضل مليان نقاشات وخلافات حول الحكومة والاقتصاد والعلاقات الخارجية. قرارات القيادة الاميركية ممكن تعمل ردود فعل مختلفة داخل البلاد وخارجها.</p>
-                <p>الاقتصاد والاسعار وفرص العمل رح يضلوا من اهم المواضيع عند الناس. والعلاقات مع الصين واوروبا والشرق الاوسط ممكن تشهد تطورات جديدة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇷🇺</span>
-                <h3>Russland</h3>
-                <span class="symbols">🏛️ 🌐 ⚖️</span>
-            </div>
-            <div class="de-text">
-                <p>Russland könnte auch 2027 eine wichtige Rolle in internationalen Verhandlungen und politischen Auseinandersetzungen spielen. Die Beziehungen zu europäischen Staaten und den USA könnten schwierig bleiben. Wirtschaftliche Fragen und internationale Sanktionen könnten weiterhin Einfluss auf die Entwicklung des Landes haben.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>روسيا ممكن تضل الها دور اساسي بالمفاوضات والملفات السياسية الدولية. العلاقة مع اوروبا والولايات المتحدة ممكن تضل صعبة، والاقتصاد والعقوبات والعلاقات التجارية رح يكون الها تأثير على المرحلة الجاية.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇺🇦</span>
-                <h3>Ukraine</h3>
-                <span class="symbols">🕊️ 🏛️ 🌍</span>
-            </div>
-            <div class="de-text">
-                <p>Die Zukunft der Ukraine könnte weiterhin von politischen Gesprächen, internationalen Unterstützungsfragen und schwierigen Entscheidungen geprägt sein. Die Bevölkerung wird sich besonders nach Sicherheit, Stabilität und einem normalen Alltag sehnen. Internationale Bemühungen um eine politische Lösung könnten immer wieder neue Aufmerksamkeit erhalten.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>اوكرانيا ممكن تضل بواجهة الاحداث بسبب المفاوضات والدعم الدولي والقرارات السياسية الصعبة. الناس رح يضلوا بحاجة للامان والاستقرار والرجوع لحياة طبيعية، وممكن نشوف تحركات ومبادرات سياسية جديدة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇨🇳</span>
-                <h3>China und Taiwan</h3>
-                <span class="symbols">🌏 🏛️ 💻</span>
-            </div>
-            <div class="de-text">
-                <p>Die Beziehungen zwischen China und Taiwan könnten ein sensibles internationales Thema bleiben. Politische Erklärungen und diplomatische Reaktionen könnten die Lage beeinflussen. Gleichzeitig wird die wirtschaftliche Bedeutung der Region, besonders für Technologie und Handel, weiterhin groß sein.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>العلاقة بين الصين وتايوان ممكن تضل من الملفات الحساسة بالعالم. التصريحات السياسية والردود الدبلوماسية ممكن تأثر على الوضع، خصوصا ان المنطقة الها اهمية كبيرة بالتجارة والتكنولوجيا.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇫🇷</span>
-                <h3>Frankreich</h3>
-                <span class="symbols">🏛️ 🗳️ 🇪🇺</span>
-            </div>
-            <div class="de-text">
-                <p>In Frankreich könnten politische Diskussionen und gesellschaftliche Forderungen wieder stärker in den Vordergrund rücken. Fragen zu Lebenshaltungskosten, Einwanderung, Sicherheit und staatlichen Entscheidungen könnten die öffentliche Debatte bestimmen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>فرنسا ممكن تشهد نقاشات سياسية واجتماعية قوية. غلاء المعيشة والهجرة والامن وقرارات الحكومة ممكن يكونوا من اهم المواضيع، وممكن نشوف تحركات ومطالب شعبية جديدة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇩🇪</span>
-                <h3>Deutschland</h3>
-                <span class="symbols">🏛️ 💶 🚆</span>
-            </div>
-            <div class="de-text">
-                <p>Deutschland könnte 2027 vor wichtigen politischen und wirtschaftlichen Entscheidungen stehen. Die Themen Arbeitsplätze, Energie, Industrie, Migration und innere Sicherheit könnten weiterhin eine große Rolle spielen. Auch die Stimmung in der Bevölkerung und das Vertrauen in politische Entscheidungen könnten sich verändern.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>المانيا ممكن تكون قدام قرارات سياسية واقتصادية مهمة. فرص العمل والطاقة والصناعة والهجرة والامن الداخلي رح يضلوا من الملفات الاساسية. كمان ممكن تتغير مواقف الناس تجاه بعض القرارات الحكومية.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇬🇧</span>
-                <h3>Großbritannien</h3>
-                <span class="symbols">🏛️ 💷 🌧️</span>
-            </div>
-            <div class="de-text">
-                <p>In Großbritannien könnten wirtschaftliche Herausforderungen und innenpolitische Diskussionen an Bedeutung gewinnen. Fragen zu öffentlichen Dienstleistungen, Lebenshaltungskosten und der Zukunft der Beziehungen zu Europa könnten erneut aufkommen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>بريطانيا ممكن تواجه نقاشات اقتصادية وسياسية جديدة. الخدمات العامة وغلاء المعيشة والعلاقة مع اوروبا ممكن يرجعوا يكونوا من المواضيع المهمة خلال السنة.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- LIBANON -->
-    <section id="lebanon" class="panel">
-        <div class="category">🇱🇧 LEBANON · 2027</div>
-        <h2>🇱🇧 Libanon 2027</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Politik und Regierung" data-ar="السياسة والحكومة">Politik und Regierung</h3>
-                <span class="symbols">🏛️ 🗳️ ⚖️</span>
-            </div>
-            <div class="de-text">
-                <p>Der Libanon könnte 2027 erneut vor schwierigen politischen Entscheidungen stehen. Die Regierungsarbeit, die Beziehungen zwischen den politischen Kräften und die Frage nach Reformen könnten immer wieder für Diskussionen sorgen.</p>
-                <p>Die Bevölkerung könnte stärker auf konkrete Ergebnisse drängen. Besonders wirtschaftliche Verbesserungen, staatliche Dienstleistungen und die Bekämpfung von Korruption könnten zu zentralen Forderungen werden. Politische Spannungen könnten sich in öffentlichen Debatten und Protesten zeigen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>لبنان بسنة 2027 ممكن يكون قدام قرارات سياسية صعبة. عمل الحكومة والعلاقة بين القوى السياسية وموضوع الاصلاحات رح يضلوا من الملفات الاساسية.</p>
-                <p>الناس ممكن تطالب بنتائج فعلية وتحسينات واضحة. الوضع الاقتصادي والخدمات ومكافحة الفساد ممكن يكونوا من اهم المطالب، وممكن نشوف تحركات واعتراضات شعبية بسبب الاوضاع.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Der Süden und die Grenzregion" data-ar="الجنوب والحدود">Der Süden und die Grenzregion</h3>
-                <span class="symbols">🕊️ 🏘️ 🌐</span>
-            </div>
-            <div class="de-text">
-                <p>Die Lage im Süden könnte weiterhin von Sicherheitsfragen und diplomatischen Bemühungen beeinflusst werden. Die Menschen in den betroffenen Gemeinden werden sich nach Ruhe, Stabilität und der Möglichkeit sehnen, dauerhaft in ihre Häuser zurückzukehren.</p>
-                <p>Internationale Gespräche und politische Entscheidungen könnten für die weitere Entwicklung wichtig sein. Auch der Wiederaufbau und die Unterstützung der betroffenen Familien könnten eine große Rolle spielen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الوضع بالجنوب ممكن يضل مرتبط بالملف الامني والتحركات الدبلوماسية. اهل القرى والمناطق المتضررة رح يضلوا بحاجة للهدوء والاستقرار والرجعة على بيوتهم بشكل دائم.</p>
-                <p>المفاوضات والقرارات السياسية ممكن يكون الها تأثير كبير على المرحلة الجاية. كمان اعادة الاعمار ومساعدة العائلات المتضررة رح يكونوا من المواضيع المهمة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Wirtschaft, Banken und Einlagen" data-ar="الاقتصاد والمصارف والودائع">Wirtschaft, Banken und Einlagen</h3>
-                <span class="symbols">🏦 💵 📉</span>
-            </div>
-            <div class="de-text">
-                <p>Die Bankenfrage könnte weiterhin zu den schwierigsten Themen im Libanon gehören. Die Rechte der Einleger, mögliche finanzielle Lösungen und die Verantwortung der staatlichen Institutionen könnten erneut im Mittelpunkt stehen.</p>
-                <p>Viele Familien könnten weiterhin unter hohen Lebenshaltungskosten leiden. Die Entwicklung der Währung, der Preise und der Arbeitsmöglichkeiten könnte den Alltag stark beeinflussen. Kleine wirtschaftliche Verbesserungen wären für viele Menschen bereits von großer Bedeutung.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>ملف المصارف والودائع ممكن يضل من اصعب الملفات بلبنان. حقوق المودعين والحلول المالية ومسؤولية المؤسسات الرسمية رح يرجعوا يكونوا بواجهة النقاش.</p>
-                <p>عائلات كتير ممكن تضل تعاني من غلاء المعيشة. سعر العملة والاسعار وفرص العمل رح يكون الهم تأثير كبير على حياة الناس، واي تحسن اقتصادي صغير ممكن يفرق مع كتير عائلات.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Beirut, Hafen und Flughafen" data-ar="بيروت والمرفأ والمطار">Beirut, Hafen und Flughafen</h3>
-                <span class="symbols">🏙️ ⚓ ✈️</span>
-            </div>
-            <div class="de-text">
-                <p>Beirut könnte auch 2027 ein Zentrum politischer, wirtschaftlicher und gesellschaftlicher Entwicklungen bleiben. Der Hafen, der Flughafen und wichtige öffentliche Einrichtungen könnten wegen Reformen, Investitionen und Sicherheitsfragen Aufmerksamkeit erhalten.</p>
-                <p>Der Wiederaufbau und die Entwicklung der Infrastruktur könnten erneut diskutiert werden. Auch der Verkehr und die Versorgung der Stadt könnten wichtige Alltagsthemen bleiben.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>بيروت ممكن تضل مركز للاحداث السياسية والاقتصادية والاجتماعية. المرفأ والمطار والمؤسسات العامة ممكن يكونوا تحت الضوء بسبب ملفات الاصلاح والاستثمار والامن.</p>
-                <p>اعادة الاعمار وتطوير البنية التحتية ممكن يرجعوا يكونوا من المواضيع المطروحة. كمان السير والخدمات وحاجات الناس اليومية رح تضل مهمة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Tripoli, Bekaa und weitere Regionen" data-ar="طرابلس والبقاع وباقي المناطق">Tripoli, Bekaa und weitere Regionen</h3>
-                <span class="symbols">🏘️ 🌾 🌧️</span>
-            </div>
-            <div class="de-text">
-                <p>In Tripoli, der Bekaa und anderen Regionen könnten soziale und wirtschaftliche Herausforderungen besonders deutlich werden. Arbeitsmöglichkeiten, öffentliche Dienstleistungen und die Versorgung mit Strom und Wasser könnten wichtige Themen bleiben.</p>
-                <p>Landwirtschaftliche Betriebe könnten mit Wetterveränderungen und steigenden Kosten zu kämpfen haben. Gleichzeitig könnten lokale Initiativen und gemeinschaftliche Projekte an Bedeutung gewinnen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>بطرابلس والبقاع ومناطق لبنانية تانية ممكن تبين التحديات الاجتماعية والاقتصادية بشكل واضح. فرص العمل والكهرباء والمياه والخدمات العامة رح يضلوا من اهم هموم الناس.</p>
-                <p>القطاع الزراعي ممكن يتأثر بتغيرات الطقس وارتفاع التكاليف. وبالمقابل ممكن نشوف مبادرات محلية ومشاريع تعاون بين الناس لتحسين الاوضاع.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇱🇧</span>
-                <h3 data-de="Gesellschaft, Rechte und Kultur" data-ar="المجتمع والحقوق والثقافة">Gesellschaft, Rechte und Kultur</h3>
-                <span class="symbols">🎭 ⚖️ 🎶</span>
-            </div>
-            <div class="de-text">
-                <p>Gesellschaftliche Fragen könnten 2027 stärker diskutiert werden. Themen wie persönliche Freiheiten, Gleichberechtigung, die Rechte verschiedener Gemeinschaften und die Zukunft junger Menschen könnten mehr öffentliche Aufmerksamkeit erhalten.</p>
-                <p>Auch Musik, Kunst, Sport und Unterhaltung könnten den Menschen wichtige Momente der Ablenkung und Zusammengehörigkeit geben.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>القضايا الاجتماعية ممكن تاخد مساحة اكبر بالنقاش خلال 2027. الحريات الشخصية والمساواة وحقوق مختلف الفئات ومستقبل الشباب ممكن يصيروا مواضيع مطروحة بشكل اوسع.</p>
-                <p>الفن والموسيقى والرياضة والترفيه كمان ممكن يعطوا الناس لحظات فرح وتلاقي رغم الظروف الصعبة.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- SYRIEN -->
-    <section id="syria" class="panel">
-        <div class="category">🇸🇾 SYRIA · 2027</div>
-        <h2>🇸🇾 Syrien 2027</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇸🇾</span>
-                <h3 data-de="Politische Entwicklung" data-ar="التطورات السياسية">Politische Entwicklung</h3>
-                <span class="symbols">🏛️ ⚖️ 🌐</span>
-            </div>
-            <div class="de-text">
-                <p>Syrien könnte 2027 weiterhin vor großen politischen und gesellschaftlichen Herausforderungen stehen. Die Bildung stabiler staatlicher Strukturen, die Zukunft der politischen Führung und die Beziehungen zu Nachbarstaaten könnten wichtige Themen bleiben.</p>
-                <p>Die Bevölkerung wird sich vor allem Sicherheit, verlässliche Institutionen und eine Verbesserung des täglichen Lebens wünschen. Politische Vereinbarungen könnten entscheidend dafür sein, ob sich die Lage in verschiedenen Regionen beruhigt.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>سوريا بسنة 2027 ممكن تضل قدام تحديات سياسية واجتماعية كبيرة. بناء مؤسسات مستقرة ومستقبل القيادة السياسية والعلاقة مع الدول المجاورة رح يكونوا من اهم الملفات.</p>
-                <p>الشعب رح يضل بحاجة للامان ومؤسسات تشتغل بشكل واضح وتحسن بالحياة اليومية. الاتفاقات السياسية ممكن يكون الها دور اساسي بتهدئة الاوضاع بمناطق مختلفة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇸🇾</span>
-                <h3 data-de="Grenzen und Beziehungen zu Nachbarstaaten" data-ar="الحدود والعلاقات مع الدول المجاورة">Grenzen und Beziehungen zu Nachbarstaaten</h3>
-                <span class="symbols">🗺️ 🌐 🤝</span>
-            </div>
-            <div class="de-text">
-                <p>Die Grenzregionen könnten weiterhin eine wichtige Rolle für die politische und wirtschaftliche Zukunft Syriens spielen. Gespräche mit Nachbarstaaten könnten Fragen zu Handel, Rückkehr, Sicherheit und Grenzverwaltung betreffen.</p>
-                <p>Die Beziehungen zur Türkei, zum Irak, zum Libanon und zu Jordanien könnten sich je nach politischer Entwicklung verändern. Die Öffnung von Handelswegen und die Verbesserung der Versorgung könnten für viele Menschen wichtig werden.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>المناطق الحدودية ممكن تضل الها اهمية كبيرة بمستقبل سوريا السياسي والاقتصادي. المفاوضات مع الدول المجاورة ممكن تشمل التجارة والعودة والامن وتنظيم المعابر.</p>
-                <p>العلاقة مع تركيا والعراق ولبنان والاردن ممكن تتغير حسب التطورات السياسية. فتح طرق التجارة وتحسين الخدمات ممكن يكونوا مهمين للناس.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇸🇾</span>
-                <h3 data-de="Wirtschaft und Wiederaufbau" data-ar="الاقتصاد واعادة الاعمار">Wirtschaft und Wiederaufbau</h3>
-                <span class="symbols">🏗️ 💵 🏭</span>
-            </div>
-            <div class="de-text">
-                <p>Der Wiederaufbau könnte weiterhin zu den größten Aufgaben des Landes gehören. Wohnraum, Stromversorgung, Krankenhäuser, Schulen und Straßen könnten dringend benötigte Investitionen erfordern.</p>
-                <p>Viele Familien könnten weiterhin mit schwierigen wirtschaftlichen Bedingungen leben. Arbeitsplätze, Handel und die Rückkehr von Unternehmen könnten wichtige Faktoren für eine Verbesserung sein.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>اعادة الاعمار ممكن تضل من اكبر التحديات بسوريا. البيوت والكهرباء والمستشفيات والمدارس والطرقات كلها بحاجة لاستثمارات وشغل كبير.</p>
-                <p>عائلات كتير ممكن تضل تواجه ظروف اقتصادية صعبة. فرص العمل والتجارة وعودة الشركات ممكن يكونوا عوامل مهمة لتحسين الوضع.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇸🇾</span>
-                <h3 data-de="Küste, Suweida und kurdische Regionen" data-ar="الساحل والسويداء والمناطق الكردية">Küste, Suweida und kurdische Regionen</h3>
-                <span class="symbols">🏘️ 🕊️ 🗺️</span>
-            </div>
-            <div class="de-text">
-                <p>Die Lage an der syrischen Küste, in Suweida und in den kurdisch geprägten Regionen könnte weiterhin besondere Aufmerksamkeit erhalten. Fragen nach lokaler Verwaltung, Rechten der Bevölkerung und der Zusammenarbeit mit staatlichen Institutionen könnten die Entwicklung prägen.</p>
-                <p>Gespräche zwischen unterschiedlichen Gemeinschaften könnten wichtig sein, um Spannungen abzubauen und ein Zusammenleben zu stärken.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الوضع بالساحل السوري والسويداء والمناطق الكردية ممكن يضل تحت الاهتمام. الادارة المحلية وحقوق السكان والعلاقة مع مؤسسات الدولة ممكن يكونوا من اهم الملفات.</p>
-                <p>الحوار بين المكونات المختلفة ممكن يكون ضروري لتخفيف التوتر وتقوية العيش المشترك.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- IRAK -->
-    <section id="iraq" class="panel">
-        <div class="category">🇮🇶 IRAQ · 2027</div>
-        <h2>🇮🇶 Irak 2027</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇮🇶</span>
-                <h3 data-de="Bagdad und die politische Lage" data-ar="بغداد والوضع السياسي">Bagdad und die politische Lage</h3>
-                <span class="symbols">🏛️ 🗳️ ⚖️</span>
-            </div>
-            <div class="de-text">
-                <p>Bagdad könnte 2027 im Mittelpunkt wichtiger politischer Entscheidungen stehen. Die Regierung, die Zusammenarbeit der politischen Kräfte und die Verteilung staatlicher Ressourcen könnten immer wieder für Diskussionen sorgen.</p>
-                <p>Die Bevölkerung könnte stärker auf Verbesserungen bei Strom, Wasser, Arbeitsplätzen und öffentlichen Dienstleistungen drängen. Auch die Frage nach Korruption und Vertrauen in staatliche Einrichtungen könnte eine große Rolle spielen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>بغداد ممكن تكون بواجهة قرارات سياسية مهمة بسنة 2027. الحكومة والتفاهمات بين القوى السياسية وتوزيع موارد الدولة ممكن يضلوا مواضيع عليها نقاش كبير.</p>
-                <p>الناس ممكن تطالب بتحسين الكهرباء والمياه وفرص العمل والخدمات. وموضوع الفساد والثقة بالمؤسسات الرسمية ممكن يضل من الملفات الاساسية.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇮🇶</span>
-                <h3 data-de="Basra, Öl und Häfen" data-ar="البصرة والنفط والموانئ">Basra, Öl und Häfen</h3>
-                <span class="symbols">🛢️ ⚓ 🚢</span>
-            </div>
-            <div class="de-text">
-                <p>Basra könnte wegen seiner Bedeutung für die Ölwirtschaft und den Handel weiterhin im Mittelpunkt stehen. Die Entwicklung der Häfen, der Energieversorgung und der Infrastruktur könnte neue Investitionen und politische Diskussionen auslösen.</p>
-                <p>Die Menschen in der Region könnten bessere Dienstleistungen und eine gerechtere Verteilung der wirtschaftlichen Einnahmen verlangen. Umweltfragen und die Versorgung mit sauberem Wasser könnten ebenfalls an Bedeutung gewinnen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>البصرة ممكن تضل بمركز الاهتمام بسبب النفط والتجارة. الموانئ والطاقة والبنية التحتية ممكن يشهدوا مشاريع ونقاشات جديدة.</p>
-                <p>اهل المنطقة ممكن يطالبوا بخدمات افضل وتوزيع عادل للموارد. كمان البيئة والمياه النظيفة ممكن يصيروا من الملفات المهمة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇮🇶</span>
-                <h3 data-de="Erbil und die Region Kurdistan" data-ar="اربيل واقليم كردستان">Erbil und die Region Kurdistan</h3>
-                <span class="symbols">🏔️ 🏛️ 💼</span>
-            </div>
-            <div class="de-text">
-                <p>Erbil und die Region Kurdistan könnten 2027 vor wichtigen politischen und wirtschaftlichen Entscheidungen stehen. Die Beziehungen zur Zentralregierung, Fragen der Haushaltsverteilung und Energievereinbarungen könnten weiterhin eine große Rolle spielen.</p>
-                <p>Auch Handel, Tourismus und Investitionen könnten für die wirtschaftliche Entwicklung der Region wichtig werden.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>اربيل واقليم كردستان ممكن يكونوا قدام قرارات سياسية واقتصادية مهمة. العلاقة مع الحكومة الاتحادية وملف الموازنة والاتفاقات المتعلقة بالطاقة ممكن يضلوا من اهم المواضيع.</p>
-                <p>التجارة والسياحة والاستثمارات ممكن يكون الها دور بتحريك اقتصاد المنطقة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇮🇶</span>
-                <h3 data-de="Anbar, Diyala, Kirkuk und Nineveh" data-ar="الانبار وديالى وكركوك ونينوى">Anbar, Diyala, Kirkuk und Nineveh</h3>
-                <span class="symbols">🗺️ 🏘️ 🌾</span>
-            </div>
-            <div class="de-text">
-                <p>In mehreren Provinzen könnten Fragen der Verwaltung, der Infrastruktur und der wirtschaftlichen Entwicklung im Vordergrund stehen. Die Rückkehr von Familien, der Wiederaufbau und die Versorgung mit grundlegenden Dienstleistungen könnten weiterhin wichtige Aufgaben bleiben.</p>
-                <p>In Kirkuk und Nineveh könnten politische und gesellschaftliche Fragen rund um Verwaltung, Ressourcen und das Zusammenleben verschiedener Gemeinschaften Aufmerksamkeit erhalten.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>بمحافظات مختلفة ممكن تبرز ملفات الادارة والبنية التحتية والتنمية الاقتصادية. عودة العائلات واعادة الاعمار وتأمين الخدمات الاساسية رح يضلوا من اهم التحديات.</p>
-                <p>بكركوك ونينوى ممكن ترجع تنطرح ملفات سياسية واجتماعية مرتبطة بالادارة والموارد والتعايش بين المكونات المختلفة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇮🇶</span>
-                <h3 data-de="Strom, Wasser und Alltag" data-ar="الكهرباء والمياه والحياة اليومية">Strom, Wasser und Alltag</h3>
-                <span class="symbols">⚡ 💧 ☀️</span>
-            </div>
-            <div class="de-text">
-                <p>Die Stromversorgung könnte auch 2027 ein wichtiges Alltagsthema bleiben. Hohe Temperaturen und ein steigender Energiebedarf könnten die Infrastruktur belasten. Investitionen in Stromnetze, Energieprojekte und Wasserversorgung könnten deshalb besonders wichtig werden.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الكهرباء ممكن تضل من اكبر هموم الناس بالعراق. ارتفاع درجات الحرارة وزيادة الحاجة للطاقة ممكن يضغطوا على البنية التحتية. لذلك مشاريع الكهرباء والطاقة والمياه رح تكون مهمة جدا خلال السنة.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- KUWAIT -->
-    <section id="kuwait" class="panel">
-        <div class="category">🇰🇼 KUWAIT · 2027</div>
-        <h2>🇰🇼 Kuwait 2027</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇰🇼</span>
-                <h3 data-de="Politik, Wahlen und Regierung" data-ar="السياسة والانتخابات والحكومة">Politik, Wahlen und Regierung</h3>
-                <span class="symbols">🏛️ 🗳️ ⚖️</span>
-            </div>
-            <div class="de-text">
-                <p>Kuwait könnte 2027 weitere politische Veränderungen und Diskussionen erleben. Das Verhältnis zwischen Regierung und politischen Kräften könnte erneut im Mittelpunkt stehen. Auch Fragen zu Reformen, staatlichen Entscheidungen und der Zukunft politischer Beteiligung könnten die öffentliche Debatte prägen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الكويت بسنة 2027 ممكن تشهد تغييرات ونقاشات سياسية جديدة. العلاقة بين الحكومة والقوى السياسية ممكن ترجع تكون بواجهة الاهتمام. وملفات الاصلاح والقرارات الحكومية والمشاركة السياسية ممكن تاخد مساحة كبيرة بالنقاش.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇰🇼</span>
-                <h3 data-de="Staatsbürgerschaft und Bedoon-Akte" data-ar="ملف الجنسية والبدون">Staatsbürgerschaft und Bedoon-Akte</h3>
-                <span class="symbols">🪪 ⚖️ 📄</span>
-            </div>
-            <div class="de-text">
-                <p>Die Frage der Staatsbürgerschaft und die Situation der Bedoon könnten auch 2027 ein sensibles gesellschaftliches und politisches Thema bleiben. Entscheidungen über Dokumente, rechtlichen Status und staatliche Verfahren könnten für viele Familien von großer Bedeutung sein.</p>
-                <p>Die Erwartungen an klare Regeln und faire Verfahren könnten wachsen. Das Thema könnte erneut öffentliche Diskussionen und politische Aufmerksamkeit erhalten.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>ملف الجنسية والبدون ممكن يضل من الملفات الحساسة بالكويت خلال 2027. القرارات المتعلقة بالاوراق والوضع القانوني والاجراءات الرسمية ممكن تكون مهمة جدا لعائلات كتير.</p>
-                <p>ممكن تزيد المطالب بوجود قوانين واضحة واجراءات عادلة. والملف ممكن يرجع ياخد اهتمام سياسي واعلامي واجتماعي.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇰🇼</span>
-                <h3 data-de="Öl, Wirtschaft und Finanzen" data-ar="النفط والاقتصاد والمال">Öl, Wirtschaft und Finanzen</h3>
-                <span class="symbols">🛢️ 💰 📊</span>
-            </div>
-            <div class="de-text">
-                <p>Die Ölwirtschaft könnte weiterhin großen Einfluss auf die wirtschaftliche Entwicklung Kuwaits haben. Staatliche Einnahmen, Investitionen und neue Projekte könnten wichtige Themen bleiben. Auch die Diversifizierung der Wirtschaft und die Schaffung neuer Arbeitsmöglichkeiten könnten stärker diskutiert werden.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>النفط رح يضل اله تأثير كبير على اقتصاد الكويت. ايرادات الدولة والاستثمارات والمشاريع الجديدة ممكن يكونوا من اهم الملفات. كمان تنويع الاقتصاد وخلق فرص عمل جديدة ممكن ياخدوا اهتمام اكبر.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🇰🇼</span>
-                <h3 data-de="Gesellschaft, Wohnen und Dienstleistungen" data-ar="المجتمع والسكن والخدمات">Gesellschaft, Wohnen und Dienstleistungen</h3>
-                <span class="symbols">🏘️ 🏥 📚</span>
-            </div>
-            <div class="de-text">
-                <p>Wohnraum, Bildung, Gesundheit und öffentliche Dienstleistungen könnten weiterhin wichtige Anliegen der Bevölkerung sein. Digitale Behördendienste könnten ausgebaut werden. Gleichzeitig könnten die Menschen schnellere Verfahren und mehr Transparenz erwarten.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>السكن والتعليم والصحة والخدمات العامة ممكن يضلوا من اهم مطالب الناس. الخدمات الحكومية الرقمية ممكن تتطور، وبنفس الوقت الناس رح تطالب بمعاملات اسرع وشفافية اكبر.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- NATUR -->
-    <section id="nature" class="panel">
-        <div class="category">🌦️ NATURE · CLIMATE · 2027</div>
-        <h2 data-de="Natur, Klima und Veränderungen" data-ar="الطبيعة والمناخ والتغيرات">Natur, Klima und Veränderungen</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🌍</span>
-                <h3 data-de="Wetter und Klimaveränderungen" data-ar="الطقس والتغيرات المناخية">Wetter und Klimaveränderungen</h3>
-                <span class="symbols">🌡️ 🌧️ 🌪️</span>
-            </div>
-            <div class="de-text">
-                <p>2027 könnte in verschiedenen Regionen starke Wetterunterschiede bringen. Hitzeperioden, ungewöhnliche Regenfälle und längere Trockenphasen könnten Landwirtschaft, Wasserversorgung und den Alltag der Bevölkerung belasten.</p>
-                <p>Einige Regionen könnten mit Überschwemmungen zu kämpfen haben, während andere unter Wasserknappheit leiden könnten. Vorsorge, funktionierende Infrastruktur und ein verantwortungsvoller Umgang mit Wasser könnten deshalb besonders wichtig sein.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>سنة 2027 ممكن تحمل تغيرات جوية واضحة بمناطق مختلفة. موجات حر وامطار غير معتادة وفترات جفاف ممكن تأثر على الزراعة والمياه وحياة الناس اليومية.</p>
-                <p>مناطق ممكن تواجه فيضانات ومناطق تانية ممكن تعاني من نقص المياه. لذلك الاستعداد وتحسين البنية التحتية وترشيد استهلاك المياه رح يكونوا مهمين.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🌋</span>
-                <h3 data-de="Erdbeben und Naturereignisse" data-ar="الزلازل والظواهر الطبيعية">Erdbeben und Naturereignisse</h3>
-                <span class="symbols">🌍 🌋 🌊</span>
-            </div>
-            <div class="de-text">
-                <p>Erdbeben und andere Naturereignisse könnten auch 2027 in verschiedenen Teilen der Welt Aufmerksamkeit erhalten. Besonders Regionen mit bekannter seismischer Aktivität müssen auf Vorsorge, Bauqualität und schnelle Hilfe vorbereitet sein.</p>
-                <p>Auch Waldbrände, Stürme und Überschwemmungen könnten in einigen Ländern zu großen Herausforderungen werden. Die Entwicklung solcher Ereignisse lässt sich nicht zuverlässig im Voraus bestimmen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الزلازل والظواهر الطبيعية ممكن يرجعوا يكونوا محط اهتمام بمناطق مختلفة من العالم. المناطق المعروفة بالنشاط الزلزالي بحاجة لاستعداد ومبان قوية وخطط مساعدة سريعة.</p>
-                <p>كمان حرائق الغابات والعواصف والفيضانات ممكن تعمل تحديات ببعض الدول. توقيت هالاحداث ومكانها ما فينا نحدده بشكل مؤكد من قبل.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- CYBER -->
-    <section id="technology" class="panel">
-        <div class="category">💻 TECHNOLOGY · BANKING · ENERGY</div>
-        <h2 data-de="Technologie, Cyberwelt und Banken" data-ar="التكنولوجيا والعالم الرقمي والمصارف">Technologie, Cyberwelt und Banken</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">💻</span>
-                <h3 data-de="Digitale Sicherheit und Cyberangriffe" data-ar="الامن الرقمي والهجمات الالكترونية">Digitale Sicherheit und Cyberangriffe</h3>
-                <span class="symbols">🔐 🌐 🖥️</span>
-            </div>
-            <div class="de-text">
-                <p>Digitale Sicherheit könnte 2027 noch stärker in den Mittelpunkt rücken. Behörden, Unternehmen und Banken könnten mehr in den Schutz ihrer digitalen Systeme investieren müssen. Störungen bei Online-Diensten könnten das Vertrauen der Menschen in digitale Angebote beeinflussen.</p>
-                <p>Auch der Schutz persönlicher Daten und die Sicherheit von Zahlungsdiensten könnten wichtige Themen bleiben. Viele Menschen könnten vorsichtiger mit persönlichen Informationen umgehen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الامن الرقمي ممكن يصير من اهم الملفات بسنة 2027. المؤسسات والشركات والمصارف ممكن تحتاج تستثمر اكتر بحماية انظمتها الرقمية. اي خلل بالخدمات الالكترونية ممكن يأثر على ثقة الناس بالخدمات.</p>
-                <p>حماية المعلومات الشخصية وامان الدفع الالكتروني رح يضلوا من المواضيع المهمة. والناس ممكن يصيروا اكثر انتباها لكيفية مشاركة معلوماتهم.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🏦</span>
-                <h3 data-de="Banken und Finanzmärkte" data-ar="المصارف والاسواق المالية">Banken und Finanzmärkte</h3>
-                <span class="symbols">💳 💶 📈</span>
-            </div>
-            <div class="de-text">
-                <p>Finanzmärkte könnten 2027 weiterhin empfindlich auf politische Entscheidungen und wirtschaftliche Entwicklungen reagieren. Banken könnten ihre digitalen Angebote erweitern. Gleichzeitig könnten Fragen zu Datenschutz, Zahlungsverkehr und finanzieller Stabilität im Mittelpunkt stehen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الاسواق المالية ممكن تضل تتأثر بالقرارات السياسية والتطورات الاقتصادية. المصارف ممكن توسع خدماتها الرقمية، وبنفس الوقت رح تضل ملفات حماية البيانات والتحويلات والاستقرار المالي مهمة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🤖</span>
-                <h3 data-de="Künstliche Intelligenz" data-ar="الذكاء الاصطناعي">Künstliche Intelligenz</h3>
-                <span class="symbols">🤖 📱 🚀</span>
-            </div>
-            <div class="de-text">
-                <p>Künstliche Intelligenz könnte in vielen Bereichen des Alltags noch sichtbarer werden. Unternehmen, Schulen, Medien und Behörden könnten neue digitale Anwendungen einsetzen. Gleichzeitig könnten Diskussionen über Arbeitsplätze, Datenschutz und Verantwortung zunehmen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>الذكاء الاصطناعي ممكن يصير حضوره اكبر بحياة الناس. الشركات والمدارس والاعلام والمؤسسات ممكن تستخدم تطبيقات جديدة. وبنفس الوقت ممكن تزيد النقاشات حول الوظائف والخصوصية والمسؤولية.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- FLUGVERKEHR -->
-    <section id="travel" class="panel">
-        <div class="category">✈️ TRAVEL · AIRPORTS · TRANSPORT</div>
-        <h2 data-de="Flugverkehr und internationale Reisen" data-ar="الطيران والسفر الدولي">Flugverkehr und internationale Reisen</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">✈️</span>
-                <h3 data-de="Flughäfen und Fluggesellschaften" data-ar="المطارات وشركات الطيران">Flughäfen und Fluggesellschaften</h3>
-                <span class="symbols">🛫 🛬 🌐</span>
-            </div>
-            <div class="de-text">
-                <p>Der internationale Flugverkehr könnte 2027 von politischen Entwicklungen, Wetterbedingungen und wirtschaftlichen Entscheidungen beeinflusst werden. In einzelnen Regionen könnten Flugpläne angepasst und Verbindungen vorübergehend verändert werden.</p>
-                <p>Flughäfen könnten weiter modernisiert werden. Die Sicherheit, der Schutz von Reisenden und ein zuverlässiger Ablauf könnten für Fluggesellschaften und Behörden wichtige Aufgaben bleiben.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>حركة الطيران الدولية ممكن تتأثر بالتطورات السياسية والطقس والقرارات الاقتصادية. ببعض المناطق ممكن تتغير جداول الرحلات او تتعدل بعض الخطوط لفترات معينة.</p>
-                <p>المطارات ممكن تكمل عمليات التطوير والتحديث. سلامة المسافرين وتنظيم الرحلات رح يضلوا من اهم مسؤوليات شركات الطيران والجهات المختصة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🚉</span>
-                <h3 data-de="Bahnhöfe und öffentliche Einrichtungen" data-ar="محطات القطارات والمؤسسات العامة">Bahnhöfe und öffentliche Einrichtungen</h3>
-                <span class="symbols">🚉 🏢 🛡️</span>
-            </div>
-            <div class="de-text">
-                <p>Öffentliche Einrichtungen, Bahnhöfe, Einkaufszentren und große Veranstaltungsorte könnten 2027 verstärkt auf Sicherheitskonzepte und Notfallvorsorge achten. Behörden könnten ihre Zusammenarbeit und die Information der Bevölkerung weiter verbessern.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>المؤسسات العامة ومحطات القطارات والمراكز التجارية والاماكن اللي بتستقبل اعداد كبيرة من الناس ممكن تزيد اهتمامها بالامن وخطط الطوارئ. والجهات المختصة ممكن تطور التنسيق والتواصل مع السكان.</p>
-            </div>
-        </article>
-    </section>
-
-    <!-- GESELLSCHAFT -->
-    <section id="people" class="panel">
-        <div class="category">🎭 SOCIETY · CULTURE · ENTERTAINMENT</div>
-        <h2 data-de="Gesellschaft, Prominente und Unterhaltung" data-ar="المجتمع والمشاهير والترفيه">Gesellschaft, Prominente und Unterhaltung</h2>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">🎤</span>
-                <h3 data-de="Arabische und internationale Künstler" data-ar="الفنانون العرب والعالميون">Arabische und internationale Künstler</h3>
-                <span class="symbols">🎤 🎬 ⭐</span>
-            </div>
-            <div class="de-text">
-                <p>Die Unterhaltungswelt könnte 2027 von neuen Projekten, überraschenden Kooperationen und Veränderungen in der Karriere bekannter Persönlichkeiten geprägt werden. Musik, Film und soziale Medien könnten neue Namen und neue Trends hervorbringen.</p>
-                <p>Auch persönliche Entscheidungen prominenter Menschen könnten in den Medien große Aufmerksamkeit erhalten. Beziehungen, berufliche Veränderungen und öffentliche Auftritte könnten immer wieder Gesprächsthema werden.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>عالم الفن والترفيه ممكن يشهد مشاريع جديدة وتعاونات مفاجئة وتغييرات بمسيرة بعض الاسماء المعروفة. الموسيقى والسينما ومواقع التواصل ممكن يطلعوا اسماء واتجاهات جديدة.</p>
-                <p>كمان القرارات الشخصية لبعض المشاهير ممكن تاخد اهتمام اعلامي كبير. العلاقات والتغييرات المهنية والاطلالات العامة ممكن يرجعوا يكونوا حديث الناس.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">⚽</span>
-                <h3 data-de="Sport und große Veranstaltungen" data-ar="الرياضة والفعاليات الكبيرة">Sport und große Veranstaltungen</h3>
-                <span class="symbols">⚽ 🏆 🏟️</span>
-            </div>
-            <div class="de-text">
-                <p>Sportliche Wettbewerbe könnten 2027 wieder für große Begeisterung sorgen. Neue Talente könnten Aufmerksamkeit gewinnen, während bekannte Sportler vor wichtigen Entscheidungen stehen könnten. Auch internationale Veranstaltungen könnten Menschen aus verschiedenen Ländern zusammenbringen.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>المنافسات الرياضية ممكن تعمل حماس كبير خلال 2027. مواهب جديدة ممكن تلفت الانظار، ونجوم معروفين ممكن يكونوا قدام قرارات مهمة بمسيرتهم. والفعاليات الدولية ممكن تجمع ناس من دول مختلفة.</p>
-            </div>
-        </article>
-
-        <article class="forecast-card">
-            <div class="country-title">
-                <span class="flag">👥</span>
-                <h3 data-de="Die Zukunft der Menschen" data-ar="مستقبل الناس">Die Zukunft der Menschen</h3>
-                <span class="symbols">❤️ 🌱 🕊️</span>
-            </div>
-            <div class="de-text">
-                <p>Viele Menschen könnten 2027 nach einem Neuanfang suchen. Familie, Gesundheit, persönliche Sicherheit und finanzielle Stabilität könnten stärker in den Vordergrund rücken. Für manche könnte es ein Jahr sein, in dem alte Entscheidungen überdacht und neue Wege eingeschlagen werden.</p>
-                <p>Auch Zusammenhalt und gegenseitige Unterstützung könnten an Bedeutung gewinnen. In schwierigen Zeiten werden Vertrauen, Geduld und Menschlichkeit besonders wichtig bleiben.</p>
-            </div>
-            <div class="ar-text arabic hidden">
-                <p>ناس كتير ممكن تدور بسنة 2027 على بداية جديدة. العيلة والصحة والامان الشخصي والاستقرار المادي ممكن يصيروا من اولويات الناس.</p>
-                <p>في اشخاص ممكن يعيدوا التفكير بقرارات قديمة ويفتحوا صفحة جديدة. والتعاون والوقوف حد بعض ممكن يصيروا اهم، خصوصا بالاوقات الصعبة.</p>
-            </div>
-        </article>
-    </section>
-
-    <div class="panel center">
-        <div class="gold" style="font-size:38px">✦</div>
-        <h2 data-de="Am Ende liegt alles in Gottes Hand."
-            data-ar="بالاخر كل شي بايد الله">
-            Am Ende liegt alles in Gottes Hand.
-        </h2>
-        <p data-de="Diese Vorhersagen geben die persönlichen Eindrücke und Gedanken von ELIAS SPIRIT wieder. Die Zukunft kann sich verändern. Möge das kommende Jahr allen Menschen Frieden, Gesundheit und Schutz bringen."
-           data-ar="هالتوقعات بتعبر عن افكار وانطباعات الياس سبيريت الشخصية. المستقبل ممكن يتغير، والله يجعل السنة الجاية سنة سلام وصحة وحماية لكل الناس.">
-           Diese Vorhersagen geben die persönlichen Eindrücke und Gedanken von ELIAS SPIRIT wieder. Die Zukunft kann sich verändern. Möge das kommende Jahr allen Menschen Frieden, Gesundheit und Schutz bringen.
-        </p>
-    </div>
-</section>
+    <nav id="forecastNav" aria-label="Prognose-Navigation"></nav>
+    <div id="forecastContent"></div>
+  </section>
 </main>
 
 <footer>
-    <div class="brand" style="font-size:22px">ELIAS SPIRIT</div>
-    <div class="socials">
-        <a href="https://eliasspirit.online/" target="_blank" rel="noopener">Website</a>
-        <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com/elias.spirit/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
-    </div>
-    <p>© ELIAS SPIRIT</p>
+  <div class="brand">ELIAS SPIRIT</div>
+  <p id="footerText">Alle Dinge liegen letztlich in Gottes Hand. Möge das kommende Jahr Gesundheit, Frieden und Hoffnung bringen.</p>
 </footer>
 
 <script>
-let currentLanguage = "de";
-let visitorAge = null;
-let visitorZodiac = null;
-let waitInterval = null;
-let ageInterval = null;
+"use strict";
 
 const translations = {
-    de: {
-        birthLabel: "Dein Geburtsdatum",
-        ageButton: "Geburtsdatum bestätigen",
-        checking: "Dein Alter wird überprüft ...",
-        tooYoung: "Diese Seite ist für Besucher ab 18 Jahren bestimmt.",
-        invalid: "Bitte gib ein gültiges Geburtsdatum ein.",
-        future: "Das Geburtsdatum darf nicht in der Zukunft liegen.",
-        ageText: age => `Aha, ja, stimmt! Du bist ${age} Jahre alt und kannst jetzt fortfahren.`,
-        blessing: "Ich wünsche dir von Herzen ein langes Leben voller Gesundheit, Freude und schöner Tage.",
-        joke: age => age < 25
-            ? "Noch jung und schon neugierig auf die Zukunft! ✨"
-            : age < 45
-            ? "Genug Lebenserfahrung, um gute Fragen zu stellen! 😊"
-            : age < 65
-            ? "Mit Erfahrung sieht man manches eben anders. ✨"
-            : "Das Leben schreibt viele Kapitel – und jedes hat seinen Wert. ❤️"
-    },
-    ar: {
-        birthLabel: "تاريخ ميلادك",
-        ageButton: "تأكيد تاريخ الميلاد",
-        checking: "عم نتحقق من عمرك ...",
-        tooYoung: "هالصفحة مخصصة للزوار اللي عمرهم 18 سنة وفوق.",
-        invalid: "حط تاريخ ميلاد صحيح لو سمحت.",
-        future: "تاريخ الميلاد ما لازم يكون بالمستقبل.",
-        ageText: age => `ايه، مزبوط! عمرك ${age} سنة وهلأ فيك تكمل.`,
-        blessing: "الله يطول بعمرك، ويعطيك الصحة وراحة البال، ويكون العمر كله فرح وخير يا رب.",
-        joke: age => age < 25
-            ? "بعدك صغير وبلشت تفتش على اسرار المستقبل! ✨"
-            : age < 45
-            ? "خبرة بالحياة وفضول للمستقبل، خلطة حلوة! 😊"
-            : age < 65
-            ? "مع الخبرة الواحد بيصير يشوف الامور بطريقة مختلفة. ✨"
-            : "الحياة فيها فصول كتيرة، وكل فصل الو قيمته. ❤️"
-    }
-};
-
-const waitingMessages = {
-    de: [
-        "ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen. Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!",
-        "Bitte entschuldige, dass du einen kleinen Augenblick warten musst. Elias hat diesen Ablauf für seine Prognoseseite so festgelegt.",
-        "Du entscheidest selbst, ob du die 30 Sekunden warten möchtest. Niemand ist verpflichtet zu bleiben.",
-        "Nutze die kurze Zeit, um dein Sternzeichen und seinen kleinen Ausblick auf 2027 anzusehen.",
-        "Vielleicht entdeckst du gleich eine Prognose, die dich besonders interessiert.",
-        "Elias möchte seine Gedanken und intuitiven Vorhersagen mit dir teilen. Denk daran: Die Zukunft liegt letztlich in Gottes Hand.",
-        "Danke für deine Geduld! Deine Möglichkeit, die Prognosen anzusehen, wird gleich freigeschaltet."
+  de: {
+    brandSub: "PROGNOSEN · 2027",
+    heroTitle: "Ein Blick hinter den Horizont",
+    heroText: "ELIAS SPIRIT hat seine Prognosen für das Jahr 2027 vorbereitet. Nimm dir einen Augenblick Zeit und entdecke die Themen und Länder, die dich interessieren.",
+    ageTitle: "Willkommen bei ELIAS SPIRIT",
+    ageDescription: "Bitte gib dein Geburtsdatum ein. Die Prognoseseite ist für Besucher ab 18 Jahren vorgesehen.",
+    dayLabel: "Geburtstag", monthLabel: "Geburtsmonat", yearLabel: "Geburtsjahr",
+    dayPlaceholder: "Tag auswählen", monthPlaceholder: "Monat auswählen",
+    checkAge: "Geburtsdatum bestätigen",
+    checkingTitle: "ELIAS SPIRIT prüft deine Altersangabe",
+    checkingText: "Einen kleinen Augenblick bitte. Die Prüfung wird durchgeführt.",
+    checkingStatus: "Deine Angaben werden geprüft …",
+    waitingTitle: "ELIAS SPIRIT hat deine Prognosen vorbereitet",
+    waitingSmall: "Du kannst warten oder die Prognosen direkt öffnen.",
+    fullZodiacNote: "ELIAS SPIRIT bereitet weitere ausführliche Prognosen für alle Sternzeichen vor.",
+    openNow: "Prognosen jetzt ansehen",
+    forecastHeading: "Die Prognosen von ELIAS SPIRIT – 2027",
+    forecastIntro: "Wähle ein Land oder ein Thema. Du kannst jeden Abschnitt lesen oder dir von deinem Gerät vorlesen lassen.",
+    footerText: "Alle Dinge liegen letztlich in Gottes Hand. Möge das kommende Jahr Gesundheit, Frieden und Hoffnung bringen.",
+    read: "▶ Vorlesen", pause: "Ⅱ Pause", stop: "■ Stopp",
+    error: "Bitte gib ein gültiges Geburtsdatum ein.",
+    underage: "Diese Seite ist für Besucher ab 18 Jahren vorgesehen.",
+    ageConfirm: age => `Aha, ja, stimmt! Du bist ${age} Jahre alt. Willkommen bei ELIAS SPIRIT.`,
+    blessing: "Ich wünsche dir von Herzen ein langes Leben voller Gesundheit, Freude und schöner Tage.",
+    waitMessages: [
+      "ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen. Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!",
+      "Bitte entschuldige, dass du einen kleinen Augenblick warten musst. ELIAS SPIRIT hat diesen Ablauf für seine Prognoseseite so festgelegt.",
+      "Du entscheidest selbst, ob du die 30 Sekunden warten möchtest. Niemand ist verpflichtet zu bleiben.",
+      "Nutze die kurze Zeit, um dein Sternzeichen und seinen kleinen Ausblick auf 2027 anzusehen.",
+      "Vielleicht entdeckst du gleich eine Prognose, die dich besonders interessiert.",
+      "ELIAS SPIRIT möchte seine Gedanken und intuitiven Vorhersagen mit dir teilen. Denk daran: Die Zukunft liegt letztlich in Gottes Hand.",
+      "Danke für deine Geduld! Deine Möglichkeit, die Prognosen anzusehen, wird gleich freigeschaltet."
     ],
-    ar: [
-        "الياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته. ضل معنا لحظات صغيرة، توقعاتك رح تصير متاحة قريباً!",
-        "منعتذر منك لأنك مضطر تنطر شوي. الياس حاطط هالنظام بصفحة التوقعات.",
-        "انت حر اذا بدك تنطر الـ30 ثانية او لا. ما حدا مجبورك تضل.",
-        "بهالوقت فيك تتعرف اكتر على برجك وتشوف لمحة عن توقعاته لسنة 2027.",
-        "يمكن تلاقي بين التوقعات شي بيلفت انتباهك وبيهمك.",
-        "الياس حابب يشاركك افكاره وتوقعاته الحدسية. وتذكر انو كل شي بايد الله.",
-        "شكرا لصبرك! بعد لحظات رح تقدر تشوف توقعات الياس."
+    nav: "Zur Übersicht",
+    sections: [
+      ["world","🌍 Weltprognosen 2027"],
+      ["lebanon","🇱🇧 Libanon 2027"],
+      ["syria","🇸🇾 Syrien 2027"],
+      ["iraq","🇮🇶 Irak 2027"],
+      ["kuwait","🇰🇼 Kuwait 2027"],
+      ["europe","🇪🇺 Europa 2027"],
+      ["usa","🇺🇸 USA 2027"],
+      ["middleeast","🕌 Naher Osten 2027"],
+      ["nature","🌋 Natur und Klima"],
+      ["technology","⚡ Technologie, Strom und Banken"],
+      ["travel","✈️ Luftfahrt und Reisen"],
+      ["society","👥 Gesellschaft und Proteste"],
+      ["culture","🎭 Prominente und Unterhaltung"],
+      ["humanity","✨ Zukunft der Menschheit"]
     ]
+  },
+  ar: {
+    brandSub: "توقعات · 2027",
+    heroTitle: "نظرة إلى ما وراء الأفق",
+    heroText: "إلياس سبيريت حضر توقعاته لسنة 2027. خذ لحظة من وقتك واكتشف المواضيع والبلدان اللي بتهمك.",
+    ageTitle: "اهلا وسهلا فيك مع إلياس سبيريت",
+    ageDescription: "من فضلك دخل تاريخ ميلادك. صفحة التوقعات مخصصة للزوار اللي عمرهم 18 سنة وفوق.",
+    dayLabel: "نهار الميلاد", monthLabel: "شهر الميلاد", yearLabel: "سنة الميلاد",
+    dayPlaceholder: "اختار النهار", monthPlaceholder: "اختار الشهر",
+    checkAge: "تأكيد تاريخ الميلاد",
+    checkingTitle: "إلياس سبيريت عم يتحقق من تاريخ ميلادك",
+    checkingText: "ناطرين لحظة صغيرة، عم تتم مراجعة المعلومات.",
+    checkingStatus: "عم نتحقق من المعلومات …",
+    waitingTitle: "إلياس سبيريت حضرلك توقعاتك",
+    waitingSmall: "فيك تنطر أو تفتح التوقعات هلّق.",
+    fullZodiacNote: "إلياس سبيريت عم يحضر توقعات مفصلة لكل الأبراج.",
+    openNow: "شوف التوقعات هلّق",
+    forecastHeading: "توقعات إلياس سبيريت لسنة 2027",
+    forecastIntro: "اختار البلد أو الموضوع. فيك تقرأ كل قسم أو تسمع التوقعات بصوت جهازك.",
+    footerText: "بالآخر كل شي بإيد الله. يا رب تكون السنة الجاية مليانة صحة وسلام وأمل.",
+    read: "▶ اسمع التوقعات", pause: "Ⅱ وقف مؤقت", stop: "■ وقف",
+    error: "من فضلك دخل تاريخ ميلاد صحيح.",
+    underage: "هالصفحة مخصصة للزوار اللي عمرهم 18 سنة وفوق.",
+    ageConfirm: age => `ايه، صحيح! عمرك ${age} سنة. اهلا وسهلا فيك مع إلياس سبيريت.`,
+    blessing: "الله يطوّل بعمرك، ويعطيك الصحة وراحة البال، ويكون العمر كلّه فرح وخير يا رب.",
+    waitMessages: [
+      "إلياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته. ضل معنا لحظات صغيرة، توقعاتك رح تصير متاحة قريباً!",
+      "منعتذر منك لأنك مضطر تنطر شوي. إلياس سبيريت حاطط هالنظام بصفحة التوقعات.",
+      "إنت حر إذا بدك تنطر الـ30 ثانية أو لا. ما حدا مجبورك تضل.",
+      "بهالوقت فيك تتعرف أكتر على برجك وتشوف لمحة عن توقعاته لسنة 2027.",
+      "يمكن تلاقي بين التوقعات شي بيلفت انتباهك وبيهمك.",
+      "إلياس سبيريت حابب يشاركك أفكاره وتوقعاته الحدسية. وتذكر إنو كل شي بإيد الله.",
+      "شكرا لصبرك! بعد لحظات رح تقدر تشوف توقعات إلياس سبيريت."
+    ],
+    nav: "الرجوع للفهرس",
+    sections: [
+      ["world","🌍 توقعات العالم 2027"],
+      ["lebanon","🇱🇧 لبنان 2027"],
+      ["syria","🇸🇾 سوريا 2027"],
+      ["iraq","🇮🇶 العراق 2027"],
+      ["kuwait","🇰🇼 الكويت 2027"],
+      ["europe","🇪🇺 أوروبا 2027"],
+      ["usa","🇺🇸 الولايات المتحدة 2027"],
+      ["middleeast","🕌 الشرق الأوسط 2027"],
+      ["nature","🌋 الطبيعة والمناخ"],
+      ["technology","⚡ التكنولوجيا والكهرباء والمصارف"],
+      ["travel","✈️ الطيران والسفر"],
+      ["society","👥 المجتمع والاحتجاجات"],
+      ["culture","🎭 المشاهير والترفيه"],
+      ["humanity","✨ مستقبل البشرية"]
+    ]
+  }
 };
 
-const zodiacSigns = [
-    {name:"Capricorn", ar:"الجدي", icon:"♑", start:[1,1], end:[1,19], de:"Ein Jahr, in dem Geduld und klare Entscheidungen wichtig werden könnten. Berufliche und persönliche Ziele verdienen besondere Aufmerksamkeit.", arText:"سنة ممكن تحتاج منك صبر وقرارات واضحة. اهتم باهدافك بالشغل وبحياتك الشخصية."},
-    {name:"Aquarius", ar:"الدلو", icon:"♒", start:[1,20], end:[2,18], de:"Neue Ideen und Kontakte könnten dir neue Wege zeigen. Bleib offen für Veränderungen und verliere deine eigenen Ziele nicht aus den Augen.", arText:"افكار جديدة وتعارف جديد ممكن يفتحوا قدامك طرق مختلفة. خليك منفتح على التغيير وما تنسى اهدافك."},
-    {name:"Pisces", ar:"الحوت", icon:"♓", start:[2,19], end:[3,20], de:"Gefühle und persönliche Beziehungen könnten stärker in den Vordergrund rücken. Nimm dir Zeit für dich und achte auf deine innere Ruhe.", arText:"المشاعر والعلاقات الشخصية ممكن ياخدوا مساحة اكبر. اعطي حالك وقت واهتم براحة بالك."},
-    {name:"Aries", ar:"الحمل", icon:"♈", start:[3,21], end:[4,19], de:"Mut und Initiative könnten dir helfen, neue Vorhaben anzugehen. Überlege gut, bevor du wichtige Entscheidungen triffst.", arText:"الشجاعة والمبادرة ممكن يساعدوك تبدأ امور جديدة. فكر منيح قبل ما تاخد قرارات مهمة."},
-    {name:"Taurus", ar:"الثور", icon:"♉", start:[4,20], end:[5,20], de:"Stabilität, Geld und Familie könnten wichtige Themen sein. Schritt für Schritt kommst du deinen Vorhaben näher.", arText:"الاستقرار والمال والعيلة ممكن يكونوا من اهم مواضيعك. خطوة ورا خطوة بتقرب من اهدافك."},
-    {name:"Gemini", ar:"الجوزاء", icon:"♊", start:[5,21], end:[6,20], de:"Gespräche, Lernen und neue Begegnungen könnten das Jahr prägen. Achte darauf, dich nicht in zu viele Richtungen gleichzeitig zu bewegen.", arText:"الحوارات والتعلم والتعارف ممكن يكونوا عنوان السنة. حاول ما تشتت حالك بين امور كتيرة بنفس الوقت."},
-    {name:"Cancer", ar:"السرطان", icon:"♋", start:[6,21], end:[7,22], de:"Familie und emotionale Sicherheit könnten wichtiger werden. Du könntest stärker darauf achten, wem du deine Zeit und dein Vertrauen schenkst.", arText:"العيلة والراحة النفسية ممكن يصيروا اهم عندك. ممكن تنتبه اكتر لمين بتعطي وقتك وثقتك."},
-    {name:"Leo", ar:"الاسد", icon:"♌", start:[7,23], end:[8,22], de:"Kreativität und Selbstvertrauen könnten dir neue Möglichkeiten eröffnen. Zeige deine Fähigkeiten, ohne dich unter Druck zu setzen.", arText:"الابداع والثقة بالنفس ممكن يفتحوا قدامك فرص جديدة. فرجي قدراتك من دون ما تضغط على حالك."},
-    {name:"Virgo", ar:"العذراء", icon:"♍", start:[8,23], end:[9,22], de:"Ordnung und Planung könnten dir helfen, wichtige Dinge voranzubringen. Achte darauf, auch Pausen und Erholung einzuplanen.", arText:"التنظيم والتخطيط ممكن يساعدوك تنجز امور مهمة. وما تنسى تخصص وقت للراحة."},
-    {name:"Libra", ar:"الميزان", icon:"♎", start:[9,23], end:[10,22], de:"Partnerschaften und Ausgleich könnten eine wichtige Rolle spielen. Offene Gespräche können helfen, Missverständnisse zu klären.", arText:"العلاقات والتوازن ممكن يكون الهم دور مهم. الحكي الواضح ممكن يساعدك تحل سوء التفاهم."},
-    {name:"Scorpio", ar:"العقرب", icon:"♏", start:[10,23], end:[11,21], de:"Persönliche Veränderungen und neue Prioritäten könnten dich beschäftigen. Vertraue auf deine Erfahrung und handle überlegt.", arText:"التغييرات الشخصية وترتيب الاولويات ممكن يشغلوا بالك. استفيد من خبرتك وخد خطواتك بتروي."},
-    {name:"Sagittarius", ar:"القوس", icon:"♐", start:[11,22], end:[12,21], de:"Reisen, Wissen und neue Erfahrungen könnten dich anziehen. Nutze Chancen, aber behalte deine Verpflichtungen im Blick.", arText:"السفر والمعرفة والتجارب الجديدة ممكن يجذبوك. استفيد من الفرص بس ضل منتبه لمسؤولياتك."},
-    {name:"Capricorn", ar:"الجدي", icon:"♑", start:[12,22], end:[12,31], de:"Ein Jahr, in dem Geduld und klare Entscheidungen wichtig werden könnten. Berufliche und persönliche Ziele verdienen besondere Aufmerksamkeit.", arText:"سنة ممكن تحتاج منك صبر وقرارات واضحة. اهتم باهدافك بالشغل وبحياتك الشخصية."}
-];
+const forecasts = {
+  world: {
+    flag:"🌍",
+    title:{de:"Weltprognosen 2027",ar:"توقعات العالم 2027"},
+    de:`ELIAS SPIRIT sieht ein Jahr mit grossen politischen Veränderungen und internationalen Spannungen. Die Beziehungen zwischen den grossen Staaten stehen im Mittelpunkt. Entscheidungen von Regierungen verändern die politische und wirtschaftliche Lage in mehreren Regionen.
 
-function setLanguage(lang) {
-    currentLanguage = lang;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+ELIAS SPIRIT sieht die USA, Russland, China und Europa im Zentrum wichtiger internationaler Entwicklungen. Die Beziehungen zwischen China und Taiwan bleiben ein grosses Thema. Der Krieg zwischen Russland und der Ukraine prägt weiterhin die europäische Sicherheitsdebatte.
 
-    document.querySelectorAll("[data-de]").forEach(el => {
-        el.textContent = el.dataset[lang];
-    });
+ELIAS SPIRIT sieht neue Diskussionen über Energie, Öl, Gold, Lebensmittel und Wasser. Die Finanzmärkte reagieren empfindlich auf politische Entscheidungen. Digitale Währungen und Kryptowährungen bleiben ein wichtiges Gesprächsthema.
 
-    document.getElementById("deButton").classList.toggle("active", lang === "de");
-    document.getElementById("arButton").classList.toggle("active", lang === "ar");
+Auch künstliche Intelligenz und neue Technologien verändern die Arbeitswelt, die Kommunikation und den Alltag. Die Welt erlebt weitere Diskussionen über Datenschutz, digitale Sicherheit und die Kontrolle technischer Systeme.
 
-    document.getElementById("birthLabel").textContent = translations[lang].birthLabel;
-    document.getElementById("ageButton").textContent = translations[lang].ageButton;
-    document.getElementById("checkingText").textContent = translations[lang].checking;
+Das Jahr bringt ausserdem grosse Aufmerksamkeit für das Klima, Naturereignisse, Gesundheit und die Versorgung der Bevölkerung. In verschiedenen Ländern stehen Proteste, politische Reformen und soziale Forderungen im Mittelpunkt.`,
+    ar:`إلياس سبيريت بيشوف سنة فيها تغييرات سياسية كبيرة وتوترات دولية. العلاقات بين الدول الكبرى بتكون بواجهة الأحداث، وقرارات الحكومات بتأثر على الوضع السياسي والاقتصادي بمناطق مختلفة.
 
-    document.querySelectorAll(".de-text").forEach(el => {
-        el.classList.toggle("hidden", lang !== "de");
-    });
-    document.querySelectorAll(".ar-text").forEach(el => {
-        el.classList.toggle("hidden", lang !== "ar");
-    });
+إلياس سبيريت بيشوف إنو الولايات المتحدة وروسيا والصين وأوروبا بيكونوا بمركز تطورات دولية مهمة. العلاقة بين الصين وتايوان بتضل من الملفات البارزة، والحرب بين روسيا وأوكرانيا بتضل مأثرة على النقاش الأمني بأوروبا.
 
-    if (visitorAge !== null) {
-        showAgeMessage(visitorAge);
-        showZodiac();
-    }
+إلياس سبيريت بيشوف نقاشات جديدة حول الطاقة والنفط والذهب والمواد الغذائية والمياه. الأسواق المالية بتتأثر بالقرارات السياسية، والعملات الرقمية والعملات المشفرة بتضل موضوع أساسي.
+
+الذكاء الاصطناعي والتكنولوجيا الجديدة بيغيروا عالم العمل والتواصل والحياة اليومية. وبتكبر النقاشات حول الخصوصية والأمان الرقمي وكيفية تنظيم الأنظمة التكنولوجية.
+
+السنة كمان بتشهد اهتمام كبير بالمناخ والأحداث الطبيعية والصحة وتأمين حاجات الناس. وبتكون الاحتجاجات والإصلاحات السياسية والمطالب الاجتماعية حاضرة بعدة بلدان.`
+  },
+  lebanon: {
+    flag:"🇱🇧",
+    title:{de:"Libanon 2027",ar:"لبنان 2027"},
+    de:`ELIAS SPIRIT sieht den Libanon 2027 in einer Phase grosser politischer und wirtschaftlicher Entscheidungen. Die Regierung, die politischen Parteien und die staatlichen Institutionen stehen unter starkem Druck. Die Diskussion über Reformen, Korruption und die Zukunft des Landes bleibt zentral.
+
+ELIAS SPIRIT sieht die Sicherheitslage im Süden und an der Grenze als eines der wichtigsten Themen. Die Bevölkerung verfolgt die Entwicklungen mit grosser Sorge. Fragen der Rückkehr, der Vertreibung und des Wiederaufbaus bleiben für viele Familien entscheidend.
+
+Die Rolle der Hisbollah, die staatliche Kontrolle über Waffen und die Beziehungen zu den Nachbarstaaten bleiben Gegenstand intensiver politischer Diskussionen. Auch die Lage im Bekaa-Tal, in Tripoli und in den palästinensischen Lagern bleibt gesellschaftlich wichtig.
+
+ELIAS SPIRIT sieht weitere Auseinandersetzungen um Banken, Bankeinlagen und die Rechte der Sparer. Die wirtschaftliche Lage, Stromversorgung, Wasser, Arbeitsplätze und öffentliche Dienstleistungen bleiben grosse Herausforderungen.
+
+Der Hafen von Beirut, der Flughafen und die Infrastruktur stehen weiterhin im Mittelpunkt von Reform- und Sicherheitsfragen. Waldbrände, Stürme, Erdbeben und Wasserknappheit beschäftigen die Bevölkerung.
+
+Proteste, Streiks, Wahlen, Kunst, Kultur und Sport prägen das öffentliche Leben. Die Menschen verlangen Stabilität, bessere Lebensbedingungen und eine verlässliche Zukunft.`,
+    ar:`إلياس سبيريت بيشوف لبنان بسنة 2027 بمرحلة فيها قرارات سياسية واقتصادية كبيرة. الحكومة والأحزاب والمؤسسات الرسمية بيكونوا تحت ضغط كبير. ملف الإصلاح والفساد ومستقبل البلد بيضل من أهم المواضيع.
+
+إلياس سبيريت بيشوف إنو الوضع الأمني بالجنوب وعلى الحدود بيضل من أبرز الملفات. الناس بتتابع التطورات بقلق، وموضوع الرجعة والنزوح وإعادة الإعمار بيضل أساسي لعائلات كتيرة.
+
+دور حزب الله، وسلطة الدولة على السلاح، والعلاقات مع الدول المجاورة بيضلوا مواضيع نقاش سياسي واسع. كمان الوضع بالبقاع وطرابلس والمخيمات الفلسطينية بيضل إلو تأثير اجتماعي مهم.
+
+إلياس سبيريت بيشوف استمرار النقاش حول المصارف والودائع وحقوق المودعين. الوضع الاقتصادي والكهرباء والمياه وفرص العمل والخدمات العامة بيضلوا تحديات كبيرة.
+
+مرفأ بيروت والمطار والبنية التحتية بيضلوا بواجهة ملفات الإصلاح والأمان. حرائق الأحراج والعواصف والهزات الأرضية وشح المياه بيشغلوا الناس.
+
+الاحتجاجات والإضرابات والانتخابات والفن والثقافة والرياضة بيكونوا جزء من الحياة العامة. الناس بتطالب بالاستقرار وبظروف معيشية أفضل وبمستقبل أوضح.`
+  },
+  syria: {
+    flag:"🇸🇾",
+    title:{de:"Syrien 2027",ar:"سوريا 2027"},
+    de:`ELIAS SPIRIT sieht Syrien 2027 weiterhin im Mittelpunkt politischer und gesellschaftlicher Veränderungen. Die politische Führung, die staatlichen Institutionen und die Zukunft der verschiedenen Regionen bleiben wichtige Themen.
+
+ELIAS SPIRIT sieht intensive Diskussionen über die Grenzen zu den Nachbarstaaten, die Sicherheit und die Rückkehr von Menschen, die ihre Heimat verlassen mussten. Die Lage im Norden, im Osten und in den Küstenregionen bleibt von grosser Bedeutung.
+
+Die Regionen Sweida und die drusische Gemeinschaft, die kurdischen Gebiete sowie die Lage in den Gefängnissen und die Frage ehemaliger IS-Mitglieder bleiben sensible Themen. Die Bevölkerung erwartet Sicherheit und verlässliche staatliche Strukturen.
+
+Die Wirtschaft, der Wiederaufbau, Arbeitsplätze, Industrie, Landwirtschaft, Energie und Gesundheitsversorgung stehen vor grossen Aufgaben. Viele Familien brauchen bessere Lebensbedingungen und Unterstützung.
+
+ELIAS SPIRIT sieht die Zukunft Syriens eng mit politischen Vereinbarungen, regionalen Beziehungen und dem Wiederaufbau verbunden. Die Menschen wünschen sich Frieden, Stabilität und die Möglichkeit, in ihre Heimat zurückzukehren.`,
+    ar:`إلياس سبيريت بيشوف سوريا بسنة 2027 بعدها بواجهة تغييرات سياسية واجتماعية. القيادة السياسية والمؤسسات الرسمية ومستقبل المناطق المختلفة بيضلوا مواضيع أساسية.
+
+إلياس سبيريت بيشوف نقاشات قوية حول الحدود مع الدول المجاورة والأمان ورجعة الناس اللي تركوا بيوتهم. الوضع بالشمال والشرق والمناطق الساحلية بيضل إلو أهمية كبيرة.
+
+ملف السويداء والطائفة الدرزية والمناطق الكردية، ووضع السجون وموضوع الأشخاص المرتبطين بتنظيم داعش سابقا، بيضلوا ملفات حساسة. الناس بدها أمان ومؤسسات دولة ثابتة.
+
+الاقتصاد وإعادة الإعمار وفرص العمل والصناعة والزراعة والطاقة والرعاية الصحية قدامها مسؤوليات كبيرة. عائلات كتيرة بحاجة لظروف معيشية أفضل ومساندة.
+
+إلياس سبيريت بيشوف إنو مستقبل سوريا مرتبط بالتفاهمات السياسية والعلاقات الإقليمية وإعادة الإعمار. الناس بتتمنى السلام والاستقرار والقدرة ترجع على بيوتها.`
+  },
+  iraq: {
+    flag:"🇮🇶",
+    title:{de:"Irak 2027",ar:"العراق 2027"},
+    de:`ELIAS SPIRIT sieht den Irak 2027 vor wichtigen politischen und wirtschaftlichen Entscheidungen. Die Regierung, die Sicherheitslage und die Beziehungen zu den Nachbarstaaten bleiben zentrale Themen.
+
+Bagdad steht im Mittelpunkt politischer Entwicklungen. Auch die Provinzen Diyala, Anbar, Basra, Kirkuk, Ninive, Salah al-Din und die Region Kurdistan erleben wichtige Diskussionen über Verwaltung, Sicherheit und wirtschaftliche Entwicklung.
+
+ELIAS SPIRIT sieht die Grenzen zu Syrien, Iran und der Türkei als bedeutende politische Themen. Die Lage in Erbil und Dohuk, die Zukunft des Flughafens Bagdad und die Arbeit diplomatischer Vertretungen bleiben im öffentlichen Interesse.
+
+Der Süden mit Basra, Umm Qasr und dem Faw-Hafen ist für Handel, Öl und Transport von grosser Bedeutung. Die Wirtschaft bleibt eng mit Energie, Exporten und internationalen Märkten verbunden.
+
+Stromversorgung, Wasser, Landwirtschaft, Energieprojekte und öffentliche Dienstleistungen beschäftigen die Bevölkerung. Proteste und Forderungen nach besseren Lebensbedingungen bleiben Teil der gesellschaftlichen Debatte.
+
+Auch Wetterveränderungen, Hitze, Wasserknappheit und die Zukunft der Landwirtschaft gehören zu den wichtigen Themen des Jahres.`,
+    ar:`إلياس سبيريت بيشوف العراق بسنة 2027 قدام قرارات سياسية واقتصادية مهمة. الحكومة والوضع الأمني والعلاقات مع الدول المجاورة بيضلوا من الملفات الأساسية.
+
+بغداد بتكون بمركز التطورات السياسية. ومحافظات ديالى والأنبار والبصرة وكركوك ونينوى وصلاح الدين وإقليم كردستان بيشهدوا نقاشات مهمة حول الإدارة والأمان والتطور الاقتصادي.
+
+إلياس سبيريت بيشوف الحدود مع سوريا وإيران وتركيا كملفات سياسية بارزة. الوضع بأربيل ودهوك ومستقبل مطار بغداد وعمل البعثات الدبلوماسية بيضلوا مواضيع متابعة.
+
+الجنوب، وخصوصا البصرة وأم قصر وميناء الفاو، إلو أهمية كبيرة بالتجارة والنفط والنقل. الاقتصاد بيضل مرتبط بالطاقة والتصدير والأسواق الدولية.
+
+الكهرباء والمياه والزراعة ومشاريع الطاقة والخدمات العامة بيضلوا من اهتمامات الناس. الاحتجاجات والمطالب بظروف معيشية أفضل بتضل حاضرة بالنقاش الاجتماعي.
+
+التغيرات الجوية والحرارة وشح المياه ومستقبل الزراعة كمان من المواضيع المهمة خلال السنة.`
+  },
+  kuwait: {
+    flag:"🇰🇼",
+    title:{de:"Kuwait 2027",ar:"الكويت 2027"},
+    de:`ELIAS SPIRIT sieht Kuwait 2027 vor wichtigen politischen Entscheidungen. Die Regierung, das Parlament, mögliche Veränderungen in der politischen Führung und die Zukunft staatlicher Institutionen stehen im Mittelpunkt.
+
+Das Thema Staatsbürgerschaft und die Situation der Bedoon bleiben gesellschaftlich und politisch besonders wichtig. Die Menschen verfolgen Entscheidungen über Staatsangehörigkeit, Dokumente und rechtliche Gleichbehandlung aufmerksam.
+
+ELIAS SPIRIT sieht grosse Aufmerksamkeit für die Wirtschaft, den Ölsektor, staatliche Einnahmen und neue Finanzentscheidungen. Auch Wohnungsbau, Korruptionsbekämpfung und digitale Dienstleistungen bleiben zentrale Themen.
+
+Sicherheit, Flughäfen, diplomatische Vertretungen und regionale Beziehungen werden weiterhin intensiv diskutiert. Gesundheit, Bildung, Häfen, Wetter und gesellschaftliche Fragen gehören ebenfalls zur öffentlichen Debatte.
+
+Sport und Kultur bleiben wichtige Bereiche des öffentlichen Lebens. Die Bevölkerung erwartet stabile Institutionen, gute Dienstleistungen und klare Entscheidungen.`,
+    ar:`إلياس سبيريت بيشوف الكويت بسنة 2027 قدام قرارات سياسية مهمة. الحكومة ومجلس الأمة والتغييرات المحتملة بالقيادة السياسية ومستقبل المؤسسات الرسمية بيكونوا بواجهة الأحداث.
+
+ملف الجنسية ووضع البدون بيضلوا من أهم المواضيع الاجتماعية والسياسية. الناس بتتابع القرارات المتعلقة بالجنسية والأوراق والمساواة القانونية باهتمام كبير.
+
+إلياس سبيريت بيشوف اهتمام واسع بالاقتصاد وقطاع النفط وإيرادات الدولة والقرارات المالية الجديدة. كمان الإسكان ومكافحة الفساد والخدمات الرقمية بيضلوا ملفات أساسية.
+
+الأمان والمطارات والبعثات الدبلوماسية والعلاقات الإقليمية بيضلوا مواضيع نقاش ومتابعة. الصحة والتعليم والموانئ والطقس والقضايا الاجتماعية كمان بيكونوا حاضرين.
+
+الرياضة والثقافة بيضلوا جزء مهم من الحياة العامة. الناس بتتطلع لمؤسسات مستقرة وخدمات جيدة وقرارات واضحة.`
+  },
+  europe: {
+    flag:"🇪🇺",
+    title:{de:"Europa 2027",ar:"أوروبا 2027"},
+    de:`ELIAS SPIRIT sieht Europa 2027 mit grossen politischen und wirtschaftlichen Aufgaben. Deutschland, Frankreich, Grossbritannien, Italien, Spanien, Belgien, die Niederlande und Griechenland beschäftigen sich mit Sicherheit, Migration, Wirtschaft und gesellschaftlichem Zusammenhalt.
+
+Die Beziehungen zwischen den europäischen Staaten und die Zusammenarbeit innerhalb der europäischen Institutionen bleiben wichtig. Die Debatte über Verteidigung, Energie, Lebenshaltungskosten und Arbeitsplätze prägt die Politik.
+
+ELIAS SPIRIT sieht grosse Aufmerksamkeit für die wirtschaftliche Lage, die Industrie, Landwirtschaft und Energieversorgung. Auch Streiks, Proteste und Forderungen nach sozialen Verbesserungen gehören zu den wichtigen Themen.
+
+Naturereignisse, Waldbrände, Überschwemmungen und extreme Wetterlagen beschäftigen mehrere Regionen. Flughäfen, Bahnverkehr und öffentliche Infrastruktur stehen unter dem Druck, zuverlässig und sicher zu funktionieren.`,
+    ar:`إلياس سبيريت بيشوف أوروبا بسنة 2027 قدام تحديات سياسية واقتصادية كبيرة. ألمانيا وفرنسا وبريطانيا وإيطاليا وإسبانيا وبلجيكا وهولندا واليونان بيهتموا بملفات الأمان والهجرة والاقتصاد والتماسك الاجتماعي.
+
+العلاقات بين الدول الأوروبية والتعاون بين المؤسسات الأوروبية بيضلوا مهمين. النقاش حول الدفاع والطاقة وكلفة المعيشة وفرص العمل بيأثر على السياسة.
+
+إلياس سبيريت بيشوف اهتمام كبير بالوضع الاقتصادي والصناعة والزراعة وتأمين الطاقة. كمان الإضرابات والاحتجاجات والمطالب الاجتماعية بيضلوا من المواضيع البارزة.
+
+الأحداث الطبيعية وحرائق الغابات والفيضانات والطقس القاسي بتشغل عدة مناطق. المطارات والقطارات والبنية التحتية العامة بيضلوا بحاجة للجاهزية والأمان.`
+  },
+  usa: {
+    flag:"🇺🇸",
+    title:{de:"USA 2027",ar:"الولايات المتحدة 2027"},
+    de:`ELIAS SPIRIT sieht die Vereinigten Staaten 2027 im Mittelpunkt internationaler politischer Entscheidungen. Die Politik von Präsident Donald Trump, die Beziehungen zu anderen Staaten und die innenpolitische Debatte bleiben wichtige Themen.
+
+Wirtschaft, Arbeitsplätze, Einwanderung, Energie und die Lage an den Finanzmärkten beschäftigen die Bevölkerung. Die Beziehungen zu China, Russland, Europa und dem Nahen Osten bleiben für die amerikanische Aussenpolitik von grosser Bedeutung.
+
+ELIAS SPIRIT sieht eine starke öffentliche Debatte über Technologie, künstliche Intelligenz, digitale Sicherheit und die Zukunft der amerikanischen Wirtschaft. Auch gesellschaftliche Spannungen und Proteste bleiben Teil des politischen Lebens.`,
+    ar:`إلياس سبيريت بيشوف الولايات المتحدة بسنة 2027 بمركز قرارات سياسية دولية مهمة. سياسة الرئيس دونالد ترامب والعلاقات مع الدول الأخرى والنقاش الداخلي بيضلوا ملفات أساسية.
+
+الاقتصاد وفرص العمل والهجرة والطاقة والأسواق المالية بيشغلوا الناس. العلاقات مع الصين وروسيا وأوروبا والشرق الأوسط بتضل مهمة للسياسة الخارجية الأميركية.
+
+إلياس سبيريت بيشوف نقاش عام قوي حول التكنولوجيا والذكاء الاصطناعي والأمان الرقمي ومستقبل الاقتصاد الأميركي. كمان التوترات الاجتماعية والاحتجاجات بتضل جزء من الحياة السياسية.`
+  },
+  middleeast: {
+    flag:"🕌",
+    title:{de:"Naher Osten und Nordafrika 2027",ar:"الشرق الأوسط وشمال أفريقيا 2027"},
+    de:`ELIAS SPIRIT sieht den Nahen Osten 2027 von politischen Veränderungen und regionalen Beziehungen geprägt. Iran, Israel, die Golfstaaten, die Türkei, Ägypten, Jordanien, Irak, Syrien und Libanon stehen im Mittelpunkt wichtiger Entwicklungen.
+
+Die Beziehungen zwischen Iran und den westlichen Staaten, die Sicherheitslage in der Region und die Zukunft der politischen Vereinbarungen bleiben wichtige Themen. Auch die Lage in Gaza und die palästinensische Frage bleiben von grosser Bedeutung.
+
+In Ägypten, Jordanien und den Golfstaaten stehen Wirtschaft, Energie, Wasser und Infrastruktur im Mittelpunkt. Sudan und Libyen beschäftigen sich weiterhin mit politischen und gesellschaftlichen Herausforderungen.
+
+ELIAS SPIRIT sieht die regionale Wirtschaft eng mit Öl, Handel, Häfen und internationalen Investitionen verbunden.`,
+    ar:`إلياس سبيريت بيشوف الشرق الأوسط بسنة 2027 متأثر بالتغييرات السياسية والعلاقات الإقليمية. إيران وإسرائيل ودول الخليج وتركيا ومصر والأردن والعراق وسوريا ولبنان بيكونوا بمركز تطورات مهمة.
+
+العلاقات بين إيران والدول الغربية والوضع الأمني بالمنطقة ومستقبل التفاهمات السياسية بيضلوا ملفات أساسية. كمان الوضع بغزة والقضية الفلسطينية بيضلوا إلهن أهمية كبيرة.
+
+بمصر والأردن ودول الخليج، الاقتصاد والطاقة والمياه والبنية التحتية بيكونوا بواجهة الاهتمام. السودان وليبيا بيواجهوا تحديات سياسية واجتماعية مستمرة.
+
+إلياس سبيريت بيشوف إنو اقتصاد المنطقة مرتبط بالنفط والتجارة والموانئ والاستثمارات الدولية.`
+  },
+  nature: {
+    flag:"🌋",
+    title:{de:"Natur, Klima und Umwelt",ar:"الطبيعة والمناخ والبيئة"},
+    de:`ELIAS SPIRIT sieht 2027 grosse Aufmerksamkeit für Natur und Klima. Erdbeben, Waldbrände, Überschwemmungen, Stürme und starke Hitze beschäftigen verschiedene Regionen der Welt.
+
+Wasserknappheit und die Versorgung mit Lebensmitteln bleiben wichtige Herausforderungen. Landwirtschaftliche Ernten und die Verfügbarkeit von Wasser beeinflussen die Lebensbedingungen vieler Menschen.
+
+Küstenregionen und Städte beschäftigen sich mit Hochwasser, Unwettern und dem Schutz ihrer Infrastruktur. Die Diskussion über Klimaschutz und erneuerbare Energie gewinnt weiter an Bedeutung.`,
+    ar:`إلياس سبيريت بيشوف بسنة 2027 اهتمام كبير بالطبيعة والمناخ. الزلازل وحرائق الغابات والفيضانات والعواصف والحر الشديد بيشغلوا مناطق مختلفة من العالم.
+
+شح المياه وتأمين المواد الغذائية بيضلوا تحديات مهمة. المحاصيل الزراعية وتوفر المياه بيأثروا على حياة ناس كتير.
+
+المناطق الساحلية والمدن بتهتم بالفيضانات والعواصف وحماية البنية التحتية. والنقاش حول حماية المناخ والطاقة المتجددة بيكبر.`
+  },
+  technology: {
+    flag:"⚡",
+    title:{de:"Cyberangriffe, Strom und Banken",ar:"الهجمات الرقمية والكهرباء والمصارف"},
+    de:`ELIAS SPIRIT sieht digitale Sicherheit 2027 als eines der grossen Themen. Cyberangriffe, technische Störungen und Unterbrechungen digitaler Dienstleistungen beschäftigen Regierungen, Banken und Unternehmen.
+
+Die Stromversorgung und die Stabilität wichtiger Infrastrukturen bleiben zentral. In verschiedenen Ländern stehen Schutzmassnahmen für Energieversorgung, Kommunikation und öffentliche Dienstleistungen im Mittelpunkt.
+
+Banken und Finanzinstitute investieren weiter in digitale Sicherheit. Die Bevölkerung beschäftigt sich stärker mit Datenschutz, elektronischen Zahlungen und der Zuverlässigkeit digitaler Systeme.`,
+    ar:`إلياس سبيريت بيشوف الأمان الرقمي بسنة 2027 من أهم الملفات. الهجمات الإلكترونية والأعطال التقنية وتوقف الخدمات الرقمية بيشغلوا الحكومات والمصارف والشركات.
+
+الكهرباء واستقرار البنية التحتية الأساسية بيضلوا بواجهة الاهتمام. بعدة بلدان بيكون في تركيز على حماية الطاقة والاتصالات والخدمات العامة.
+
+المصارف والمؤسسات المالية بتزيد اهتمامها بالأمان الرقمي. والناس بتصير تتابع أكتر موضوع حماية البيانات والدفع الإلكتروني وثبات الأنظمة الرقمية.`
+  },
+  travel: {
+    flag:"✈️",
+    title:{de:"Luftfahrt, Flughäfen und Reisen",ar:"الطيران والمطارات والسفر"},
+    de:`ELIAS SPIRIT sieht die internationale Luftfahrt 2027 mit grossen organisatorischen und sicherheitspolitischen Aufgaben. Flughäfen, Fluggesellschaften und Grenzbehörden stehen im Mittelpunkt von Diskussionen über Sicherheit und Zuverlässigkeit.
+
+Politische Spannungen und regionale Krisen beeinflussen Flugrouten und Reiseplanung. Reisende achten stärker auf Informationen, Änderungen und die Lage an internationalen Flughäfen.
+
+ELIAS SPIRIT sieht weitere Investitionen in digitale Systeme, Kontrollen und die Modernisierung von Flughäfen.`,
+    ar:`إلياس سبيريت بيشوف قطاع الطيران الدولي بسنة 2027 قدام مسؤوليات تنظيمية وأمنية كبيرة. المطارات وشركات الطيران والجهات الحدودية بيكونوا بواجهة النقاش حول الأمان والانتظام.
+
+التوترات السياسية والأزمات الإقليمية بتأثر على مسارات الرحلات وتنظيم السفر. المسافرون بيهتموا أكتر بالمعلومات والتغييرات والوضع بالمطارات الدولية.
+
+إلياس سبيريت بيشوف استثمارات إضافية بالأنظمة الرقمية وإجراءات الأمان وتحديث المطارات.`
+  },
+  society: {
+    flag:"👥",
+    title:{de:"Gesellschaft, Proteste und Alltag",ar:"المجتمع والاحتجاجات والحياة اليومية"},
+    de:`ELIAS SPIRIT sieht 2027 in vielen Ländern eine starke gesellschaftliche Debatte. Die Kosten des Lebens, Arbeitsplätze, Wohnungen, Gesundheit und Bildung stehen im Mittelpunkt.
+
+Proteste, Streiks und Forderungen nach politischen Reformen prägen die öffentliche Diskussion. Junge Menschen verlangen mehr Möglichkeiten und eine sichere Zukunft.
+
+Auch Fragen der Gleichberechtigung, persönlicher Freiheit und gesellschaftlicher Teilhabe bleiben wichtig. Die Menschen erwarten transparente Entscheidungen und funktionierende staatliche Dienstleistungen.`,
+    ar:`إلياس سبيريت بيشوف بسنة 2027 نقاش اجتماعي واسع ببلدان كتيرة. كلفة المعيشة وفرص العمل والسكن والصحة والتعليم بيكونوا بواجهة الاهتمام.
+
+الاحتجاجات والإضرابات والمطالب بالإصلاح السياسي بتأثر على النقاش العام. الشباب بدهم فرص أكتر ومستقبل مستقر.
+
+كمان المساواة والحرية الشخصية والمشاركة بالمجتمع بيضلوا مواضيع مهمة. الناس بتتطلع لقرارات واضحة وخدمات رسمية شغالة.`
+  },
+  culture: {
+    flag:"🎭",
+    title:{de:"Prominente, Kunst und Unterhaltung",ar:"المشاهير والفن والترفيه"},
+    de:`ELIAS SPIRIT sieht 2027 ein Jahr mit viel öffentlicher Aufmerksamkeit für Prominente, Künstlerinnen und Künstler sowie die Unterhaltungsbranche.
+
+Neue Projekte, persönliche Veränderungen, Beziehungen und öffentliche Diskussionen beschäftigen Fans und Medien. Musik, Film, Fernsehen und digitale Plattformen verändern weiterhin die Unterhaltungswelt.
+
+Auch arabische und internationale Künstler stehen mit neuen Werken und Auftritten im Mittelpunkt des Interesses.`,
+    ar:`إلياس سبيريت بيشوف سنة 2027 فيها اهتمام إعلامي كبير بالمشاهير والفنانين وعالم الترفيه.
+
+المشاريع الجديدة والتغييرات الشخصية والعلاقات والنقاشات العامة بتشغل الجمهور والإعلام. الموسيقى والأفلام والتلفزيون والمنصات الرقمية بيكملوا بتغيير عالم الترفيه.
+
+الفنانون العرب والعالميون بيضلوا تحت الأضواء من خلال أعمال جديدة وإطلالات ومشاريع فنية.`
+  },
+  humanity: {
+    flag:"✨",
+    title:{de:"Zukunft der Menschheit",ar:"مستقبل البشرية"},
+    de:`ELIAS SPIRIT sieht die Menschheit 2027 an einem wichtigen Punkt zwischen technologischem Fortschritt und menschlicher Verantwortung.
+
+Künstliche Intelligenz, Medizin, Bildung und neue Energieformen verändern den Alltag. Gleichzeitig wächst die Verantwortung, Technik sinnvoll und zum Schutz der Menschen einzusetzen.
+
+Die Zukunft hängt nicht nur von politischen Entscheidungen ab, sondern auch davon, wie Menschen miteinander umgehen. Frieden, Mitgefühl, Bildung und Zusammenarbeit bleiben wichtige Grundlagen für kommende Generationen.`,
+    ar:`إلياس سبيريت بيشوف البشرية بسنة 2027 بمرحلة مهمة بين التقدم التكنولوجي والمسؤولية الإنسانية.
+
+الذكاء الاصطناعي والطب والتعليم ومصادر الطاقة الجديدة عم يغيروا الحياة اليومية. وبنفس الوقت بتكبر المسؤولية باستعمال التكنولوجيا بطريقة مفيدة وتحمي الناس.
+
+المستقبل مش مرتبط بس بالقرارات السياسية، كمان بطريقة تعامل الناس مع بعض. السلام والتعاطف والتعليم والتعاون بيضلوا أساس مهم للأجيال الجاية.`
+  }
+};
+
+let language = "de";
+let visitorAge = null;
+let visitorZodiac = "";
+let waitingInterval = null;
+let checkingInterval = null;
+let speechActive = false;
+
+const $ = id => document.getElementById(id);
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value;
 }
 
-function calculateAge(date) {
-    const today = new Date();
-    let age = today.getFullYear() - date.getFullYear();
-    const monthDifference = today.getMonth() - date.getMonth();
-    if (monthDifference < 0 ||
-        (monthDifference === 0 && today.getDate() < date.getDate())) {
-        age--;
-    }
-    return age;
+function populateDateFields() {
+  const day = $("birthDay");
+  const month = $("birthMonth");
+  for (let i = 1; i <= 31; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    day.appendChild(option);
+  }
+  const monthsDe = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  const monthsAr = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+  monthsDe.forEach((name, i) => {
+    const option = document.createElement("option");
+    option.value = i + 1;
+    option.textContent = name;
+    month.appendChild(option);
+  });
+  day.options[0].textContent = translations.de.dayPlaceholder;
+  month.options[0].textContent = translations.de.monthPlaceholder;
+  day.dataset.ready = "yes";
+  month.dataset.ready = "yes";
+  day.addEventListener("change", validateDatePreview);
+  month.addEventListener("change", validateDatePreview);
+  $("birthYear").addEventListener("input", validateDatePreview);
+  day.dataset.monthsDe = JSON.stringify(monthsDe);
+  day.dataset.monthsAr = JSON.stringify(monthsAr);
 }
 
-function checkAge() {
-    const value = document.getElementById("birthDate").value;
-    const error = document.getElementById("ageError");
-    const date = value ? new Date(value + "T12:00:00") : null;
-
-    error.textContent = "";
-
-    if (!date || isNaN(date.getTime())) {
-        error.textContent = translations[currentLanguage].invalid;
-        return;
-    }
-
-    if (date > new Date()) {
-        error.textContent = translations[currentLanguage].future;
-        return;
-    }
-
-    const age = calculateAge(date);
-
-    if (age < 18) {
-        error.textContent = translations[currentLanguage].tooYoung;
-        return;
-    }
-
-    visitorAge = age;
-    visitorZodiac = getZodiac(date);
-
-    document.getElementById("ageProgress").classList.remove("hidden");
-    document.getElementById("ageButton").disabled = true;
-
-    let progress = 0;
-    const bar = document.getElementById("ageProgressInner");
-
-    ageInterval = setInterval(() => {
-        progress += 2.5;
-        bar.style.width = progress + "%";
-
-        if (progress >= 100) {
-            clearInterval(ageInterval);
-            showAgeMessage(age);
-            showZodiac();
-            setTimeout(() => {
-                document.getElementById("ageGate").classList.add("hidden");
-                document.getElementById("waiting").classList.remove("hidden");
-                startWaiting();
-            }, 1800);
-        }
-    }, 100);
+function validateDatePreview() {
+  $("ageError").textContent = "";
 }
 
-function showAgeMessage(age) {
-    const result = document.getElementById("ageResult");
-    result.innerHTML = "";
-
-    const ageLine = document.createElement("p");
-    ageLine.textContent = translations[currentLanguage].ageText(age);
-
-    const blessing = document.createElement("p");
-    blessing.textContent = translations[currentLanguage].blessing;
-    blessing.className = "gold";
-
-    const joke = document.createElement("p");
-    joke.textContent = translations[currentLanguage].joke(age);
-
-    result.append(ageLine, blessing, joke);
+function getAge(y, m, d) {
+  const today = new Date();
+  let age = today.getFullYear() - y;
+  if (today.getMonth() + 1 < m ||
+      (today.getMonth() + 1 === m && today.getDate() < d)) age--;
+  return age;
 }
 
-function getZodiac(date) {
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
+function getZodiac(day, month) {
+  const signs = [
+    ["Steinbock","Capricorn","الجدي"],["Wassermann","Aquarius","الدلو"],
+    ["Fische","Pisces","الحوت"],["Widder","Aries","الحمل"],
+    ["Stier","Taurus","الثور"],["Zwillinge","Gemini","الجوزاء"],
+    ["Krebs","Cancer","السرطان"],["Löwe","Leo","الأسد"],
+    ["Jungfrau","Virgo","العذراء"],["Waage","Libra","الميزان"],
+    ["Skorpion","Scorpio","العقرب"],["Schütze","Sagittarius","القوس"]
+  ];
+  const boundaries = [20,19,21,20,21,21,23,23,23,23,22,22];
+  let index = month - 1;
+  if (day < boundaries[index]) index = (index + 11) % 12;
+  return signs[index];
+}
 
-    const ranges = [
-        {name:"Steinbock", ar:"الجدي", icon:"♑", from:[12,22], to:[1,19], index:0},
-        {name:"Wassermann", ar:"الدلو", icon:"♒", from:[1,20], to:[2,18], index:1},
-        {name:"Fische", ar:"الحوت", icon:"♓", from:[2,19], to:[3,20], index:2},
-        {name:"Widder", ar:"الحمل", icon:"♈", from:[3,21], to:[4,19], index:3},
-        {name:"Stier", ar:"الثور", icon:"♉", from:[4,20], to:[5,20], index:4},
-        {name:"Zwillinge", ar:"الجوزاء", icon:"♊", from:[5,21], to:[6,20], index:5},
-        {name:"Krebs", ar:"السرطان", icon:"♋", from:[6,21], to:[7,22], index:6},
-        {name:"Löwe", ar:"الاسد", icon:"♌", from:[7,23], to:[8,22], index:7},
-        {name:"Jungfrau", ar:"العذراء", icon:"♍", from:[8,23], to:[9,22], index:8},
-        {name:"Waage", ar:"الميزان", icon:"♎", from:[9,23], to:[10,22], index:9},
-        {name:"Skorpion", ar:"العقرب", icon:"♏", from:[10,23], to:[11,21], index:10},
-        {name:"Schütze", ar:"القوس", icon:"♐", from:[11,22], to:[12,21], index:11}
-    ];
+function zodiacOutlook(sign) {
+  if (language === "de") {
+    return `ELIAS SPIRIT wünscht dem Sternzeichen ${sign[0]} ein Jahr mit neuen Erfahrungen, mehr Klarheit und wichtigen persönlichen Entscheidungen. Gesundheit, innere Ruhe und gute Beziehungen sollen im Mittelpunkt stehen.`;
+  }
+  return `إلياس سبيريت بيتمنى لمواليد برج ${sign[2]} سنة فيها تجارب جديدة ووضوح أكتر وقرارات شخصية مهمة. الصحة وراحة البال والعلاقات الطيبة لازم يضلوا من الأولويات.`;
+}
 
-    for (const sign of ranges) {
-        const afterStart = month > sign.from[0] ||
-            (month === sign.from[0] && day >= sign.from[1]);
-        const beforeEnd = month < sign.to[0] ||
-            (month === sign.to[0] && day <= sign.to[1]);
-
-        if (sign.from[0] > sign.to[0]) {
-            if (afterStart || beforeEnd) return sign;
-        } else if (afterStart && beforeEnd) {
-            return sign;
-        }
+function showChecking(age, sign) {
+  visitorAge = age;
+  visitorZodiac = sign;
+  $("ageSection").classList.add("hidden");
+  $("checkingSection").classList.remove("hidden");
+  let progress = 0;
+  checkingInterval = setInterval(() => {
+    progress += 2.5;
+    $("checkingProgress").style.width = Math.min(progress, 100) + "%";
+    if (progress >= 100) {
+      clearInterval(checkingInterval);
+      setTimeout(() => {
+        $("checkingSection").classList.add("hidden");
+        showWaiting(sign);
+      }, 150);
     }
-    return ranges[0];
+  }, 100);
 }
 
-function showZodiac() {
-    if (!visitorZodiac) return;
+function showWaiting(sign) {
+  $("waitingSection").classList.remove("hidden");
+  const t = translations[language];
+  $("waitingMessage").textContent = t.waitMessages[0];
+  $("zodiacResult").textContent = language === "de"
+    ? `Dein Sternzeichen: ${sign[0]}`
+    : `برجك: ${sign[2]}`;
+  $("zodiacForecast").textContent = zodiacOutlook(sign);
+  $("countdown").textContent = "30";
+  let seconds = 30;
+  let messageIndex = 0;
+  $("waitingProgress").style.width = "0%";
+  waitingInterval = setInterval(() => {
+    seconds--;
+    $("countdown").textContent = seconds;
+    $("waitingProgress").style.width = ((30 - seconds) / 30 * 100) + "%";
+    if ((30 - seconds) % 4 === 0) {
+      messageIndex = Math.min(messageIndex + 1, t.waitMessages.length - 1);
+      $("waitingMessage").textContent = t.waitMessages[messageIndex];
+    }
+    if (seconds <= 0) openForecasts();
+  }, 1000);
+}
 
+function openForecasts() {
+  if (waitingInterval) clearInterval(waitingInterval);
+  $("waitingSection").classList.add("hidden");
+  $("forecastPage").classList.remove("hidden");
+  renderForecasts();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderForecasts() {
+  const t = translations[language];
+  setText("forecastHeading", t.forecastHeading);
+  setText("forecastIntro", t.forecastIntro);
+  const nav = $("forecastNav");
+  const content = $("forecastContent");
+  nav.replaceChildren();
+  content.replaceChildren();
+
+  t.sections.forEach(([id, label]) => {
+    const link = document.createElement("a");
+    link.href = "#" + id;
+    link.textContent = label;
+    nav.appendChild(link);
+  });
+
+  Object.entries(forecasts).forEach(([id, item]) => {
+    const article = document.createElement("article");
+    article.className = "forecast-card";
+    article.id = id;
+
+    const heading = document.createElement("h3");
+    heading.innerHTML = `<span class="flag">${item.flag}</span>`;
+    heading.appendChild(document.createTextNode(item.title[language]));
+    article.appendChild(heading);
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item[language];
+    article.appendChild(paragraph);
+
+    const controls = document.createElement("div");
+    controls.className = "audio-controls";
+
+    const play = document.createElement("button");
+    play.type = "button";
+    play.textContent = t.read;
+    play.addEventListener("click", () => speakText(item[language]));
+
+    const pause = document.createElement("button");
+    pause.type = "button";
+    pause.textContent = t.pause;
+    pause.addEventListener("click", pauseSpeech);
+
+    const stop = document.createElement("button");
+    stop.type = "button";
+    stop.textContent = t.stop;
+    stop.addEventListener("click", stopSpeech);
+
+    controls.append(play, pause, stop);
+    article.appendChild(controls);
+
+    const back = document.createElement("p");
+    back.className = "center";
+    const backLink = document.createElement("a");
+    backLink.href = "#forecastNav";
+    backLink.textContent = t.nav;
+    backLink.style.color = "#ffe9ad";
+    backLink.style.textDecoration = "none";
+    back.appendChild(backLink);
+    article.appendChild(back);
+
+    content.appendChild(article);
+  });
+
+  $("forecastPage").classList.toggle("rtl", language === "ar");
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert(language === "de"
+      ? "Die Vorlesefunktion wird von diesem Browser nicht unterstützt."
+      : "ميزة القراءة الصوتية مش مدعومة بهالمتصفح.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = language === "de" ? "de-DE" : "ar-LB";
+  utterance.rate = 0.92;
+  utterance.pitch = 1;
+  utterance.onstart = () => { speechActive = true; };
+  utterance.onend = () => { speechActive = false; };
+  window.speechSynthesis.speak(utterance);
+}
+
+function pauseSpeech() {
+  if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause();
+  }
+}
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  speechActive = false;
+}
+
+function changeLanguage() {
+  language = language === "de" ? "ar" : "de";
+  document.documentElement.lang = language === "de" ? "de" : "ar";
+  document.body.classList.toggle("rtl", language === "ar");
+  $("languageToggle").textContent = language === "de" ? "العربية" : "Deutsch";
+
+  const t = translations[language];
+  Object.keys(t).forEach(key => {
+    if (typeof t[key] === "string" && $(key)) setText(key, t[key]);
+  });
+
+  $("dayLabel").textContent = t.dayLabel;
+  $("monthLabel").textContent = t.monthLabel;
+  $("yearLabel").textContent = t.yearLabel;
+  $("birthDay").options[0].textContent = t.dayPlaceholder;
+  $("birthMonth").options[0].textContent = t.monthPlaceholder;
+  $("checkAge").textContent = t.checkAge;
+  $("checkingTitle").textContent = t.checkingTitle;
+  $("checkingText").textContent = t.checkingText;
+  $("checkingStatus").textContent = t.checkingStatus;
+  $("waitingTitle").textContent = t.waitingTitle;
+  $("waitingSmall").textContent = t.waitingSmall;
+  $("fullZodiacNote").textContent = t.fullZodiacNote;
+  $("openNow").textContent = t.openNow;
+
+  if (visitorAge !== null && visitorZodiac) {
     const sign = visitorZodiac;
-    const details = zodiacSigns[sign.index];
-
-    document.getElementById("waitZodiac").textContent = sign.icon;
-    document.getElementById("zodiacTitle").textContent =
-        currentLanguage === "de"
-        ? "Dein Sternzeichen: " + sign.name
-        : "برجك: " + sign.ar;
-
-    document.getElementById("zodiacForecast").textContent =
-        currentLanguage === "de" ? details.de : details.arText;
+    $("zodiacResult").textContent = language === "de"
+      ? `Dein Sternzeichen: ${sign[0]}`
+      : `برجك: ${sign[2]}`;
+    $("zodiacForecast").textContent = zodiacOutlook(sign);
+  }
+  if (!$("waitingSection").classList.contains("hidden")) {
+    $("waitingMessage").textContent = t.waitMessages[0];
+  }
+  if (!$("forecastPage").classList.contains("hidden")) renderForecasts();
 }
 
-function startWaiting() {
-    let seconds = 30;
-    let messageIndex = 0;
+$("checkAge").addEventListener("click", () => {
+  const day = Number($("birthDay").value);
+  const month = Number($("birthMonth").value);
+  const year = Number($("birthYear").value);
+  const now = new Date();
+  const entered = new Date(year, month - 1, day);
+  const valid = day && month && year >= 1900 &&
+    year <= now.getFullYear() &&
+    entered.getFullYear() === year &&
+    entered.getMonth() === month - 1 &&
+    entered.getDate() === day;
 
-    const countdown = document.getElementById("countdown");
-    const message = document.getElementById("waitingMessage");
-    const progress = document.getElementById("waitProgress");
+  if (!valid) {
+    $("ageError").textContent = translations[language].error;
+    return;
+  }
+  const age = getAge(year, month, day);
+  if (age < 18) {
+    $("ageError").textContent = translations[language].underage;
+    return;
+  }
+  const sign = getZodiac(day, month);
+  $("ageError").textContent = "";
+  showChecking(age, sign);
+});
 
-    function updateMessage() {
-        message.textContent = waitingMessages[currentLanguage][messageIndex];
-        messageIndex = (messageIndex + 1) % waitingMessages[currentLanguage].length;
-    }
+$("openNow").addEventListener("click", openForecasts);
+$("languageToggle").addEventListener("click", changeLanguage);
 
-    updateMessage();
-
-    const messageTimer = setInterval(updateMessage, 4300);
-
-    waitInterval = setInterval(() => {
-        seconds--;
-        countdown.textContent = seconds;
-        progress.style.width = ((30 - seconds) / 30 * 100) + "%";
-
-        if (seconds <= 0) {
-            clearInterval(waitInterval);
-            clearInterval(messageTimer);
-            document.getElementById("waiting").classList.add("hidden");
-            document.getElementById("forecasts").classList.remove("hidden");
-            window.scrollTo({top: 0, behavior: "smooth"});
-        }
-    }, 1000);
-}
+populateDateFields();
 </script>
-
 </body>
 </html>
