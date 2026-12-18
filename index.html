@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>Prognosen 2027 | ELIAS SPIRIT</title>
+<style>
+:root{
+  --gold:#d8b56b;
+  --gold2:#f4dda2;
+  --bg:#080a14;
+  --panel:rgba(20,23,42,.88);
+  --text:#f4f0e7;
+  --muted:#b9b6c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(94,71,143,.28),transparent 48%),
+    radial-gradient(ellipse at 90% 55%,rgba(30,75,105,.18),transparent 45%),
+    linear-gradient(180deg,#090b18,#101124 55%,#080a14);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%,#fff8 50%,transparent 100%),
+    radial-gradient(1px 1px at 75% 15%,#fff9 50%,transparent 100%),
+    radial-gradient(2px 2px at 48% 65%,#e6d4a9aa 50%,transparent 100%),
+    radial-gradient(1px 1px at 85% 80%,#fff8 50%,transparent 100%),
+    radial-gradient(1px 1px at 25% 88%,#fff8 50%,transparent 100%);
+  background-size:300px 300px,400px 400px,500px 500px,350px 350px,450px 450px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--gold2)}
+.hidden{display:none!important}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:18px 5%;border-bottom:1px solid #d8b56b38;
+  background:#080a14c9;backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:10;
+}
+.brand{font-family:Arial,sans-serif;font-weight:800;letter-spacing:4px;color:var(--gold2)}
+.brand small{display:block;font-size:10px;letter-spacing:3px;margin-top:5px;color:#c9c1b2}
+.lang-switch{display:flex;gap:7px}
+.lang-switch button,.gold-button{
+  border:1px solid var(--gold);border-radius:30px;padding:9px 16px;
+  color:var(--gold2);background:transparent;
+}
+.lang-switch button.active,.gold-button{
+  background:linear-gradient(135deg,#a77b38,#e3c47e);
+  color:#171321;font-weight:bold;
+}
+.hero{
+  text-align:center;padding:80px 20px 55px;
+  background:radial-gradient(ellipse at center,rgba(132,101,166,.18),transparent 65%);
+}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif}
+.hero h1{font-size:clamp(38px,7vw,76px);margin:18px 0;color:var(--gold2);font-weight:normal}
+.hero p{max-width:760px;margin:0 auto;color:#d0ccda;line-height:1.8;font-size:17px}
+.hero-symbol{font-size:45px;color:var(--gold);margin-bottom:20px}
+.container{width:min(1100px,92%);margin:auto}
+.notice{
+  border:1px solid #d8b56b66;background:#171628cc;
+  padding:22px;border-radius:15px;text-align:center;
+  color:#ddd6c9;line-height:1.8;margin:0 auto 35px;
+}
+.notice strong{color:var(--gold2)}
+.section-title{
+  text-align:center;color:var(--gold2);font-size:30px;
+  font-weight:normal;margin:55px 0 25px;
+}
+.intro{
+  text-align:center;color:var(--muted);line-height:1.8;
+  max-width:760px;margin:0 auto 28px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:17px;margin:25px 0 55px;
+}
+.forecast-card{
+  border:1px solid #d8b56b55;border-radius:17px;
+  background:linear-gradient(145deg,rgba(31,31,55,.94),rgba(14,17,32,.96));
+  overflow:hidden;box-shadow:0 12px 35px #0004;
+}
+.forecast-card summary{
+  list-style:none;padding:23px;cursor:pointer;min-height:105px;
+  display:flex;align-items:center;gap:15px;
+}
+.forecast-card summary::-webkit-details-marker{display:none}
+.forecast-card summary:after{
+  content:"＋";margin-left:auto;color:var(--gold);font-size:23px;
+}
+.forecast-card[open] summary:after{content:"−"}
+.card-icon{font-size:29px}
+.card-title{font-size:20px;color:var(--gold2)}
+.card-sub{font:12px Arial,sans-serif;color:#aaa6b5;margin-top:6px}
+.card-content{
+  border-top:1px solid #d8b56b38;padding:22px 24px 25px;
+  line-height:1.85;color:#e3dfeb;font-size:16px;
+}
+.card-content p{margin:0 0 14px}
+.card-content p:last-child{margin-bottom:0}
+.tag{
+  display:inline-block;color:var(--gold2);border:1px solid #d8b56b55;
+  padding:4px 10px;border-radius:20px;font:11px Arial,sans-serif;
+  margin-bottom:13px;
+}
+.social{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0;
+}
+.social a{
+  text-decoration:none;border:1px solid #d8b56b88;border-radius:30px;
+  padding:12px 19px;background:#17182a;color:var(--gold2);
+  font:14px Arial,sans-serif;transition:.2s;
+}
+.social a:hover{background:#d8b56b;color:#171321}
+footer{
+  text-align:center;padding:45px 20px 35px;margin-top:60px;
+  border-top:1px solid #d8b56b44;color:#aaa6b5;line-height:2;
+}
+footer .footer-brand{color:var(--gold2);letter-spacing:3px}
+#ageGate,#welcomeGate{
+  position:fixed;inset:0;z-index:100;background:#080a14f5;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.gate-box{
+  width:min(520px,100%);text-align:center;padding:35px 25px;
+  border:1px solid #d8b56b88;border-radius:22px;
+  background:linear-gradient(145deg,#222039,#0d1020);
+  box-shadow:0 20px 80px #000b;
+}
+.gate-box h2{color:var(--gold2);font-size:30px;font-weight:normal}
+.gate-box p{color:#d0ccda;line-height:1.8}
+.gate-box input{
+  display:block;margin:20px auto;width:min(290px,100%);
+  padding:13px;border-radius:9px;border:1px solid var(--gold);
+  background:#101426;color:white;
+}
+.gate-error{color:#ffaaa5;min-height:24px;font:14px Arial,sans-serif}
+.countdown{font-size:42px;color:var(--gold2);margin:18px}
+.progress{
+  height:7px;background:#ffffff20;border-radius:10px;overflow:hidden;margin:20px 0;
+}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width 1s linear}
+.gate-social{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:20px 0}
+.gate-social a{
+  font:13px Arial,sans-serif;text-decoration:none;padding:10px 13px;
+  border:1px solid #d8b56b88;border-radius:25px;color:var(--gold2);
+}
+.gate-social a:hover{background:var(--gold);color:#171321}
+#enterButton:disabled{opacity:.35;cursor:not-allowed}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .topbar{direction:rtl}
+[dir="rtl"] .forecast-card summary{direction:rtl}
+[dir="rtl"] .forecast-card summary:after{margin-left:0;margin-right:auto}
+[dir="rtl"] .card-content{direction:rtl}
+[dir="rtl"] .hero p,[dir="rtl"] .intro{text-align:center}
+@media(max-width:600px){
+  .topbar{padding:14px 4%}
+  .brand{letter-spacing:2px;font-size:14px}
+  .hero{padding-top:55px}
+  .hero p{font-size:15px}
+  .section-title{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<!-- Altersabfrage -->
+<div id="ageGate">
+  <div class="gate-box">
+    <div class="hero-symbol">✧</div>
+    <div class="eyebrow">ELIAS SPIRIT</div>
+    <h2 id="ageTitle">Willkommen bei ELIAS SPIRIT</h2>
+    <p id="ageText">Diese Website ist ausschließlich für Personen ab 18 Jahren bestimmt. Bitte gib dein Geburtsdatum ein.</p>
+    <input type="date" id="birthDate" aria-label="Geburtsdatum">
+    <div class="gate-error" id="ageError"></div>
+    <button class="gold-button" id="ageButton" onclick="checkAge()">Bestätigen und weiter</button>
+    <p style="font-size:12px;color:#aaa" id="ageFoot">Dein Geburtsdatum wird von dieser Seite nicht gespeichert.</p>
+  </div>
+</div>
+
+<!-- 30 Sekunden Begrüßung -->
+<div id="welcomeGate" class="hidden">
+  <div class="gate-box">
+    <div class="hero-symbol">✧</div>
+    <div class="eyebrow">ELIAS SPIRIT</div>
+    <h2 id="welcomeTitle">Ein besonderer Moment für dich</h2>
+    <p id="welcomeText">Schön, dass du hier bist. Während du wartest, kannst du Elias Spirit auf seinen sozialen Kanälen besuchen und begleiten.</p>
+    <div class="countdown" id="countdown">30</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <p id="followText">Folge ELIAS SPIRIT:</p>
+    <div class="gate-social">
+      <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/elias.spirit/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <button class="gold-button" id="enterButton" disabled onclick="enterSite()"> <span id="enterText">Bitte einen Moment warten …</span> </button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">ELIAS SPIRIT<small id="brandSub">GEDANKEN · INTUITION · ZUKUNFT</small></div>
+  <div class="lang-switch">
+    <button id="deBtn" class="active" onclick="setLanguage('de')">DE</button>
+    <button id="arBtn" onclick="setLanguage('ar')">عربي</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-symbol">✧ ◇ ✧</div>
+  <div class="eyebrow" id="heroEyebrow">EIN BLICK IN DAS JAHR 2027</div>
+  <h1 id="heroTitle">Die Prognosen 2027</h1>
+  <p id="heroDescription">Gedanken über die Welt, ihre Veränderungen und mögliche Entwicklungen. Entdecke die verschiedenen Themen und Länderprognosen von ELIAS SPIRIT.</p>
+</section>
+
+<div class="container">
+  <div class="notice">
+    <strong id="noticeTitle">Ein wichtiger Hinweis</strong><br>
+    <span id="noticeText">Alle hier veröffentlichten Prognosen sind persönliche Gedanken, Einschätzungen, Intuitionen und hellseherische Deutungen von Elias. Sie sind keine gesicherten Tatsachen. Die Zukunft ist nicht festgeschrieben. Eine Vorhersage kann eintreffen, teilweise eintreffen oder ganz anders verlaufen.</span>
+  </div>
+
+  <h2 class="section-title" id="worldHeading">🌍 Die Welt im Jahr 2027</h2>
+  <p class="intro" id="worldIntro">Internationale Entwicklungen, politische Entscheidungen, wirtschaftliche Veränderungen und Themen, die Menschen weltweit beschäftigen könnten.</p>
+  <div class="grid" id="worldGrid"></div>
+
+  <h2 class="section-title" id="countryHeading">✧ Prognosen nach Ländern</h2>
+  <p class="intro" id="countryIntro">Wähle ein Land und öffne das jeweilige Fenster, um die Gedanken und Deutungen für 2027 zu lesen.</p>
+  <div class="grid" id="countryGrid"></div>
+
+  <h2 class="section-title" id="otherHeading">✨ Weitere Themen</h2>
+  <p class="intro" id="otherIntro">Auch Unterhaltung, bekannte Persönlichkeiten und gesellschaftliche Veränderungen gehören zu den Themen dieser Jahresdeutung.</p>
+  <div class="grid" id="otherGrid"></div>
+
+  <div class="notice" style="margin-top:50px">
+    <strong id="closingTitle">Die Zukunft ist nicht festgeschrieben.</strong><br>
+    <span id="closingText">Lies die Prognosen mit Offenheit und bilde dir deine eigene Meinung. Nimm das mit, was dich zum Nachdenken bringt.</span>
+  </div>
+
+  <h2 class="section-title" id="socialHeading">Folge ELIAS SPIRIT</h2>
+  <div class="social">
+    <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/elias.spirit/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="footer-brand">ELIAS SPIRIT</div>
+  <div>Inspiration · إلهام</div>
+  <div id="footerLine">Manchmal trifft die Eingebung nicht sofort.</div>
+  <div style="margin-top:12px">© <span id="year"></span> ELIAS SPIRIT</div>
+</footer>
+
+<script>
+const translations = {
+de:{
+  ageTitle:"Willkommen bei ELIAS SPIRIT",
+  ageText:"Diese Website ist ausschließlich für Personen ab 18 Jahren bestimmt. Bitte gib dein Geburtsdatum ein.",
+  ageFoot:"Dein Geburtsdatum wird von dieser Seite nicht gespeichert.",
+  ageButton:"Bestätigen und weiter",
+  ageError:"Bitte gib ein gültiges Geburtsdatum ein.",
+  underAge:"Der Zugang ist nur ab 18 Jahren möglich.",
+  welcomeTitle:"Ein besonderer Moment für dich",
+  welcomeText:"Schön, dass du hier bist. Während du wartest, kannst du Elias Spirit auf seinen sozialen Kanälen besuchen und begleiten.",
+  followText:"Folge ELIAS SPIRIT:",
+  enterText:"Bitte einen Moment warten …",
+  enterReady:"Jetzt die Prognosen entdecken",
+  brandSub:"GEDANKEN · INTUITION · ZUKUNFT",
+  heroEyebrow:"EIN BLICK IN DAS JAHR 2027",
+  heroTitle:"Die Prognosen 2027",
+  heroDescription:"Gedanken über die Welt, ihre Veränderungen und mögliche Entwicklungen. Entdecke die verschiedenen Themen und Länderprognosen von ELIAS SPIRIT.",
+  noticeTitle:"Ein wichtiger Hinweis",
+  noticeText:"Alle hier veröffentlichten Prognosen sind persönliche Gedanken, Einschätzungen, Intuitionen und hellseherische Deutungen von Elias. Sie sind keine gesicherten Tatsachen. Die Zukunft ist nicht festgeschrieben. Eine Vorhersage kann eintreffen, teilweise eintreffen oder ganz anders verlaufen.",
+  worldHeading:"🌍 Die Welt im Jahr 2027",
+  worldIntro:"Internationale Entwicklungen, politische Entscheidungen, wirtschaftliche Veränderungen und Themen, die Menschen weltweit beschäftigen könnten.",
+  countryHeading:"✧ Prognosen nach Ländern",
+  countryIntro:"Wähle ein Land und öffne das jeweilige Fenster, um die Gedanken und Deutungen für 2027 zu lesen.",
+  otherHeading:"✨ Weitere Themen",
+  otherIntro:"Auch Unterhaltung, bekannte Persönlichkeiten und gesellschaftliche Veränderungen gehören zu den Themen dieser Jahresdeutung.",
+  closingTitle:"Die Zukunft ist nicht festgeschrieben.",
+  closingText:"Lies die Prognosen mit Offenheit und bilde dir deine eigene Meinung. Nimm das mit, was dich zum Nachdenken bringt.",
+  socialHeading:"Folge ELIAS SPIRIT",
+  footerLine:"Manchmal trifft die Eingebung nicht sofort.",
+  open:"Prognose öffnen",
+  world:[
+    ["🌐","Weltpolitik und internationale Beziehungen","Ich sehe 2027 als ein Jahr mit wichtigen politischen Entscheidungen und überraschenden diplomatischen Wendungen. Gespräche zwischen großen Staaten könnten ins Stocken geraten, während neue Kontakte und Verhandlungen entstehen. Die Beziehungen zwischen den USA, China, Russland und europäischen Ländern bleiben ein zentrales Thema."],
+    ["🕊️","Naher Osten und regionale Spannungen","In meiner Deutung bleibt der Nahe Osten eine Region, in der politische und sicherheitspolitische Entwicklungen die internationale Aufmerksamkeit auf sich ziehen. Diplomatische Gespräche, Grenzfragen und Bemühungen um Stabilität könnten immer wieder in den Mittelpunkt rücken."],
+    ["💶","Wirtschaft, Geld und Märkte","Ich sehe ein Jahr mit starken Schwankungen und überraschenden Entscheidungen. Währungen, Gold, Energiepreise und Finanzmärkte könnten zeitweise in Bewegung geraten. Auch Banken und digitale Zahlungsmöglichkeiten könnten vor neuen Herausforderungen stehen."],
+    ["🚢","Energie, Öl und internationale Handelswege","Die Energieversorgung und wichtige Handelsrouten könnten 2027 viel Aufmerksamkeit erhalten. Besonders die Entwicklungen rund um Öl, Gas, Schifffahrt und wichtige Meerengen könnten wirtschaftliche Diskussionen beeinflussen."],
+    ["🤖","Technologie und künstliche Intelligenz","Die künstliche Intelligenz könnte noch stärker in den Alltag, die Arbeitswelt und die Bildung einziehen. Gleichzeitig sehe ich in dieser Deutung Diskussionen über Arbeitsplätze, Datenschutz, digitale Identitäten und die Grenzen automatisierter Systeme."],
+    ["🔐","Cyberwelt und digitale Sicherheit","Cyberangriffe, technische Störungen und Fragen zum Schutz persönlicher Daten könnten international ein wichtiges Thema werden. Unternehmen und öffentliche Einrichtungen könnten ihre digitalen Sicherheitsmaßnahmen überprüfen und verstärken."],
+    ["🌦️","Natur, Klima und Umwelt","Meine Gedanken für 2027 richten sich auch auf Naturereignisse: starke Regenfälle, Überschwemmungen, Hitzeperioden, Waldbrände und Erdbeben könnten in verschiedenen Regionen große Aufmerksamkeit erhalten. Vorsorge und Katastrophenschutz bleiben wichtige Themen."],
+    ["✈️","Flugverkehr und Reisen","Internationale Reisen könnten durch politische Entwicklungen, technische Probleme und Änderungen bei Flugrouten beeinflusst werden. Flughäfen und Fluggesellschaften könnten vor organisatorischen Herausforderungen stehen."],
+    ["🏛️","Gesellschaft und Protestbewegungen","Ich sehe mögliche gesellschaftliche Diskussionen über Lebenshaltungskosten, Wohnen, Bildung und Arbeitsbedingungen. Junge Menschen könnten ihre Forderungen deutlicher sichtbar machen und politische Entscheidungen hinterfragen."],
+    ["🏥","Gesundheit und Versorgung","Gesundheitsversorgung, Medikamentenverfügbarkeit und die Belastung von Krankenhäusern könnten in mehreren Ländern stärker diskutiert werden. Auch neue medizinische Entwicklungen könnten Aufmerksamkeit auf sich ziehen."]
+  ],
+  countries:[
+    ["🇱🇧","Libanon 2027","Meine Deutung sieht den Libanon vor einem Jahr mit wichtigen politischen und gesellschaftlichen Diskussionen. Beirut könnte wieder stärker zum Mittelpunkt öffentlicher Debatten werden. Fragen rund um staatliche Entscheidungen, politische Verantwortung und die Zukunft des Landes könnten die Menschen beschäftigen. Im Süden und an den Grenzen bleibt die Hoffnung auf Stabilität und Sicherheit besonders wichtig. Auch Stromversorgung, Banken, Lebenshaltungskosten, Wiederaufbau und öffentliche Dienstleistungen könnten erneut große Themen werden."],
+    ["🇸🇾","Syrien 2027","Für Syrien sehe ich in meiner persönlichen Deutung ein Jahr mit schwierigen politischen und gesellschaftlichen Fragen. Die Zukunft staatlicher Institutionen, die wirtschaftliche Lage und der Wiederaufbau könnten weiter im Mittelpunkt stehen. Auch die Beziehungen zu Nachbarstaaten, Grenzfragen und die Rückkehr von Menschen in ihre Heimat könnten wichtige Themen bleiben. Die Suche nach Stabilität und einem verlässlichen Alltag könnte für viele Menschen entscheidend sein."],
+    ["🇮🇶","Irak 2027","Meine Gedanken zum Irak richten sich auf politische Entscheidungen, die Sicherheitslage und die Beziehungen zu den Nachbarstaaten. Grenzregionen und die Zusammenarbeit zwischen staatlichen Stellen könnten an Bedeutung gewinnen. Auch wirtschaftliche Fragen, Energieversorgung, Wasserknappheit, Landwirtschaft und öffentliche Dienstleistungen könnten für Diskussionen sorgen. In verschiedenen Regionen könnten Forderungen nach besseren Lebensbedingungen und verlässlicher Versorgung lauter werden."],
+    ["🇰🇼","Kuwait 2027","Für Kuwait sehe ich mehrere innenpolitische und wirtschaftliche Themen. Die Diskussion um Staatsangehörigkeit und entsprechende Verwaltungsentscheidungen könnte viele Menschen beschäftigen. Auch die Frage nach politischer Beteiligung, möglichen Veränderungen in der Regierung und der Zukunft parlamentarischer Prozesse könnte wieder stärker in den Mittelpunkt rücken. Energieprojekte, Wohnraum, Lebenshaltungskosten und digitale Dienstleistungen gehören ebenfalls zu den Themen meiner Deutung."],
+    ["🇩🇪","Deutschland und Europa 2027","In meiner Deutung könnten politische Veränderungen und gesellschaftliche Diskussionen in Europa eine große Rolle spielen. In Deutschland könnten Regierungsentscheidungen, wirtschaftliche Fragen, Energie, Arbeitsplätze und öffentliche Infrastruktur stärker in den Mittelpunkt geraten. Auch die Zusammenarbeit innerhalb Europas und unterschiedliche Positionen der Mitgliedstaaten könnten für Diskussionen sorgen."],
+    ["🇺🇸","USA 2027","Die Vereinigten Staaten könnten in meiner Deutung durch politische Entscheidungen, wirtschaftliche Entwicklungen und Debatten über Technologie und internationale Beziehungen auffallen. Entscheidungen aus Washington könnten Auswirkungen auf Märkte und die Beziehungen zu anderen Staaten haben."],
+    ["🇨🇳","China und Ostasien 2027","China könnte durch wirtschaftliche Entscheidungen und seine internationale Rolle im Mittelpunkt stehen. Die Beziehungen zu den USA und die Entwicklungen rund um Taiwan könnten weiterhin viel Aufmerksamkeit erhalten. Auch Handel, Technologie und regionale Stabilität könnten wichtige Themen sein."],
+    ["🇷🇺","Russland und Ukraine 2027","Meine Deutung richtet den Blick auf die weitere Entwicklung des Konflikts, mögliche Verhandlungen und internationale Bemühungen um eine politische Lösung. Die Beziehungen zwischen Russland, der Ukraine und westlichen Staaten könnten sich verändern. Ob daraus neue Gespräche oder weitere Spannungen entstehen, bleibt offen."]
+  ],
+  other:[
+    ["🎤","Prominente und Unterhaltung","In meiner unterhaltsamen Deutung könnten 2027 bekannte Künstlerinnen und Künstler mit neuen Projekten, musikalischen Veröffentlichungen und überraschenden persönlichen Entwicklungen Aufmerksamkeit erhalten. Auch internationale Kooperationen und neue kreative Wege könnten eine Rolle spielen."],
+    ["🎬","Film, Musik und Medien","Die Unterhaltungsbranche könnte weiter über den Einsatz künstlicher Intelligenz diskutieren. Fragen zu Stimmen, Bildern, Urheberrechten und der Zukunft kreativer Berufe könnten neue Debatten auslösen."],
+    ["🔮","Intuition, Symbole und persönliche Deutung","Diese Prognosen sind eine persönliche intuitive Betrachtung möglicher Entwicklungen. Symbole, Gedanken und Eindrücke können zum Nachdenken anregen, ersetzen aber keine überprüfbaren Informationen oder eine eigene Entscheidung."]
+  ]
+},
+ar:{
+  ageTitle:"أهلاً وسهلاً في ELIAS SPIRIT",
+  ageText:"هالموقع مخصّص للأشخاص اللي عمرن 18 سنة وفوق. لو سمحت حط تاريخ ميلادك.",
+  ageFoot:"تاريخ ميلادك ما رح ينحفظ بهالموقع.",
+  ageButton:"تأكيد ومتابعة",
+  ageError:"لو سمحت حط تاريخ ميلاد صحيح.",
+  underAge:"الدخول متاح بس للي عمرن 18 سنة وفوق.",
+  welcomeTitle:"لحظة حلوة إلك",
+  welcomeText:"أهلاً فيك! بهالوقت فيك تزور صفحات إلياس سبيريت على مواقع التواصل وتتابع جديده.",
+  followText:"تابع ELIAS SPIRIT:",
+  enterText:"ناطرين شوي …",
+  enterReady:"اكتشف التوقعات هلّق",
+  brandSub:"أفكار · حدس · المستقبل",
+  heroEyebrow:"نظرة على سنة 2027",
+  heroTitle:"توقّعات سنة 2027",
+  heroDescription:"أفكار عن العالم والتغييرات والتطوّرات المحتملة. اكتشف المواضيع المختلفة وتوقّعات البلدان مع ELIAS SPIRIT.",
+  noticeTitle:"ملاحظة مهمّة",
+  noticeText:"كل التوقّعات الموجودة هون هي أفكار وقراءات شخصية مبنية على حدس إلياس وبصيرته. مش حقائق مؤكّدة، وما في شي بيضمن إنو الأحداث رح تصير متل ما انذكرت. ممكن التوقّع يتحقّق، يتحقّق جزئياً، أو يصير شي مختلف تماماً. المستقبل مش مكتوب بشكل نهائي.",
+  worldHeading:"🌍 العالم بسنة 2027",
+  worldIntro:"تطوّرات دولية وقرارات سياسية وتغيّرات اقتصادية ومواضيع ممكن تشغل الناس بمختلف أنحاء العالم.",
+  countryHeading:"✧ توقّعات حسب البلدان",
+  countryIntro:"اختار البلد وافتح النافذة لتقرأ أفكار إلياس وتفسيراته لسنة 2027.",
+  otherHeading:"✨ مواضيع إضافية",
+  otherIntro:"الفن والمشاهير والتغيّرات الاجتماعية كمان من المواضيع الموجودة بهالقراءة السنوية.",
+  closingTitle:"المستقبل مش مكتوب بشكل نهائي.",
+  closingText:"اقرأ التوقّعات بانفتاح، وكون رأيك الخاص. خُد منها الشي اللي بيخلّيك تفكّر.",
+  socialHeading:"تابع ELIAS SPIRIT",
+  footerLine:"أوقات الإلهام ما بيجي فوراً.",
+  open:"افتح التوقّع",
+  world:[
+    ["🌐","السياسة والعلاقات الدولية","بحسب قراءتي، سنة 2027 ممكن تحمل قرارات سياسية مهمّة وتغييرات مفاجئة بالعلاقات بين الدول. ممكن نشوف مفاوضات بتتأخّر واتصالات جديدة بين دول كبيرة. العلاقات بين أميركا والصين وروسيا والدول الأوروبية رح تضل من المواضيع الأساسية."],
+    ["🕊️","الشرق الأوسط والتوترات الإقليمية","بشوف إنو الشرق الأوسط رح يضل تحت اهتمام العالم، خصوصاً بملفات السياسة والأمن والحدود. ممكن ترجع المفاوضات والاتصالات الدبلوماسية ومحاولات التهدئة والاستقرار إلى الواجهة."],
+    ["💶","الاقتصاد والمال والأسواق","بحس إنو الأسواق ممكن تشهد تقلّبات وقرارات غير متوقّعة. الدولار والذهب والطاقة والأسواق المالية ممكن يتحرّكوا بشكل لافت. كمان المصارف ووسائل الدفع الإلكترونية ممكن تواجه تحدّيات جديدة."],
+    ["🚢","الطاقة والنفط والتجارة","ملف الطاقة وإمدادات النفط والغاز وطرق التجارة البحرية ممكن ياخد اهتمام كبير. أي تغيير بحركة الشحن أو بالممرّات البحرية المهمة ممكن ينعكس على الأسعار والاقتصاد."],
+    ["🤖","التكنولوجيا والذكاء الاصطناعي","الذكاء الاصطناعي ممكن يصير جزء أكبر من حياتنا اليومية والشغل والتعليم. وبنفس الوقت رح تزيد النقاشات عن الوظائف والخصوصية وحماية البيانات وحدود استخدام التكنولوجيا."],
+    ["🔐","الأمن الإلكتروني والعالم الرقمي","الاختراقات الإلكترونية والأعطال التقنية وحماية المعلومات ممكن يكونوا من أبرز المواضيع. شركات ومؤسسات حكومية ممكن تضطر تراجع أنظمة الحماية الرقمية عندها."],
+    ["🌦️","الطبيعة والمناخ والبيئة","بتوجّه أفكاري كمان نحو أحداث طبيعية ممكن تلفت الأنظار بمناطق مختلفة: أمطار قوية وفيضانات وموجات حر وحرائق وهزّات أرضية. الاستعداد وحماية الناس رح يضلّوا مهمّين."],
+    ["✈️","الطيران والسفر","السفر الدولي ممكن يتأثّر بالتطوّرات السياسية والأعطال التقنية وتغيير مسارات الطيران. المطارات وشركات الطيران ممكن تواجه تحدّيات بتنظيم الرحلات."],
+    ["🏛️","المجتمع والاحتجاجات","ممكن تزيد النقاشات حول غلاء المعيشة والسكن والتعليم وفرص العمل. والشباب ممكن يرفعوا صوتن أكتر للمطالبة بتغييرات وقرارات جديدة."],
+    ["🏥","الصحة والخدمات الطبية","الخدمات الصحية وتوفّر الأدوية والضغط على المستشفيات ممكن يكونوا من المواضيع المطروحة بعدّة بلدان. وكمان ممكن نشوف اهتمام بتطوّرات وعلاجات طبية جديدة."]
+  ],
+  countries:[
+    ["🇱🇧","لبنان 2027","بحسب إحساسي، لبنان قدّام سنة فيها نقاشات سياسية واجتماعية مهمّة. بيروت ممكن ترجع تكون مركز للأخبار والتحرّكات والنقاشات العامة. ملفات الدولة والمسؤولية السياسية ومستقبل البلد رح تضل حاضرة. وبالجنوب، الأمل بالاستقرار والأمان رح يكون أساسي. كمان الكهرباء والمصارف وغلاء المعيشة وإعادة الإعمار والخدمات العامة ممكن يرجعوا بقوة على الواجهة."],
+    ["🇸🇾","سوريا 2027","بالنسبة لسوريا، بشوف سنة فيها أسئلة سياسية واجتماعية صعبة. مستقبل مؤسسات الدولة والوضع الاقتصادي وإعادة الإعمار ممكن يضلّوا من أهم الملفات. كمان العلاقات مع الدول المجاورة والحدود وعودة الناس على بيوتن ممكن ياخدوا اهتمام كبير. الاستقرار والحياة اليومية الآمنة رح يضلّوا من أهم المطالب."],
+    ["🇮🇶","العراق 2027","أفكاري عن العراق بتتعلّق بالقرارات السياسية والوضع الأمني والعلاقات مع الدول المجاورة. ملف الحدود والتنسيق بين الجهات الرسمية ممكن يصير إلو أهمية أكبر. كمان الاقتصاد والطاقة والمياه والزراعة والخدمات العامة ممكن يفتحوا نقاشات واسعة. وممكن تزيد المطالب بتحسين ظروف المعيشة والخدمات."],
+    ["🇰🇼","الكويت 2027","بالكويت، بشوف عدّة ملفات داخلية واقتصادية ممكن ترجع بقوة. موضوع الجنسية والقرارات الإدارية المرتبطة فيه ممكن يشغل ناس كتير. كمان المشاركة السياسية والتغييرات الحكومية ومستقبل الحياة البرلمانية ممكن يرجعوا للنقاش. ومشاريع الطاقة والسكن وغلاء المعيشة والخدمات الرقمية كمان من المواضيع المهمة."],
+    ["🇩🇪","ألمانيا وأوروبا 2027","بحسب قراءتي، التغييرات السياسية والنقاشات الاجتماعية ممكن يكون إلها دور كبير بأوروبا. بألمانيا ممكن ترجع ملفات الحكومة والاقتصاد والطاقة وفرص العمل والبنية التحتية للواجهة. كمان التعاون بين الدول الأوروبية واختلاف مواقفها ممكن يفتح نقاشات جديدة."],
+    ["🇺🇸","الولايات المتحدة 2027","أميركا ممكن تشهد قرارات سياسية وتطوّرات اقتصادية ونقاشات عن التكنولوجيا والعلاقات الدولية. القرارات اللي بتطلع من واشنطن ممكن يكون إلها تأثير على الأسواق والعلاقات مع دول تانية."],
+    ["🇨🇳","الصين وشرق آسيا 2027","الصين ممكن تكون تحت الأضواء بسبب قرارات اقتصادية ودورها الدولي. العلاقة مع أميركا والتطوّرات حول تايوان ممكن يضلّوا من المواضيع المهمة. التجارة والتكنولوجيا والاستقرار بالمنطقة كمان رح يكونوا حاضرين."],
+    ["🇷🇺","روسيا وأوكرانيا 2027","بهالقراءة، الأنظار رح تضل على تطوّر النزاع وإمكانية المفاوضات والجهود الدولية للوصول لحل سياسي. العلاقة بين روسيا وأوكرانيا والدول الغربية ممكن تتغيّر، بس النتيجة بعدها غير محسومة."]
+  ],
+  other:[
+    ["🎤","المشاهير والترفيه","بهالقراءة الترفيهية، ممكن نشوف فنانين ومشاهير يرجعوا بقوة بأعمال جديدة وأغاني ومشاريع وتغييرات بحياتن الشخصية. كمان التعاونات الفنية العالمية ممكن تلفت الأنظار."],
+    ["🎬","السينما والموسيقى والإعلام","قطاع الترفيه ممكن يكمل النقاش حول استخدام الذكاء الاصطناعي بالأفلام والموسيقى. حقوق الصور والأصوات والملكية الفكرية ومستقبل المهن الإبداعية ممكن يصيروا مواضيع أساسية."],
+    ["🔮","الحدس والرموز والقراءة الشخصية","هالتوقّعات هي قراءة شخصية وحدسية لاحتمالات وتطوّرات ممكنة. الأفكار والرموز ممكن تفتح باب للتفكير، بس ما بتحلّ محل المعلومات المؤكّدة أو قرارك الشخصي."]
+  ]
+}
+};
+
+let language="de";
+let timerInterval=null;
+
+function checkAge(){
+  const value=document.getElementById("birthDate").value;
+  const error=document.getElementById("ageError");
+  if(!value){error.textContent=T().ageError;return}
+  const birth=new Date(value+"T00:00:00");
+  const now=new Date();
+  if(Number.isNaN(birth.getTime()) || birth>now){error.textContent=T().ageError;return}
+  let age=now.getFullYear()-birth.getFullYear();
+  const month=now.getMonth()-birth.getMonth();
+  if(month<0 || (month===0 && now.getDate()<birth.getDate()))age--;
+  if(age<18){error.textContent=T().underAge;return}
+  document.getElementById("ageGate").classList.add("hidden");
+  startCountdown();
+}
+function startCountdown(){
+  const gate=document.getElementById("welcomeGate");
+  gate.classList.remove("hidden");
+  let remaining=30;
+  const number=document.getElementById("countdown");
+  const bar=document.getElementById("progressBar");
+  const enter=document.getElementById("enterButton");
+  function tick(){
+    number.textContent=remaining;
+    bar.style.width=((30-remaining)/30*100)+"%";
+    if(remaining<=0){
+      clearInterval(timerInterval);
+      enter.disabled=false;
+      document.getElementById("enterText").textContent=T().enterReady;
+      return;
+    }
+    remaining--;
+  }
+  tick();
+  timerInterval=setInterval(tick,1000);
+}
+function enterSite(){
+  document.getElementById("welcomeGate").classList.add("hidden");
+  window.scrollTo(0,0);
+}
+function T(){return translations[language]}
+function setLanguage(lang){
+  language=lang;
+  document.documentElement.lang=lang==="ar"?"ar":"de";
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.getElementById("deBtn").classList.toggle("active",lang==="de");
+  document.getElementById("arBtn").classList.toggle("active",lang==="ar");
+  const keys=[
+    "ageTitle","ageText","ageFoot","ageButton","welcomeTitle","welcomeText",
+    "followText","brandSub","heroEyebrow","heroTitle","heroDescription",
+    "noticeTitle","noticeText","worldHeading","worldIntro","countryHeading",
+    "countryIntro","otherHeading","otherIntro","closingTitle","closingText",
+    "socialHeading","footerLine"
+  ];
+  keys.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=T()[id];
+  });
+  document.getElementById("enterText").textContent=
+    document.getElementById("enterButton").disabled?T().enterText:T().enterReady;
+  document.getElementById("ageButton").textContent=T().ageButton;
+  document.getElementById("ageError").textContent="";
+  renderCards();
+}
+function makeCard(item){
+  const [icon,title,content]=item;
+  const details=document.createElement("details");
+  details.className="forecast-card";
+  const summary=document.createElement("summary");
+  summary.innerHTML=`<span class="card-icon">${icon}</span><span><span class="card-title">${title}</span><span class="card-sub">${T().open}</span></span>`;
+  const body=document.createElement("div");
+  body.className="card-content";
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent="2027 · ELIAS SPIRIT";
+  const p=document.createElement("p");
+  p.textContent=content;
+  body.append(tag,p);
+  details.append(summary,body);
+  return details;
+}
+function fillGrid(id,items){
+  const grid=document.getElementById(id);
+  grid.replaceChildren();
+  items.forEach(item=>grid.appendChild(makeCard(item)));
+}
+function renderCards(){
+  fillGrid("worldGrid",T().world);
+  fillGrid("countryGrid",T().countries);
+  fillGrid("otherGrid",T().other);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage("de");
+</script>
+</body>
+</html>
