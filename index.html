@@ -3,351 +3,600 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
 <title>ELIAS SPIRIT – Prognosen 2027</title>
 <style>
-:root{--gold:#e5c477;--bg:#080c19;--panel:#131d32;--muted:#c5c4c0}
+:root{
+ --gold:#d8b46a;--gold2:#f5dfaa;--dark:#080b18;
+ --panel:rgba(13,19,39,.94);--muted:#b9bfd0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#27334c,#080c19 70%);color:#f8f2e7;font-family:Georgia,serif}
-header{text-align:center;padding:35px 12px;border-bottom:1px solid #a9894e66}
-.brand{font:bold 36px Arial;letter-spacing:7px;color:var(--gold)}
-header p{color:#d9c99e;font:13px Arial;letter-spacing:2px}
-main{width:min(1100px,94%);margin:25px auto}
-.panel{background:linear-gradient(145deg,#19243b,#0d1425);border:1px solid #a9894e66;border-radius:17px;padding:25px;margin:20px 0;box-shadow:0 12px 35px #0007}
-h1,h2,h3{color:var(--gold)}
-h1,h2{text-align:center}
-p{font-size:17px;line-height:1.9}
-button{border:1px solid #b18b4c;background:#202c45;color:#fff0c8;padding:12px 16px;border-radius:9px;cursor:pointer;margin:5px;font-size:15px}
-button.primary{background:linear-gradient(130deg,#ead18c,#a9823c);color:#17120a;font-weight:bold}
-input{display:block;width:100%;padding:13px;margin:12px 0;background:#080e1b;color:white;border:1px solid #b18b4c;border-radius:8px;font-size:16px}
-.hidden{display:none!important}
+body{
+ margin:0;background:#080b18;color:#f7f3e9;
+ font-family:Georgia,"Times New Roman",serif;
+ min-height:100vh;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 15%,rgba(81,88,150,.36),transparent 40%),
+ radial-gradient(ellipse at 15% 80%,rgba(119,75,43,.2),transparent 35%),
+ linear-gradient(160deg,#050713,#111a31 55%,#080b18);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.24;
+ background-image:
+ radial-gradient(1px 1px at 10% 20%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 80% 30%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 60% 75%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 35% 55%,#fff 50%,transparent 100%);
+ background-size:190px 190px,260px 260px,220px 220px,300px 300px;
+}
+header{text-align:center;padding:35px 15px 20px}
+.logo{font-size:clamp(28px,6vw,48px);letter-spacing:7px;color:var(--gold2)}
+.subtitle{color:var(--muted);letter-spacing:3px;font-size:12px;margin-top:8px}
+.goldline{height:1px;max-width:760px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+main{max-width:1050px;margin:auto;padding:15px}
+.panel{
+ background:var(--panel);border:1px solid rgba(216,180,106,.35);
+ border-radius:18px;padding:25px;margin:18px 0;
+ box-shadow:0 15px 55px #0006;
+}
+h1,h2,h3{color:var(--gold2);font-weight:normal}
+h1{font-size:clamp(25px,5vw,39px);text-align:center}
+h2{font-size:27px}
+h3{font-size:21px}
+p{font-size:17px;line-height:1.85;color:#e8e4dc}
+small,.muted{color:var(--muted)}
+button,.button{
+ border:1px solid var(--gold);background:linear-gradient(135deg,#d4ad61,#8e6931);
+ color:#11131a;padding:12px 20px;border-radius:30px;
+ font-size:15px;font-weight:bold;cursor:pointer;text-decoration:none;
+ display:inline-block;margin:5px;
+}
+button:hover,.button:hover{filter:brightness(1.15)}
+button.secondary{background:transparent;color:var(--gold2)}
+input,select{
+ width:100%;padding:13px;border-radius:9px;border:1px solid #82704e;
+ background:#0b1021;color:white;font-size:16px;margin:8px 0 15px;
+}
+label{display:block;color:var(--gold2);margin-top:12px}
 .center{text-align:center}
-.gold{color:var(--gold)}
-.muted{color:var(--muted)}
-.progress{height:8px;background:#303a50;border-radius:10px;overflow:hidden;margin:20px 0}
-.progress span{display:block;height:100%;width:0;background:var(--gold)}
-.count{font:bold 48px Arial;color:var(--gold)}
-.message{font-size:20px;min-height:75px;text-align:center;line-height:1.7}
-.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.nav button{margin:0}
-.chapter{border-top:1px solid #a9894e55;padding:20px 0}
-.chapter h3{text-align:left}
-.chapter p{white-space:pre-line}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#080e1b;border:1px solid #a9894e66;border-radius:10px;padding:16px;text-align:center}
-.stat strong{display:block;font:bold 30px Arial;color:var(--gold);margin-top:8px}
-a{color:var(--gold)}
-footer{text-align:center;padding:30px;color:var(--muted);font:13px Arial}
-[dir=rtl]{text-align:right;font-family:Tahoma,Arial,sans-serif}
-[dir=rtl] .chapter h3{text-align:right}
+.hidden{display:none!important}
+#progress{height:7px;background:#282c3a;border-radius:9px;overflow:hidden;margin:20px 0}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#9c763b,#ffe4a0);transition:width .2s}
+#countdown{font-size:42px;color:var(--gold2);margin:15px}
+#waitMessage{min-height:75px;font-size:19px;color:#f4dfb1}
+.links a{color:var(--gold2);margin:8px;display:inline-block}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.chapter{
+ display:block;text-align:left;width:100%;min-height:105px;
+ padding:17px;border-radius:13px;border:1px solid #75603b;
+ background:linear-gradient(135deg,rgba(42,49,78,.95),rgba(17,21,39,.95));
+ color:#f7edda;cursor:pointer;
+}
+.chapter strong{display:block;color:var(--gold2);font-size:18px;margin-bottom:8px}
+.chapter span{font-size:13px;color:#c6c9d4}
+.article{display:none}
+.article.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.article p{white-space:normal}
+.article .lead{font-size:19px;color:#f2dba9}
+.article-head{
+ padding:25px;border-radius:14px;margin-bottom:20px;
+ background:linear-gradient(120deg,#172340,#332b34,#151a2e);
+ border:1px solid #9c7d4d;
+}
+.article-head .symbol{font-size:38px}
+.back{margin:0 0 15px}
+.counter{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.counter span{border:1px solid #63563e;padding:9px 14px;border-radius:20px;color:var(--gold2)}
+footer{text-align:center;color:#aab0c0;padding:35px 10px;font-size:13px}
+.ar{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
+.ar p{line-height:2.05}
+.ar .chapter{text-align:right}
+.ar .chapter strong{font-family:Tahoma,Arial,sans-serif}
+@media(max-width:600px){
+ .panel{padding:17px}.logo{letter-spacing:4px}
+ p{font-size:16px}.chapter{min-height:90px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">ELIAS SPIRIT</div>
-<p id="subtitle">PROGNOSEN · EINBLICKE · 2027</p>
-<p class="gold" id="created">Die Prognosen wurden seit dem 15.08.2026 geschrieben.</p>
+ <div class="logo">ELIAS SPIRIT</div>
+ <div class="subtitle" id="headerSubtitle">PROGNOSEN · VORHERSAGEN · 2027</div>
+ <div class="goldline"></div>
+ <div class="center">
+  <button class="secondary" onclick="setLanguage('de')">Deutsch</button>
+  <button class="secondary" onclick="setLanguage('ar')">العربية اللبنانية</button>
+ </div>
 </header>
 
-<div class="center">
-<button class="primary" onclick="setLanguage('de')">Deutsch</button>
-<button onclick="setLanguage('ar')">العربية اللبنانية</button>
-</div>
-
 <main>
-<section id="birthday" class="panel center">
-<h1 id="welcome">Willkommen bei ELIAS SPIRIT</h1>
-<p id="birthIntro">Gib dein Geburtsdatum ein, um dein Alter und dein Sternzeichen zu berechnen.</p>
-<label id="birthLabel" for="birth">Geburtsdatum</label>
-<input id="birth" type="date">
-<button class="primary" id="birthButton" onclick="checkBirthday()">Geburtsdatum bestätigen</button>
-<p id="birthStatus" aria-live="polite"></p>
-<div class="progress"><span id="birthBar"></span></div>
-<p class="muted" id="ageNotice">Der Zugang ist für Personen ab 18 Jahren vorgesehen. Diese Eingabe ist keine amtliche Altersverifikation.</p>
+<section id="gate" class="panel">
+ <h1 id="gateTitle">Ein Blick hinter den Horizont</h1>
+ <p class="center" id="gateIntro">Willkommen bei ELIAS SPIRIT. Gib dein Geburtsdatum ein, um dein Alter und dein Sternzeichen zu erfahren.</p>
+ <div style="max-width:430px;margin:auto">
+  <label id="birthLabel" for="birth">Geburtsdatum</label>
+  <input type="date" id="birth" max="">
+  <button id="birthButton" onclick="checkBirth()">Geburtsdatum bestätigen</button>
+  <div id="birthResult" class="center"></div>
+  <div id="verify" class="hidden">
+   <p id="verifyText">Deine Angaben werden geprüft …</p>
+   <div id="progress"><div id="bar"></div></div>
+  </div>
+ </div>
 </section>
 
 <section id="waiting" class="panel center hidden">
-<h1 id="waitHeading">ELIAS SPIRIT bereitet deine Prognosen vor</h1>
-<p id="waitIntro">ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine Prognosen und Vorhersagen anzusehen.</p>
-<div class="count" id="countdown">30</div>
-<div class="progress"><span id="waitBar"></span></div>
-<div class="message" id="waitMessage"></div>
-<p id="zodiac" class="gold"></p>
-<p class="muted" id="waitInfo">Bitte bleib einen kleinen Augenblick. Die Prognosen werden automatisch geöffnet.</p>
-<p><a href="https://www.facebook.com/eliasofspirit" target="_blank">Facebook</a> ·
-<a href="https://www.tiktok.com/@elias.spirit" target="_blank">TikTok</a></p>
+ <div style="font-size:42px">🌍 ✦ 🌙</div>
+ <h1 id="waitTitle">Dein Blick auf 2027</h1>
+ <p id="waitMessage">ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen.</p>
+ <div id="countdown">30</div>
+ <p id="zodiacInfo"></p>
+ <p id="waitNote">Du kannst in dieser Zeit dein Sternzeichen und den kleinen Ausblick auf 2027 ansehen.</p>
+ <div class="links">
+  <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook – ELIAS SPIRIT</a>
+  <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok – ELIAS SPIRIT</a>
+ </div>
+ <div id="progress"><div id="waitBar" style="height:100%;width:0;background:var(--gold)"></div></div>
 </section>
 
-<section id="library" class="hidden">
-<div class="panel center">
-<h1 id="libraryTitle">Die Prognose-Bibliothek 2027</h1>
-<p id="libraryIntro">Jedes Land und jedes Thema besitzt eine eigene Seite. Wähle einen Bereich aus.</p>
-<p class="gold" id="libraryDate">Beginn der Erstellung: 15.08.2026</p>
-</div>
-<div class="nav" id="countryNavigation"></div>
-<div id="pages"></div>
-<div class="panel">
-<h2 id="statsTitle">Besucher- und Lesebericht</h2>
-<div class="stats">
-<div class="stat"><span id="visitsLabel">Besuche auf diesem Gerät</span><strong id="visits">0</strong></div>
-<div class="stat"><span id="readsLabel">Gelesene Kapitel</span><strong id="reads">0</strong></div>
-<div class="stat"><span id="uniqueLabel">Unterschiedliche Kapitel</span><strong id="unique">0</strong></div>
-</div>
-<p class="muted center" id="statsNote">Die Statistik wird lokal in diesem Browser gespeichert. Für eine gemeinsame Besucherzahl aller Geräte ist eine zentrale Datenbank erforderlich.</p>
-</div>
+<section id="forecastHome" class="hidden">
+ <div class="panel center">
+  <h1 id="mainTitle">ELIAS SPIRIT – Prognosen 2027</h1>
+  <p id="mainIntro">Wähle ein Land oder ein Thema. Jedes Kapitel öffnet seine eigene Leseseite.</p>
+  <p id="writtenDate">Die Prognose wurde seit dem 15.08.2026 geschrieben.</p>
+  <div class="counter">
+   <span id="visitCount">Besuche auf diesem Gerät: 0</span>
+   <span id="readCount">Gelesene Kapitel auf diesem Gerät: 0</span>
+  </div>
+ </div>
+ <div class="panel">
+  <h2 id="chapterTitle">Die Prognosekapitel</h2>
+  <div class="navgrid" id="chapterGrid"></div>
+ </div>
+ <div class="panel center">
+  <p id="disclaimer">Die Texte sind persönliche intuitive Deutungen und spekulative Zukunftsszenarien von ELIAS SPIRIT. Sie sind keine bestätigten Tatsachen. Die Zukunft liegt letztlich in Gottes Hand.</p>
+ </div>
+</section>
+
+<section id="reader" class="panel hidden">
+ <button class="secondary back" onclick="goHome()" id="backButton">← Zurück zu allen Prognosen</button>
+ <div id="articleContainer"></div>
 </section>
 </main>
-<footer>ELIAS SPIRIT · 2027</footer>
+
+<footer>
+ <div>ELIAS SPIRIT</div>
+ <div id="footerText">Die Zukunft liegt in Gottes Hand.</div>
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const prefix="elias2027_";
-let language="de",birth=null,waitInterval=null;
-const translations={
-de:{
-subtitle:"PROGNOSEN · EINBLICKE · 2027",
-created:"Die Prognosen wurden seit dem 15.08.2026 geschrieben.",
-welcome:"Willkommen bei ELIAS SPIRIT",
-birthIntro:"Gib dein Geburtsdatum ein, um dein Alter und dein Sternzeichen zu berechnen.",
-birthLabel:"Geburtsdatum",birthButton:"Geburtsdatum bestätigen",
-ageNotice:"Der Zugang ist für Personen ab 18 Jahren vorgesehen. Diese Eingabe ist keine amtliche Altersverifikation.",
-under:"Der Zugang ist für Personen ab 18 Jahren vorgesehen.",
-invalid:"Bitte gib ein gültiges Geburtsdatum ein.",
-checking:"Dein Geburtsdatum wird geprüft …",
-waitHeading:"ELIAS SPIRIT bereitet deine Prognosen vor",
-waitIntro:"ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine Prognosen und Vorhersagen anzusehen.",
-waitInfo:"Bitte bleib einen kleinen Augenblick. Die Prognosen werden automatisch geöffnet.",
-messages:[
-"ELIAS SPIRIT überlegt und bereitet deine Prognosen vor.",
-"ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen zu lesen.",
-"Bitte entschuldige die kurze Wartezeit. Dieser Ablauf gehört zur Prognoseseite.",
-"Die Zukunft liegt letztlich in Gottes Hand.",
-"Danke für deine Geduld. Gleich werden die Länder und Themen freigeschaltet."
-],
-libraryTitle:"Die Prognose-Bibliothek 2027",
-libraryIntro:"Jedes Land und jedes Thema besitzt eine eigene Seite. Wähle einen Bereich aus.",
-libraryDate:"Beginn der Erstellung: 15.08.2026",
-statsTitle:"Besucher- und Lesebericht",
-visitsLabel:"Besuche auf diesem Gerät",readsLabel:"Gelesene Kapitel",uniqueLabel:"Unterschiedliche Kapitel",
-statsNote:"Die Statistik wird lokal in diesem Browser gespeichert. Für eine gemeinsame Besucherzahl aller Geräte ist eine zentrale Datenbank erforderlich.",
-ageResult:"Dein Alter: ",zodiac:"Sternzeichen: ",blessing:"Ich wünsche dir von Herzen ein langes Leben voller Gesundheit, Freude und schöner Tage.",
-read:"Kapitel gelesen"
-},
-ar:{
-subtitle:"توقعات · نظرة · سنة 2027",
-created:"بلّش إعداد توقعات إلياس سبيريت من تاريخ 15.08.2026.",
-welcome:"أهلا وسهلا في إلياس سبيريت",
-birthIntro:"حط تاريخ ميلادك حتى نحسب عمرك ونعرف برجك.",
-birthLabel:"تاريخ الميلاد",birthButton:"تأكيد تاريخ الميلاد",
-ageNotice:"الدخول مخصص للأشخاص يلي عمرهم 18 سنة أو أكتر. هيدا مش إثبات عمر رسمي.",
-under:"الدخول مخصص للأشخاص يلي عمرهم 18 سنة أو أكتر.",
-invalid:"رجاء حط تاريخ ميلاد صحيح.",
-checking:"عم نتحقق من تاريخ ميلادك …",
-waitHeading:"إلياس سبيريت عم يجهّزلك التوقعات",
-waitIntro:"إلياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته.",
-waitInfo:"ضلّ معنا شوي. التوقعات رح تفتح لحالها بعد انتهاء العد.",
-messages:[
-"إلياس سبيريت عم يفكّر وعم يجهّزلك التوقعات.",
-"إلياس سبيريت رح يعطيك بعد شوي الفرصة لتقرأ توقعاته الشخصية.",
-"منعتذر منك على الانتظار القصير. هيدا النظام جزء من صفحة التوقعات.",
-"كل شي بالنهاية بإيد الله.",
-"شكراً لصبرك. بعد شوي رح تفتح أقسام البلدان والمواضيع."
-],
-libraryTitle:"مكتبة توقعات سنة 2027",
-libraryIntro:"كل بلد وكل موضوع إله صفحة خاصة. اختار القسم يلي بدك تقراه.",
-libraryDate:"بداية إعداد التوقعات: 15.08.2026",
-statsTitle:"تقرير الزيارات والقراءة",
-visitsLabel:"الزيارات على هالجهاز",readsLabel:"الفصول المقروءة",uniqueLabel:"الفصول المختلفة",
-statsNote:"الإحصاءات محفوظة بهالمتصفح فقط. لمعرفة عدد الزوار على كل الأجهزة بدنا قاعدة بيانات مركزية.",
-ageResult:"عمرك: ",zodiac:"برجك: ",blessing:"الله يطوّل بعمرك، ويعطيك الصحة وراحة البال، ويكون العمر كلّه فرح وخير يا رب.",
-read:"تمت قراءة الفصل"
-}
+const messages={
+ de:[
+ "ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen.",
+ "Bitte entschuldige, dass du einen kleinen Augenblick warten musst. Elias hat diesen Ablauf für seine Prognoseseite so festgelegt.",
+ "Du entscheidest selbst, ob du die 30 Sekunden warten möchtest. Niemand ist verpflichtet zu bleiben.",
+ "Nutze die kurze Zeit, um dein Sternzeichen und seinen kleinen Ausblick auf 2027 anzusehen.",
+ "Vielleicht entdeckst du gleich eine Prognose, die dich besonders interessiert.",
+ "ELIAS SPIRIT möchte seine Gedanken und intuitiven Vorhersagen mit dir teilen. Denk daran: Die Zukunft liegt letztlich in Gottes Hand.",
+ "Danke für deine Geduld! Deine Möglichkeit, die Prognosen anzusehen, wird gleich freigeschaltet."
+ ],
+ ar:[
+ "إلياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته الشخصية.",
+ "منعتذر منك لأنك مضطر تنطر شوي. إلياس حاطط هالنظام بصفحة التوقعات.",
+ "إنت حر إذا بدك تنطر الـ30 ثانية أو لا. ما حدا مجبورك تضل.",
+ "بهالوقت فيك تتعرّف أكتر على برجك وتشوف لمحة عن توقعاته لسنة 2027.",
+ "يمكن تلاقي بين التوقعات شي بيلفت انتباهك وبيهمك.",
+ "إلياس حابب يشاركك أفكاره وتوقعاته الحدسية. وتذكّر إنو كل شي بإيد الله.",
+ "شكرا لصبرك! بعد لحظات رح تقدر تشوف توقعات إلياس."
+ ]
 };
 
-const data=[
-{ id:"lebanon",flag:"🇱🇧",de:"Libanon 2027",ar:"لبنان 2027",chapters:[
-["Politik, Präsident und Regierung","ELIAS SPIRIT sieht den Libanon 2027 vor wichtigen politischen Entscheidungen. Die Regierung, der Präsident, das Parlament und die politischen Parteien stehen im Mittelpunkt der öffentlichen Aufmerksamkeit. Die Menschen verlangen nach Stabilität, Reformen, funktionierenden Institutionen und Lösungen für die wirtschaftliche Krise. Die politische Diskussion dreht sich um staatliche Verantwortung, Korruption, öffentliche Dienstleistungen und die Zukunft des Landes.","إلياس سبيريت شايف لبنان بسنة 2027 قدام قرارات سياسية مهمة. الحكومة ورئيس الجمهورية ومجلس النواب والأحزاب بيكونوا بواجهة اهتمام الناس. اللبناني بدو استقرار وإصلاحات ومؤسسات شغالة وحلول للأزمة الاقتصادية. النقاش السياسي بيركز على مسؤولية الدولة والفساد والخدمات العامة ومستقبل البلد."],
-["Hisbollah und die Waffenfrage","ELIAS SPIRIT sieht die Frage nach der Rolle der Hisbollah, der staatlichen Autorität und der Zukunft der Waffenpolitik als eines der zentralen politischen Themen. Die Debatte betrifft die Sicherheit, die staatliche Souveränität und die Beziehungen zwischen den politischen Kräften. Die Bevölkerung erwartet klare Entscheidungen und eine stabile Zukunft.","إلياس سبيريت شايف إنو دور حزب الله وموضوع سلطة الدولة ومستقبل ملف السلاح من أهم الملفات السياسية. النقاش مرتبط بالأمن وسيادة الدولة والعلاقة بين القوى السياسية. الناس بدها قرارات واضحة ومستقبل مستقر."],
-["Südlibanon und Grenze","ELIAS SPIRIT sieht den Süden und die Grenzregion als eines der wichtigsten Themen des Jahres. Die Menschen beschäftigen sich mit Sicherheit, Rückkehr, Wiederaufbau, Landwirtschaft und dem Schutz der Zivilbevölkerung. Die Beziehungen zu Israel und internationale Vermittlungsbemühungen bleiben von grosser Bedeutung.","إلياس سبيريت شايف إنو الجنوب والمناطق الحدودية من أهم مواضيع السنة. الناس منشغلة بالأمن والرجعة والإعمار والزراعة وحماية المدنيين. العلاقة مع إسرائيل والوساطات الدولية بيضل إلها أهمية كبيرة."],
-["Beirut, Hafen und Flughafen","ELIAS SPIRIT sieht Beirut mit wichtigen Fragen zur Infrastruktur, zum Hafen, zum Flughafen und zu den öffentlichen Dienstleistungen beschäftigt. Die wirtschaftliche Lage der Hauptstadt, der Verkehr, die Stromversorgung und die Zukunft der Unternehmen bleiben zentrale Alltagsthemen.","إلياس سبيريت شايف بيروت منشغلة بملفات البنية التحتية والمرفأ والمطار والخدمات العامة. الوضع الاقتصادي بالعاصمة والطرقات والكهربا ومستقبل الشركات بيضلوا من أهم مواضيع الحياة اليومية."],
-["Banken, Einlagen und Wirtschaft","ELIAS SPIRIT sieht die Bankenfrage, die Einlagen der Menschen, die Währung und die wirtschaftliche Zukunft als zentrale Themen. Familien und Unternehmen verlangen nach Klarheit, finanzieller Stabilität und verlässlichen Lösungen. Auch Arbeit, Preise, Schulden und die Zukunft junger Menschen bleiben wichtige Fragen.","إلياس سبيريت شايف ملف المصارف وودائع الناس والعملة والمستقبل الاقتصادي من أهم المواضيع. العائلات والشركات بدها وضوح واستقرار مالي وحلول موثوقة. والشغل والأسعار والديون ومستقبل الشباب بيضلوا ملفات أساسية."],
-["Bekaa, Baalbek und Hermel","ELIAS SPIRIT sieht die Bekaa, Baalbek und Hermel mit Herausforderungen in den Bereichen Wirtschaft, Landwirtschaft, Sicherheit, Strassen und öffentliche Dienstleistungen beschäftigt. Die Menschen erwarten bessere Infrastruktur, Arbeitsplätze und Unterstützung für die Regionen.","إلياس سبيريت شايف إنو البقاع وبعلبك والهرمل قدام تحديات بالأمن والزراعة والطرقات والمعيشة. الناس بدها طرقات أحسن وفرص شغل وخدمات ثابتة."],
-["Tripoli und Nordlibanon","ELIAS SPIRIT sieht Tripoli und den Norden mit Fragen zu Armut, Arbeitslosigkeit, Infrastruktur, Bildung und sozialen Dienstleistungen beschäftigt. Die wirtschaftliche Lage der Familien und die Zukunft der jungen Generation bleiben wichtige Themen.","إلياس سبيريت شايف طرابلس والشمال قدام ملفات الفقر والبطالة والبنية التحتية والتعليم والخدمات الاجتماعية. وضع العائلات ومستقبل الشباب بيضلوا من أهم المواضيع."],
-["Wasser, Strom und Umwelt","ELIAS SPIRIT sieht Stromversorgung, Wasserknappheit, Abfall, Waldbrände und den Schutz der Natur als wichtige Themen für den Libanon. Die Gemeinden und Familien brauchen verlässliche Versorgung und langfristige Lösungen.","إلياس سبيريت شايف إنو الكهربا والمي والنفايات وحرائق الغابات وحماية الطبيعة من أهم ملفات لبنان. البلديات والعائلات بدها خدمات ثابتة وحلول طويلة الأمد."],
-["Gesellschaft, Proteste und Wahlen","ELIAS SPIRIT sieht gesellschaftliche Forderungen nach Reformen, besseren Lebensbedingungen und mehr Vertrauen in staatliche Institutionen. Proteste, politische Debatten und Wahlfragen bleiben wichtige Themen. Die Menschen wollen Sicherheit, Würde und eine Perspektive für die Zukunft.","إلياس سبيريت شايف مطالب اجتماعية بالإصلاح وتحسين المعيشة وزيادة الثقة بمؤسسات الدولة. الاحتجاجات والنقاشات السياسية والانتخابات بتضل مواضيع مهمة. الناس بدها أمان وكرامة وأمل بالمستقبل."],
-["Kultur, Musik und Sport","ELIAS SPIRIT sieht Musik, Kunst, Sport und soziale Medien als wichtige Bereiche des gesellschaftlichen Lebens. Künstler, Sportler und bekannte Persönlichkeiten bleiben im Mittelpunkt der Aufmerksamkeit. Kulturelle Veranstaltungen geben den Menschen Raum für Begegnung und Hoffnung.","إلياس سبيريت شايف إنو الموسيقى والفن والرياضة والسوشال ميديا من أهم جوانب الحياة الاجتماعية. الفنانون والرياضيون والشخصيات المعروفة بيضلوا محط اهتمام الناس. النشاطات الثقافية بتعطي الناس مجال للقاء والأمل."]
-]},
-{ id:"syria",flag:"🇸🇾",de:"Syrien 2027",ar:"سوريا 2027",chapters:[
-["Politische Führung und Regierung","ELIAS SPIRIT sieht Syrien 2027 in einer Phase grosser politischer Veränderungen. Die Führung von Ahmed al-Scharaa, die staatlichen Institutionen und die Beziehungen zu den Nachbarstaaten bleiben wichtige Themen. Die Bevölkerung erwartet Sicherheit, Wiederaufbau und wirtschaftliche Erholung.","إلياس سبيريت شايف سوريا بسنة 2027 بمرحلة تغييرات سياسية كبيرة. قيادة أحمد الشرع ومؤسسات الدولة والعلاقات مع الدول المجاورة بيضلوا مواضيع أساسية. الناس بدها أمان وإعمار وتحسن اقتصادي."],
-["Küste und Suweida","ELIAS SPIRIT sieht die Küstenregion und Suweida mit wichtigen gesellschaftlichen und politischen Fragen beschäftigt. Sicherheit, lokale Verwaltung, wirtschaftliche Versorgung und die Rechte der Bevölkerung bleiben im Mittelpunkt.","إلياس سبيريت شايف الساحل والسويداء قدام ملفات اجتماعية وسياسية مهمة. الأمن والإدارة المحلية والمعيشة وحقوق الناس بيضلوا بواجهة الاهتمام."],
-["Kurdische Regionen und Nordosten","ELIAS SPIRIT sieht die Zukunft der kurdischen Regionen, die Verwaltung und die Beziehungen zwischen den verschiedenen Bevölkerungsgruppen als wichtige Themen. Die Menschen erwarten Stabilität, Rechte und eine klare politische Perspektive.","إلياس سبيريت شايف مستقبل المناطق الكردية والإدارة والعلاقة بين المكونات السورية من المواضيع المهمة. الناس بدها استقرار وحقوق ورؤية سياسية واضحة."],
-["Wirtschaft und Wiederaufbau","ELIAS SPIRIT sieht Strom, Wasser, Wohnraum, Arbeitsplätze, Landwirtschaft, Industrie und die Rückkehr von Vertriebenen als zentrale Herausforderungen. Der Wiederaufbau und die wirtschaftliche Erholung bleiben wichtige Anliegen.","إلياس سبيريت شايف الكهربا والمي والسكن وفرص الشغل والزراعة والصناعة وعودة النازحين من أهم التحديات. الإعمار والتحسن الاقتصادي بيضلوا مطالب أساسية."]
-]},
-{ id:"iraq",flag:"🇮🇶",de:"Irak 2027",ar:"العراق 2027",chapters:[
-["Bagdad und Regierung","ELIAS SPIRIT sieht Bagdad mit politischen Entscheidungen, Regierungsfragen und Forderungen nach besseren öffentlichen Dienstleistungen beschäftigt. Strom, Wasser, Arbeit, Korruptionsbekämpfung und die wirtschaftliche Lage bleiben zentrale Themen.","إلياس سبيريت شايف بغداد منشغلة بالقرارات السياسية والحكومة ومطالب تحسين الخدمات العامة. الكهربا والمي والشغل ومكافحة الفساد والوضع الاقتصادي بيضلوا ملفات أساسية."],
-["Basra, Öl und Häfen","ELIAS SPIRIT sieht Basra, die Ölwirtschaft, den Hafen Umm Qasr und den Hafen von Faw als wichtige wirtschaftliche Themen. Infrastruktur, Arbeitsplätze, Umwelt und die Entwicklung des Südens bleiben im Mittelpunkt.","إلياس سبيريت شايف البصرة والنفط وميناء أم قصر وميناء الفاو من أهم الملفات الاقتصادية. البنية التحتية وفرص العمل والبيئة وتطور الجنوب بيضلوا بواجهة الاهتمام."],
-["Erbil, Dohuk und Kirkuk","ELIAS SPIRIT sieht Erbil, Dohuk und Kirkuk mit Fragen zu Verwaltung, Wirtschaft, Energie und den Beziehungen zwischen den Regionen beschäftigt. Die Zusammenarbeit zwischen Bagdad und der kurdischen Regionalverwaltung bleibt wichtig.","إلياس سبيريت شايف أربيل ودهوك وكركوك قدام ملفات الإدارة والاقتصاد والطاقة والعلاقة بين المناطق. التعاون بين بغداد وإدارة إقليم كردستان بيضل مهم."],
-["Mosul, Nineveh und Anbar","ELIAS SPIRIT sieht Mosul, Nineveh und Anbar mit Herausforderungen beim Wiederaufbau, bei Infrastruktur, Sicherheit und Beschäftigung. Die Entwicklung der Grenzregionen und die Rückkehr von Familien bleiben wichtige Themen.","إلياس سبيريت شايف الموصل ونينوى والأنبار قدام تحديات بالإعمار والبنية التحتية والأمن وفرص الشغل. تطور المناطق الحدودية وعودة العائلات بيضلوا مواضيع مهمة."]
-]},
-{ id:"kuwait",flag:"🇰🇼",de:"Kuwait 2027",ar:"الكويت 2027",chapters:[
-["Staatsangehörigkeit und Bedoon","ELIAS SPIRIT sieht das Thema Staatsangehörigkeit, Verwaltungsverfahren und die Lage der Bedoon als wichtige gesellschaftliche Fragen. Rechte, Dokumente, staatliche Entscheidungen und die Zukunft betroffener Familien stehen im Mittelpunkt.","إلياس سبيريت شايف ملف الجنسية والإجراءات الإدارية ووضع البدون من أهم الملفات الاجتماعية. الحقوق والأوراق والقرارات الحكومية ومستقبل العائلات المعنية بيضلوا بواجهة الاهتمام."],
-["Politik und Regierung","ELIAS SPIRIT sieht politische Entscheidungen, Regierungsarbeit und die Beziehungen zwischen den staatlichen Institutionen als wichtige Themen. Die Bevölkerung achtet auf Reformen, öffentliche Dienstleistungen und wirtschaftliche Stabilität.","إلياس سبيريت شايف القرارات السياسية وعمل الحكومة والعلاقة بين مؤسسات الدولة من أهم المواضيع. الناس بتتابع الإصلاحات والخدمات العامة والاستقرار الاقتصادي."],
-["Öl, Wirtschaft und Gesellschaft","ELIAS SPIRIT sieht Öl, Staatsausgaben, Wohnraum, Arbeitsplätze, Bildung und Gesundheit als zentrale Themen. Die Zukunft der Wirtschaft und die Lebensqualität der Bevölkerung bleiben wichtige Anliegen.","إلياس سبيريت شايف النفط ومصاريف الدولة والسكن وفرص الشغل والتعليم والصحة من أهم الملفات. مستقبل الاقتصاد وجودة حياة الناس بيضلوا مواضيع أساسية."]
-]},
-{ id:"world",flag:"🌍",de:"Weltprognosen 2027",ar:"توقعات العالم 2027",chapters:[
-["USA, Trump und internationale Beziehungen","ELIAS SPIRIT sieht die Politik von Donald Trump und die Beziehungen der Vereinigten Staaten zu Europa, China, Russland und dem Nahen Osten als wichtige internationale Themen. Wirtschaft, Diplomatie, Migration und Sicherheit prägen die weltweite Diskussion.","إلياس سبيريت شايف سياسة دونالد ترامب وعلاقات الولايات المتحدة مع أوروبا والصين وروسيا والشرق الأوسط من أهم المواضيع الدولية. الاقتصاد والدبلوماسية والهجرة والأمن بيضلوا بواجهة النقاش العالمي."],
-["Russland, Putin und Ukraine","ELIAS SPIRIT sieht Russland, Wladimir Putin und die Ukraine unter Wolodymyr Selenskyj weiterhin im Zentrum internationaler Aufmerksamkeit. Diplomatie, politische Entscheidungen und die Folgen des Krieges bleiben wichtige Themen.","إلياس سبيريت شايف روسيا وفلاديمير بوتين وأوكرانيا برئاسة فولوديمير زيلينسكي بواجهة الاهتمام الدولي. الدبلوماسية والقرارات السياسية ونتائج الحرب بيضلوا مواضيع أساسية."],
-["China, Taiwan und Nordkorea","ELIAS SPIRIT sieht Ostasien mit Fragen zu Handel, Technologie, Sicherheit und internationalen Beziehungen beschäftigt. China, Taiwan und Nordkorea bleiben wichtige Themen der Weltpolitik.","إلياس سبيريت شايف شرق آسيا منشغل بملفات التجارة والتكنولوجيا والأمن والعلاقات الدولية. الصين وتايوان وكوريا الشمالية بيضلوا من أهم مواضيع السياسة العالمية."],
-["Gold, Öl und Weltwirtschaft","ELIAS SPIRIT sieht Gold, Öl, Gas, Währungen und die Finanzmärkte als wichtige Themen für Regierungen, Unternehmen und Familien. Lebenshaltungskosten und wirtschaftliche Stabilität stehen im Mittelpunkt.","إلياس سبيريت شايف الذهب والنفط والغاز والعملات والأسواق المالية من أهم الملفات للحكومات والشركات والعائلات. كلفة المعيشة والاستقرار الاقتصادي بيضلوا بواجهة الاهتمام."]
-]},
-{ id:"security",flag:"🛡️",de:"Sicherheit, Botschaften und Flugverkehr",ar:"الأمن والسفارات والطيران",chapters:[
-["Öffentliche Sicherheit","ELIAS SPIRIT sieht 2027 verstärkte Aufmerksamkeit für die Sicherheit an Schulen, Einkaufszentren, Bahnhöfen, Flughäfen, Krankenhäusern und öffentlichen Gebäuden. Warnmeldungen, Kontrollen und zeitweilige Evakuierungen beschäftigen Behörden und Bevölkerung. Diese Texte beschreiben allgemeine Szenarien und keine konkreten Angriffspläne.","إلياس سبيريت شايف بسنة 2027 اهتمام أكبر بالأمن بالمدارس والمراكز التجارية ومحطات القطار والمطارات والمستشفيات والمباني العامة. التنبيهات والتفتيش والإخلاء المؤقت بيشغلوا السلطات والناس. هالنصوص بتحكي عن سيناريوهات عامة ومش عن خطط اعتداء محددة."],
-["Botschaften und Flugverkehr","ELIAS SPIRIT sieht diplomatische Spannungen, geänderte Reisehinweise, zusätzliche Kontrollen und zeitweilige Einschränkungen im Flugverkehr als wichtige Themen. Reisende achten stärker auf offizielle Informationen und Änderungen ihrer Flugverbindungen.","إلياس سبيريت شايف التوترات الدبلوماسية وتغيير تعليمات السفر وزيادة التفتيش والتأخير بالطيران من المواضيع المهمة. المسافرون بينتبهوا أكتر للمعلومات الرسمية وتغييرات الرحلات."]
-]},
-{ id:"nature",flag:"🌦️",de:"Natur, Klima und Erdbeben",ar:"الطبيعة والمناخ والزلازل",chapters:[
-["Hitze, Dürren und Waldbrände","ELIAS SPIRIT sieht Hitzeperioden, Trockenheit, Waldbrände und Wasserknappheit als wichtige Herausforderungen. Landwirtschaft, Natur und Versorgung der Bevölkerung bleiben von Wetterveränderungen betroffen.","إلياس سبيريت شايف موجات الحر والجفاف وحرائق الغابات ونقص المي من التحديات المهمة. الزراعة والطبيعة وحياة الناس بتتأثر بتغييرات الطقس."],
-["Regen, Überschwemmungen und Erdbeben","ELIAS SPIRIT sieht Naturereignisse und die Vorbereitung auf Unwetter als wichtige öffentliche Themen. Gemeinden beschäftigen sich mit Gebäudesicherheit, Schutzmassnahmen und Notfallinformationen. Ein konkreter Zeitpunkt oder Ort eines Erdbebens lässt sich nicht zuverlässig vorhersagen.","إلياس سبيريت شايف الكوارث الطبيعية والاستعداد للعواصف من المواضيع العامة المهمة. البلديات بتهتم بسلامة الأبنية وإجراءات الحماية ومعلومات الطوارئ. ما في طريقة موثوقة لتحديد وقت أو مكان زلزال."]
-]},
-{ id:"economy",flag:"💻",de:"Banken, Cyber und Technologie",ar:"المصارف والتكنولوجيا والأمن الرقمي",chapters:[
-["Banken und digitale Dienste","ELIAS SPIRIT sieht digitale Sicherheit, Bankdienstleistungen und technische Ausfälle als wichtige Herausforderungen. Datenschutz, Zahlungssysteme und der Schutz persönlicher Informationen bleiben zentrale Themen.","إلياس سبيريت شايف الأمان الرقمي والخدمات المصرفية والأعطال التقنية من التحديات المهمة. حماية البيانات وأنظمة الدفع والمعلومات الشخصية بتضل ملفات أساسية."],
-["Künstliche Intelligenz und Energie","ELIAS SPIRIT sieht künstliche Intelligenz, Automatisierung, Stromversorgung und Energiepreise als prägende Themen. Technologie verändert Arbeit, Bildung, Unternehmen und Kommunikation.","إلياس سبيريت شايف الذكاء الاصطناعي والأتمتة والكهربا وأسعار الطاقة من المواضيع المؤثرة. التكنولوجيا عم تغيّر الشغل والتعليم والشركات والتواصل."]
-]},
-{ id:"society",flag:"🎭",de:"Gesellschaft und Prominente",ar:"المجتمع والمشاهير",chapters:[
-["Gesellschaft und Proteste","ELIAS SPIRIT sieht Debatten über Lebenshaltungskosten, Bildung, Gesundheit, Migration und soziale Gerechtigkeit. Öffentliche Forderungen nach Reformen und besseren Lebensbedingungen bleiben sichtbar.","إلياس سبيريت شايف نقاشات حول غلاء المعيشة والتعليم والصحة والهجرة والعدالة الاجتماعية. المطالب الشعبية بالإصلاح وتحسين الحياة بتضل واضحة."],
-["Prominente, Kunst und Sport","ELIAS SPIRIT sieht die Welt der Prominenten, Musik, Filme, Sport und sozialen Medien von Veränderungen geprägt. Neue Projekte, öffentliche Diskussionen und überraschende Auftritte beschäftigen Publikum und Medien.","إلياس سبيريت شايف عالم المشاهير والموسيقى والأفلام والرياضة والسوشال ميديا مليان تغييرات. مشاريع جديدة ونقاشات علنية وإطلالات مفاجئة بتشغل الجمهور والإعلام."]
-]}
+const chapters=[
+{
+ id:"lebanon",icon:"🇱🇧",title:{de:"Libanon 2027",ar:"لبنان 2027"},
+ subtitle:{de:"Politik, Gesellschaft, Süden und Wirtschaft",ar:"السياسة والمجتمع والجنوب والاقتصاد"},
+ bg:"lebanon",
+ de:[
+ ["Ein Jahr voller politischer Spannungen","ELIAS SPIRIT sieht den Libanon 2027 in einer Phase dichter politischer Ereignisse. Beirut steht im Mittelpunkt öffentlicher Debatten, großer Demonstrationen und Forderungen nach politischen Veränderungen. Die Regierung und bekannte politische Persönlichkeiten geraten unter starken öffentlichen Druck. Die Diskussion über staatliche Zuständigkeit, Reformen und die Zukunft des Landes prägt das Jahr."],
+ ["Beirut, Proteste und Regierung","ELIAS SPIRIT sieht große öffentliche Versammlungen in Beirut. Der Raum rund um wichtige staatliche Institutionen wird zum Mittelpunkt politischer Forderungen. Er sieht heftige öffentliche Debatten, Erklärungen politischer Verantwortlicher und Gegenreaktionen aus unterschiedlichen gesellschaftlichen Lagern. Die Diskussion um die Verantwortung der Regierung und die Zukunft politischer Entscheidungen bleibt ein zentrales Thema."],
+ ["Waffenfrage und politische Vermittlung","ELIAS SPIRIT sieht die Frage nach staatlicher Kontrolle und der Zukunft bewaffneter Strukturen als eines der wichtigsten politischen Themen. Die Debatte führt zu intensiven Gesprächen, politischen Stellungnahmen und Vermittlungsversuchen. Namen wie Nabih Berri, Naim Qassem, Joseph Aoun und Nawaf Salam stehen in dieser Prognose im Zentrum öffentlicher Diskussionen."],
+ ["Der Süden und die Grenzregion","ELIAS SPIRIT sieht den Süden des Libanon erneut im Mittelpunkt politischer und humanitärer Aufmerksamkeit. Orte wie Bint Jbeil, Khiam, Naqoura, Maroun al-Ras, Aitaroun, Aita al-Shaab und Rmeish stehen in der öffentlichen Debatte. Die Sorgen der Bewohner, beschädigte Häuser, die Rückkehr von Familien und der Wiederaufbau prägen die Diskussion."],
+ ["Bekaa, Hermel und Ostgrenze","ELIAS SPIRIT sieht die Bekaa und die Gebiete nahe der syrischen Grenze mit erhöhter Aufmerksamkeit. Hermel, Qaa und Ras Baalbek stehen im Zusammenhang mit Grenzfragen, Sicherheit, Schmuggelbekämpfung und politischen Gesprächen im Blickpunkt. Die Beziehungen zwischen Libanon und Syrien bleiben ein wichtiges Thema."],
+ ["Tripoli und soziale Lage","ELIAS SPIRIT sieht in Tripoli starke gesellschaftliche Forderungen. Arbeitsplätze, Lebenshaltungskosten, öffentliche Dienstleistungen und soziale Sicherheit werden zu zentralen Themen. Bürgerinitiativen und Proteste bringen die schwierige wirtschaftliche Lage erneut in die öffentliche Diskussion."],
+ ["Strom, Banken und Einlagen","ELIAS SPIRIT sieht neue Diskussionen über Stromversorgung, Bankdienstleistungen und die Rückzahlung von Einlagen. Die Lage der Sparer bleibt ein wichtiges gesellschaftliches Thema. Finanzielle Vorschläge lösen kontroverse Debatten aus, während Bürger Klarheit und verlässliche Lösungen verlangen."],
+ ["Hafen Beirut und Flughafen","ELIAS SPIRIT sieht neue Aufmerksamkeit für die Ermittlungen und juristischen Entwicklungen rund um den Hafen Beirut. Auch der internationale Flughafen Beirut steht im Zusammenhang mit Reiseverkehr, regionalen Spannungen und Sicherheitsmaßnahmen im Fokus. Reisende und Familien im Ausland verfolgen die Entwicklungen aufmerksam."],
+ ["Wälder, Erdbeben und Wetter","ELIAS SPIRIT sieht Natur- und Umweltthemen als bedeutenden Teil des Jahres. Waldgebiete in Akkar, Chouf und Tannourine stehen in der Aufmerksamkeit, ebenso die Sorge um Waldbrände und Brandschutz. Er sieht außerdem starke Regenfälle, Überschwemmungen, winterliche Kälte und eine erneute öffentliche Debatte über Erdbebensicherheit und alte Gebäude."],
+ ["Gesellschaft, Bildung und Gesundheit","ELIAS SPIRIT sieht öffentliche Diskussionen über Krankenhäuser, Schulen, Universitäten und soziale Rechte. Fragen nach Zugang zu medizinischer Versorgung, Studiengebühren, Bildungskosten und dem Schutz persönlicher Würde gewinnen an Bedeutung. Auch die Rechte von LGBTQ+- und trans Menschen werden bis 2028 stärker öffentlich diskutiert."],
+ ["Kultur, Sport und Prominente","ELIAS SPIRIT sieht große Aufmerksamkeit für Veranstaltungen, Musik, Künstler und Sport. Eine große Veranstaltung sorgt für öffentliche Diskussionen. Künstlerische Projekte, persönliche Veränderungen bekannter Persönlichkeiten und sportliche Erfolge beschäftigen die Öffentlichkeit."]
+ ],
+ ar:[
+ ["سنة مليانة توترات سياسية","إلياس سبيريت بيشوف لبنان بسنة 2027 بمرحلة مليانة أحداث سياسية متلاحقة. بيروت رح تكون بواجهة النقاشات والتحركات الشعبية والمطالبات بالتغيير. الحكومة وشخصيات سياسية معروفة رح يكونوا تحت ضغط شعبي وإعلامي كبير، وملفات الإصلاح ومستقبل البلد رح تضل من أبرز العناوين."],
+ ["بيروت والمظاهرات والحكومة","إلياس سبيريت بيشوف تحركات شعبية كبيرة ببيروت، ومطالبات قدام المؤسسات الرسمية، وتصريحات سياسية بتزيد النقاشات. الشارع رح يكون حاضر بقوة، ورح ترتفع المطالبات بمحاسبة المسؤولين وتحسين الأوضاع المعيشية والخدمات."],
+ ["ملف السلاح والوساطات السياسية","إلياس سبيريت بيشوف ملف حصرية السلاح ودور الدولة من أهم الملفات السياسية. رح يكون في اجتماعات واتصالات ومواقف متباينة ومحاولات وساطة. أسماء نبيه بري ونعيم قاسم وجوزاف عون ونواف سلام رح تكون حاضرة بالنقاشات السياسية والإعلامية."],
+ ["الجنوب والقرى الحدودية","إلياس سبيريت بيشوف الجنوب اللبناني بواجهة الاهتمام السياسي والإنساني. بنت جبيل والخيام والناقورة ومارون الراس وعيترون وعيتا الشعب ورميش رح تكون من المناطق اللي رح ينذكر اسمها بالأخبار. ملف البيوت المتضررة وعودة الأهالي وإعادة الإعمار رح يضل من أهم المطالب."],
+ ["البقاع والحدود الشرقية","إلياس سبيريت بيشوف البقاع والمناطق القريبة من الحدود السورية تحت الأضواء. الهرمل والقاع ورأس بعلبك رح يكونوا حاضرين بملفات الحدود والإجراءات الأمنية ومكافحة التهريب والعلاقات اللبنانية السورية."],
+ ["طرابلس والوضع الاجتماعي","إلياس سبيريت بيشوف تحركات شعبية بطرابلس مرتبطة بفرص العمل وغلاء المعيشة والخدمات العامة. المطالب الاجتماعية رح ترجع بقوة، ورح يصير في اهتمام أكبر بأوضاع العائلات والموظفين والشباب."],
+ ["الكهرباء والمصارف والودائع","إلياس سبيريت بيشوف ملف الكهرباء والمصارف والودائع من أكثر الملفات اللي رح تشغل اللبنانيين. رح تستمر المطالبات بحلول واضحة وباستعادة الأموال، ورح تكون القرارات المالية موضع نقاش واعتراض."],
+ ["مرفأ بيروت والمطار","إلياس سبيريت بيشوف عودة ملف مرفأ بيروت إلى الواجهة مع تطورات قضائية ومطالبات بكشف الحقيقة. ومطار بيروت رح يبقى تحت الاهتمام بسبب حركة السفر والتوترات الإقليمية والإجراءات الأمنية."],
+ ["الحرائق والهزات والطقس","إلياس سبيريت بيشوف الملفات البيئية والطبيعية حاضرة بقوة. أحراج عكار والشوف وتنورين رح تكون ضمن الاهتمام بسبب الحرائق ومخاطرها. وبيشوف أمطار غزيرة وسيول وثلوج وموجات برد، مع عودة النقاش حول سلامة الأبنية القديمة والاستعداد للهزات الأرضية."],
+ ["المجتمع والتعليم والصحة","إلياس سبيريت بيشوف نقاشات واسعة حول المستشفيات والمدارس والجامعات والحقوق الاجتماعية. كلفة التعليم والخدمات الصحية وكرامة الإنسان والحماية القانونية رح تكون مواضيع أساسية، ومعها نقاش أكبر حول حقوق المثليين والمتحولين جنسيا وصولا لسنة 2028."],
+ ["الفن والرياضة والمشاهير","إلياس سبيريت بيشوف اهتمام كبير بالحفلات والفنانين والرياضة. مشاريع فنية جديدة وأخبار شخصية للمشاهير وإنجاز رياضي رح يكونوا من المواضيع اللي بتشغل الناس والإعلام."]
+ ]
+},
+{
+ id:"iraq",icon:"🇮🇶",title:{de:"Irak 2027",ar:"العراق 2027"},
+ subtitle:{de:"Politik, Grenzen, Wirtschaft und Gesellschaft",ar:"السياسة والحدود والاقتصاد والمجتمع"},
+ de:[
+ ["Politische und institutionelle Lage","ELIAS SPIRIT sieht den Irak 2027 vor einer Phase intensiver politischer Gespräche und institutioneller Herausforderungen. Bagdad bleibt das Zentrum politischer Entscheidungen. Fragen der Regierungsarbeit, öffentlicher Dienstleistungen und der Stabilität staatlicher Einrichtungen stehen im Vordergrund."],
+ ["Bagdad und die Sicherheitslage","ELIAS SPIRIT sieht eine erhöhte öffentliche Aufmerksamkeit für die Sicherheitslage in Bagdad. Staatliche Einrichtungen und wichtige öffentliche Bereiche werden stärker diskutiert. Die Behörden stehen unter Druck, Vertrauen zu schaffen und die Sicherheit der Bevölkerung zu gewährleisten."],
+ ["Grenzen und Nachbarländer","ELIAS SPIRIT sieht die Grenzfragen zu Syrien, Iran und der Türkei als wichtige politische Themen. Al-Qaim, Rabi'a, Anbar, Diyala, Dohuk und Erbil stehen im Zusammenhang mit Grenzverwaltung, Handel und regionaler Zusammenarbeit im Fokus."],
+ ["Erbil, Flughäfen und Diplomatie","ELIAS SPIRIT sieht Erbil und Bagdad mit besonderer Aufmerksamkeit für Flugverkehr, diplomatische Beziehungen und regionale Entwicklungen. Botschaften und internationale Vertretungen stehen im Mittelpunkt politischer Gespräche über Stabilität und Zusammenarbeit."],
+ ["Basra, Öl und Häfen","ELIAS SPIRIT sieht Basra, die Ölwirtschaft und die Häfen Umm Qasr und al-Faw als zentrale wirtschaftliche Themen. Energieversorgung, Handel und Investitionen prägen die öffentliche Debatte."],
+ ["Kirkuk, Mosul und Nineveh","ELIAS SPIRIT sieht Kirkuk, Mosul und die Provinz Nineveh mit wichtigen politischen und gesellschaftlichen Herausforderungen. Verwaltung, Wiederaufbau, Beschäftigung und öffentliche Dienstleistungen bleiben zentrale Anliegen."],
+ ["Wirtschaft, Landwirtschaft und Proteste","ELIAS SPIRIT sieht wirtschaftliche Sorgen, Beschäftigung und Landwirtschaft als wichtige Themen. Öffentliche Forderungen nach besseren Dienstleistungen und verlässlicher Versorgung gewinnen an Bedeutung."]
+ ],
+ ar:[
+ ["الوضع السياسي والمؤسسات","إلياس سبيريت بيشوف العراق بسنة 2027 قدام مرحلة فيها نقاشات سياسية وتحديات مؤسساتية. بغداد رح تضل مركز القرارات، وملفات الحكومة والخدمات العامة واستقرار المؤسسات رح تكون حاضرة بقوة."],
+ ["بغداد والوضع الأمني","إلياس سبيريت بيشوف اهتمام كبير بالوضع الأمني ببغداد وبحماية المؤسسات والمرافق العامة. الجهات الرسمية رح تكون أمام مسؤولية كبيرة لتعزيز ثقة الناس وتأمين الاستقرار."],
+ ["الحدود والدول المجاورة","إلياس سبيريت بيشوف ملفات الحدود مع سوريا وإيران وتركيا من أهم الملفات. القائم وربيعة والأنبار وديالى ودهوك وأربيل رح يكونوا حاضرين بالنقاشات المتعلقة بإدارة الحدود والتجارة والتعاون الإقليمي."],
+ ["أربيل والمطارات والسفارات","إلياس سبيريت بيشوف اهتمام بأربيل وبغداد وبحركة الطيران والعلاقات الدبلوماسية. السفارات والبعثات الدولية رح تكون حاضرة بالنقاشات حول الاستقرار والتعاون."],
+ ["البصرة والنفط والمرافئ","إلياس سبيريت بيشوف البصرة وقطاع النفط ومرفأي أم قصر والفـاو من أهم الملفات الاقتصادية. الطاقة والتجارة والاستثمارات رح يكونوا بواجهة الاهتمام."],
+ ["كركوك والموصل ونينوى","إلياس سبيريت بيشوف كركوك والموصل ومحافظة نينوى قدام تحديات سياسية واجتماعية. الإدارة وإعادة الإعمار وفرص العمل والخدمات رح تضل من المطالب الأساسية."],
+ ["الاقتصاد والزراعة والاحتجاجات","إلياس سبيريت بيشوف الوضع المعيشي والزراعة وفرص العمل من أهم مواضيع السنة. المطالبات بتحسين الخدمات وتأمين الاحتياجات رح تكون حاضرة بالنقاش العام."]
+ ]
+},
+{
+ id:"kuwait",icon:"🇰🇼",title:{de:"Kuwait 2027",ar:"الكويت 2027"},
+ subtitle:{de:"Politik, Staatsangehörigkeit, Wirtschaft und Gesellschaft",ar:"السياسة والجنسية والاقتصاد والمجتمع"},
+ de:[
+ ["Politische Entscheidungen","ELIAS SPIRIT sieht Kuwait 2027 mit wichtigen politischen Entscheidungen und Debatten über die Zukunft staatlicher Institutionen. Die Namen Scheich Mischal, Sabah Khaled, Ahmad Abdullah und Fahd Yusuf stehen in dieser Prognose im Zusammenhang mit politischen Entwicklungen und öffentlicher Aufmerksamkeit."],
+ ["Staatsangehörigkeit und Wahlen","ELIAS SPIRIT sieht die Themen Staatsangehörigkeit, Bürgerrechte und politische Beteiligung als wichtige gesellschaftliche Fragen. Entscheidungen in diesen Bereichen lösen Diskussionen und Forderungen nach Klarheit aus."],
+ ["Sicherheit, Luftfahrt und Diplomatie","ELIAS SPIRIT sieht erhöhte Aufmerksamkeit für öffentliche Sicherheit, Flugverkehr und diplomatische Beziehungen. Internationale Entwicklungen beeinflussen die politische Debatte und die Organisation öffentlicher Einrichtungen."],
+ ["Öl, Finanzen und Wirtschaft","ELIAS SPIRIT sieht Öl, Energie, Investitionen und wirtschaftliche Reformen als zentrale Themen. Finanzielle Entscheidungen und Fragen der Korruptionsbekämpfung beschäftigen Politik und Öffentlichkeit."],
+ ["Wohnen, Gesundheit und Bildung","ELIAS SPIRIT sieht Diskussionen über Wohnraum, Gesundheitsversorgung und Bildung. Die Qualität öffentlicher Dienstleistungen und die Bedürfnisse junger Familien stehen im Mittelpunkt."],
+ ["Gesellschaft, Sport und Alltag","ELIAS SPIRIT sieht gesellschaftliche Veränderungen, Sport und öffentliche Veranstaltungen als wichtige Themen. Die Erwartungen der Bevölkerung an Lebensqualität und Zukunftsperspektiven bleiben hoch."]
+ ],
+ ar:[
+ ["القرارات السياسية","إلياس سبيريت بيشوف الكويت بسنة 2027 قدام قرارات سياسية مهمة ونقاشات حول المؤسسات. أسماء الشيخ مشعل وصباح خالد وأحمد عبدالله وفهد يوسف رح تكون حاضرة ضمن المشهد السياسي والإعلامي."],
+ ["الجنسية والانتخابات","إلياس سبيريت بيشوف ملفات الجنسية والحقوق والمشاركة السياسية من أهم المواضيع الاجتماعية. القرارات بهالمجالات رح تفتح نقاشات ومطالبات بالوضوح والعدالة."],
+ ["الأمن والطيران والعلاقات الدبلوماسية","إلياس سبيريت بيشوف اهتمام أكبر بالأمن وحركة الطيران والعلاقات الدبلوماسية. التطورات الدولية رح يكون إلها تأثير على النقاش السياسي وتنظيم المؤسسات العامة."],
+ ["النفط والمال والاقتصاد","إلياس سبيريت بيشوف النفط والطاقة والاستثمارات والإصلاحات الاقتصادية من الملفات الأساسية. القرارات المالية ومكافحة الفساد رح تكون موضع اهتمام واسع."],
+ ["السكن والصحة والتعليم","إلياس سبيريت بيشوف نقاشات حول السكن والخدمات الصحية والتعليم. جودة الخدمات العامة واحتياجات العائلات والشباب رح تكون من المطالب الأساسية."],
+ ["المجتمع والرياضة والحياة اليومية","إلياس سبيريت بيشوف تغييرات اجتماعية واهتمام بالرياضة والفعاليات العامة. تطلعات الناس لتحسين جودة الحياة والمستقبل رح تضل حاضرة."]
+ ]
+},
+{
+ id:"syria",icon:"🇸🇾",title:{de:"Syrien 2027",ar:"سوريا 2027"},
+ subtitle:{de:"Politik, Regionen, Wiederaufbau und Wirtschaft",ar:"السياسة والمناطق وإعادة الإعمار والاقتصاد"},
+ de:[
+ ["Politische Entwicklungen","ELIAS SPIRIT sieht Syrien 2027 in einer Phase wichtiger politischer und administrativer Veränderungen. Die Führung des Landes, die staatliche Organisation und die Beziehungen zu Nachbarstaaten bleiben zentrale Themen. Ahmed al-Sharaa steht in dieser Prognose im Mittelpunkt politischer Diskussionen."],
+ ["Küste und Suweida","ELIAS SPIRIT sieht die Küstenregion und Suweida mit besonderer Aufmerksamkeit. Fragen der lokalen Verwaltung, des gesellschaftlichen Zusammenhalts und der Sicherheit prägen die öffentliche Debatte."],
+ ["Kurdische Regionen und Grenzen","ELIAS SPIRIT sieht die Zukunft der kurdischen Regionen, die Grenzverwaltung und die Beziehungen zu Nachbarstaaten als zentrale politische Themen. Gespräche über Zuständigkeiten und regionale Stabilität bleiben wichtig."],
+ ["Wiederaufbau und Wirtschaft","ELIAS SPIRIT sieht den Wiederaufbau, Beschäftigung, Energie und die Rückkehr von Familien als große Herausforderungen. Wirtschaftliche Erholung und internationale Unterstützung stehen im Mittelpunkt."],
+ ["Gesellschaft und humanitäre Lage","ELIAS SPIRIT sieht die Lage vertriebener Familien, Gesundheitsversorgung, Bildung und Wohnraum als zentrale Anliegen. Die Bevölkerung erwartet Sicherheit, Stabilität und neue Zukunftsperspektiven."]
+ ],
+ ar:[
+ ["التطورات السياسية","إلياس سبيريت بيشوف سوريا بسنة 2027 بمرحلة تغييرات سياسية وإدارية مهمة. القيادة وتنظيم مؤسسات الدولة والعلاقات مع الدول المجاورة رح يضلوا من أبرز الملفات. اسم أحمد الشرع رح يكون حاضر بالنقاشات السياسية."],
+ ["الساحل والسويداء","إلياس سبيريت بيشوف مناطق الساحل والسويداء تحت الاهتمام. الإدارة المحلية والتماسك الاجتماعي والاستقرار رح يكونوا من المواضيع الأساسية."],
+ ["المناطق الكردية والحدود","إلياس سبيريت بيشوف مستقبل المناطق الكردية وإدارة الحدود والعلاقات مع الدول المجاورة من الملفات المهمة. النقاشات حول الصلاحيات والاستقرار الإقليمي رح تستمر."],
+ ["إعادة الإعمار والاقتصاد","إلياس سبيريت بيشوف إعادة الإعمار وفرص العمل والطاقة وعودة العائلات من أكبر التحديات. التعافي الاقتصادي والدعم الدولي رح يكونوا بواجهة الاهتمام."],
+ ["المجتمع والوضع الإنساني","إلياس سبيريت بيشوف أوضاع العائلات النازحة والصحة والتعليم والسكن من أهم القضايا. الناس رح تطالب بالأمان والاستقرار وبفرص جديدة للمستقبل."]
+ ]
+},
+{
+ id:"world",icon:"🌍",title:{de:"Weltprognosen 2027",ar:"توقعات العالم 2027"},
+ subtitle:{de:"Politik, Diplomatie und internationale Beziehungen",ar:"السياسة والدبلوماسية والعلاقات الدولية"},
+ de:[
+ ["USA und Donald Trump","ELIAS SPIRIT sieht die Vereinigten Staaten 2027 mit intensiven politischen Debatten. Donald Trump bleibt eine zentrale Figur der internationalen Nachrichten. Entscheidungen der Regierung, innenpolitische Auseinandersetzungen und Beziehungen zu anderen Staaten prägen das Jahr."],
+ ["Russland und Wladimir Putin","ELIAS SPIRIT sieht Russland und Wladimir Putin im Zentrum internationaler Spannungen und diplomatischer Gespräche. Die Beziehungen zum Westen und die Entwicklung des Krieges in der Ukraine bleiben wichtige Themen."],
+ ["Ukraine und Wolodymyr Selenskyj","ELIAS SPIRIT sieht die Ukraine vor wichtigen politischen und diplomatischen Entscheidungen. Wolodymyr Selenskyj bleibt im Mittelpunkt internationaler Aufmerksamkeit. Verhandlungen, Sicherheitsfragen und die Zukunft des Landes beschäftigen die Weltöffentlichkeit."],
+ ["Israel und Benjamin Netanjahu","ELIAS SPIRIT sieht Israel mit innenpolitischen Herausforderungen und einer angespannten regionalen Lage. Benjamin Netanjahu steht im Zentrum politischer Debatten. Internationale Vermittlung und die Frage nach Stabilität bleiben wichtige Themen."],
+ ["Iran und Ali Chamenei","ELIAS SPIRIT sieht Iran mit politischen und wirtschaftlichen Herausforderungen. Öffentliche Debatten, regionale Beziehungen und internationale Verhandlungen stehen im Vordergrund."],
+ ["China und Xi Jinping","ELIAS SPIRIT sieht China mit besonderer Aufmerksamkeit für die Beziehungen zu Taiwan und den Vereinigten Staaten. Handel, Technologie, maritime Sicherheit und diplomatische Gespräche prägen die internationale Lage."],
+ ["Nord- und Südkorea","ELIAS SPIRIT sieht die koreanische Halbinsel weiterhin als wichtigen Schauplatz internationaler Diplomatie. Sicherheitsfragen und politische Erklärungen beeinflussen die Beziehungen in Ostasien."],
+ ["Frankreich und Emmanuel Macron","ELIAS SPIRIT sieht Frankreich mit innenpolitischen Diskussionen, gesellschaftlichen Forderungen und Debatten über die Zukunft Europas. Emmanuel Macron bleibt eine wichtige Figur der europäischen Politik."],
+ ["Deutschland und Friedrich Merz","ELIAS SPIRIT sieht Deutschland vor wirtschaftlichen und politischen Herausforderungen. Industrie, Energie, Migration und Lebenshaltungskosten prägen die Debatten. Berlin bleibt ein wichtiges Zentrum europäischer Entscheidungen."],
+ ["Europa und internationale Zusammenarbeit","ELIAS SPIRIT sieht die europäische Zusammenarbeit vor wichtigen Fragen zu Wirtschaft, Sicherheit, Energie und Migration. Die Beziehungen zwischen den Mitgliedstaaten und internationalen Partnern stehen im Fokus."]
+ ],
+ ar:[
+ ["الولايات المتحدة ودونالد ترامب","إلياس سبيريت بيشوف الولايات المتحدة بسنة 2027 أمام نقاشات سياسية قوية. دونالد ترامب رح يضل شخصية أساسية بالأخبار الدولية، وقرارات الحكومة والخلافات الداخلية والعلاقات مع الدول رح تكون من أبرز المواضيع."],
+ ["روسيا وفلاديمير بوتين","إلياس سبيريت بيشوف روسيا وفلاديمير بوتين بواجهة التوترات الدولية والاتصالات الدبلوماسية. العلاقات مع الغرب وتطورات الحرب بأوكرانيا رح تضل من الملفات المهمة."],
+ ["أوكرانيا وفولوديمير زيلينسكي","إلياس سبيريت بيشوف أوكرانيا قدام قرارات سياسية ودبلوماسية مهمة. فولوديمير زيلينسكي رح يضل تحت الأضواء، والمفاوضات والأمن ومستقبل البلد رح يكونوا مواضيع أساسية."],
+ ["إسرائيل وبنيامين نتنياهو","إلياس سبيريت بيشوف إسرائيل أمام تحديات داخلية ووضع إقليمي متوتر. بنيامين نتنياهو رح يكون بواجهة النقاشات السياسية، والوساطات الدولية والاستقرار رح يضلوا من الملفات المهمة."],
+ ["إيران وعلي خامنئي","إلياس سبيريت بيشوف إيران أمام تحديات سياسية واقتصادية. النقاشات الداخلية والعلاقات الإقليمية والمفاوضات الدولية رح تكون حاضرة بقوة."],
+ ["الصين وشي جين بينغ","إلياس سبيريت بيشوف الصين تحت اهتمام خاص بملف تايوان والعلاقات مع الولايات المتحدة. التجارة والتكنولوجيا والأمن البحري والاتصالات الدبلوماسية رح تكون من أهم العناوين."],
+ ["كوريا الشمالية والجنوبية","إلياس سبيريت بيشوف شبه الجزيرة الكورية بواجهة الاهتمام الدبلوماسي. الملفات الأمنية والتصريحات السياسية رح تأثر على العلاقات بشرق آسيا."],
+ ["فرنسا وإيمانويل ماكرون","إلياس سبيريت بيشوف فرنسا أمام نقاشات داخلية ومطالب اجتماعية وأسئلة حول مستقبل أوروبا. إيمانويل ماكرون رح يضل من الشخصيات الأساسية بالسياسة الأوروبية."],
+ ["ألمانيا وفريدريش ميرتس","إلياس سبيريت بيشوف ألمانيا أمام تحديات اقتصادية وسياسية. الصناعة والطاقة والهجرة وغلاء المعيشة رح يكونوا من أبرز الملفات، وبرلين رح تضل مركز مهم للقرارات الأوروبية."],
+ ["أوروبا والتعاون الدولي","إلياس سبيريت بيشوف التعاون الأوروبي أمام ملفات مهمة بالاقتصاد والأمن والطاقة والهجرة. العلاقات بين الدول الأوروبية وشركائها الدوليين رح تكون تحت الاهتمام."]
+ ]
+},
+{
+ id:"cyber",icon:"💻",title:{de:"Cyber, Strom und Banken",ar:"الاختراقات والكهرباء والمصارف"},
+ subtitle:{de:"Digitale Dienste, Finanzsysteme und Infrastruktur",ar:"الخدمات الرقمية والأنظمة المالية والبنية التحتية"},
+ de:[
+ ["Digitale Infrastruktur","ELIAS SPIRIT sieht 2027 eine stärkere öffentliche Aufmerksamkeit für digitale Sicherheit. Behörden, Unternehmen und Finanzinstitute müssen ihre Systeme und den Schutz persönlicher Daten überprüfen. Störungen digitaler Dienste werden zu einem wichtigen Thema für Verbraucher und Unternehmen."],
+ ["Deutschland und Berlin","ELIAS SPIRIT sieht in Deutschland eine intensive Debatte über die Stabilität der Stromversorgung und digitaler Dienstleistungen. Berlin steht im Mittelpunkt öffentlicher Aufmerksamkeit, während Frankfurt als bedeutender Finanzstandort im Zusammenhang mit digitalen Bankdiensten diskutiert wird."],
+ ["Frankreich und Paris","ELIAS SPIRIT sieht in Frankreich eine stärkere Aufmerksamkeit für den Schutz öffentlicher digitaler Dienste. Paris steht im Mittelpunkt von Diskussionen über Stromversorgung, Verkehr und die Zuverlässigkeit öffentlicher Plattformen."],
+ ["Großbritannien und London","ELIAS SPIRIT sieht britische Finanzdienstleistungen und digitale Bankangebote unter besonderer Beobachtung. London bleibt ein Zentrum der Diskussion über digitale Sicherheit, Daten und Finanzsysteme."],
+ ["USA und New York","ELIAS SPIRIT sieht in den Vereinigten Staaten eine intensive Debatte über Datenschutz und die Stabilität großer Technologieplattformen. New York und Washington stehen im Mittelpunkt von Gesprächen über digitale Infrastruktur."],
+ ["Kanada und Toronto","ELIAS SPIRIT sieht in Kanada eine stärkere Aufmerksamkeit für Telekommunikation und Internetdienste. Toronto steht im Zusammenhang mit der Zuverlässigkeit digitaler Infrastruktur im Blickpunkt."],
+ ["Italien, Spanien und Schweiz","ELIAS SPIRIT sieht in Mailand, Rom, Madrid, Barcelona und Zürich eine wachsende Bedeutung digitaler Zahlungsdienste und sicherer Finanzsysteme. Unternehmen und Banken stehen unter öffentlicher Beobachtung."],
+ ["Niederlande und Amsterdam","ELIAS SPIRIT sieht Amsterdam als wichtigen Ort der Debatte über Rechenzentren und digitale Dienstleistungen. Die Verfügbarkeit von Online-Angeboten und die Sicherheit persönlicher Daten bleiben zentrale Themen."],
+ ["Japan, Südkorea und China","ELIAS SPIRIT sieht in Tokio, Osaka, Seoul und Shanghai eine intensive öffentliche Diskussion über digitale Infrastruktur, Telekommunikation und die Sicherheit persönlicher Daten."],
+ ["Indien und Golfstaaten","ELIAS SPIRIT sieht in Neu-Delhi, Mumbai, Dubai, Abu Dhabi, Riad und Doha eine wachsende Bedeutung digitaler Behörden- und Finanzdienste. Die Modernisierung und Sicherheit der Systeme stehen im Fokus."],
+ ["Türkei, Ägypten und Libanon","ELIAS SPIRIT sieht in Istanbul, Ankara, Kairo und Beirut die Bedeutung stabiler Strom- und Internetversorgung. Digitale Bankgeschäfte und elektronische Dienstleistungen bleiben wichtige Alltagsthemen."],
+ ["Finanzmärkte und Unternehmen","ELIAS SPIRIT sieht Finanzmärkte und Technologieunternehmen mit besonderer Aufmerksamkeit für digitale Stabilität. Microsoft, Google und Amazon stehen als große Technologieunternehmen im Zusammenhang mit Diskussionen über Cloud-Dienste, Rechenzentren und Datenschutz."]
+ ],
+ ar:[
+ ["البنية التحتية الرقمية","إلياس سبيريت بيشوف سنة 2027 مع اهتمام أكبر بالأمن الرقمي. المؤسسات والشركات والمصارف رح تكون مطالبة بمراجعة أنظمتها وحماية بيانات الناس. الأعطال بالخدمات الإلكترونية رح تكون من المواضيع المهمة."],
+ ["ألمانيا وبرلين","إلياس سبيريت بيشوف بألمانيا نقاشات حول استقرار الكهرباء والخدمات الرقمية. برلين رح تكون بواجهة الاهتمام، وفرانكفورت رح تنذكر بملفات الخدمات المصرفية الإلكترونية."],
+ ["فرنسا وباريس","إلياس سبيريت بيشوف اهتمام أكبر بحماية الخدمات الحكومية الرقمية بفرنسا. باريس رح تكون حاضرة بملفات الكهرباء والنقل والخدمات العامة."],
+ ["بريطانيا ولندن","إلياس سبيريت بيشوف الخدمات المالية والمصرفية الرقمية ببريطانيا تحت اهتمام واسع. لندن رح تضل مركز للنقاش حول حماية البيانات والأنظمة المالية."],
+ ["أميركا ونيويورك","إلياس سبيريت بيشوف بالولايات المتحدة نقاشات حول حماية البيانات واستقرار المنصات التقنية الكبيرة. نيويورك وواشنطن رح يكونوا حاضرين بملفات البنية التحتية الرقمية."],
+ ["كندا وتورونتو","إلياس سبيريت بيشوف بكندا اهتمام أكبر بخدمات الاتصالات والإنترنت. تورونتو رح تكون حاضرة بملف استقرار البنية الرقمية."],
+ ["إيطاليا وإسبانيا وسويسرا","إلياس سبيريت بيشوف ميلانو وروما ومدريد وبرشلونة وزيورخ أمام اهتمام متزايد بخدمات الدفع الإلكتروني والأنظمة المالية الآمنة."],
+ ["هولندا وأمستردام","إلياس سبيريت بيشوف أمستردام حاضرة بملف مراكز البيانات والخدمات الرقمية. توفر الخدمات الإلكترونية وحماية بيانات الناس رح يضلوا من المواضيع الأساسية."],
+ ["اليابان وكوريا الجنوبية والصين","إلياس سبيريت بيشوف طوكيو وأوساكا وسيول وشنغهاي أمام نقاشات حول الاتصالات والبنية الرقمية وحماية المعلومات."],
+ ["الهند ودول الخليج","إلياس سبيريت بيشوف نيودلهي ومومباي ودبي وأبوظبي والرياض والدوحة أمام اهتمام أكبر بالخدمات الحكومية والمالية الرقمية."],
+ ["تركيا ومصر ولبنان","إلياس سبيريت بيشوف إسطنبول وأنقرة والقاهرة وبيروت أمام تحديات مرتبطة باستقرار الكهرباء والإنترنت والخدمات المصرفية الإلكترونية."],
+ ["الأسواق والشركات","إلياس سبيريت بيشوف الأسواق المالية وشركات التكنولوجيا تحت اهتمام أكبر بموضوع الاستقرار الرقمي. مايكروسوفت وغوغل وأمازون رح يكونوا ضمن النقاش حول الخدمات السحابية ومراكز البيانات وحماية المعلومات."]
+ ]
+},
+{
+ id:"nature",icon:"🌋",title:{de:"Natur, Klima und Erdbeben",ar:"الطبيعة والمناخ والزلازل"},
+ subtitle:{de:"Waldbrände, Überschwemmungen und Wetter",ar:"الحرائق والفيضانات والطقس"},
+ de:[
+ ["Japan und Indonesien","ELIAS SPIRIT sieht Naturgefahren in Teilen Ost- und Südostasiens als wichtiges Thema. Japan und Indonesien bleiben Regionen, in denen Erdbebenvorsorge und der Schutz der Bevölkerung eine große Rolle spielen. Öffentliche Aufmerksamkeit gilt Gebäudesicherheit, Warnsystemen und Notfallplanung."],
+ ["Philippinen, China und Bangladesch","ELIAS SPIRIT sieht starke Regenfälle und Überschwemmungen als wichtige Herausforderungen. Manila, Regionen in Guangdong und Gebiete rund um Dhaka stehen im Zusammenhang mit Hochwasserschutz und der Sicherheit von Wohngebieten im Fokus."],
+ ["Indien und Türkei","ELIAS SPIRIT sieht in Mumbai und in Teilen der Türkei Wetter- und Naturereignisse als wichtige öffentliche Themen. Infrastruktur, Verkehr und Schutz der Bevölkerung stehen im Mittelpunkt."],
+ ["Griechenland und Italien","ELIAS SPIRIT sieht Waldbrandrisiken in Teilen Griechenlands und Italiens als wichtige Herausforderung. Regionen um Athen, Inseln der Ägäis, Sizilien und die Umgebung von Palermo stehen im Zusammenhang mit Waldschutz und Vorsorge im Blickpunkt."],
+ ["Spanien und Frankreich","ELIAS SPIRIT sieht Hitze, Trockenheit und Waldbrandgefahr in Teilen Spaniens und Südfrankreichs als wichtige Themen. Städte und ländliche Regionen beschäftigen sich mit Wasserreserven und dem Schutz von Siedlungen."],
+ ["Deutschland und Großbritannien","ELIAS SPIRIT sieht Starkregen und mögliche Überschwemmungen als wichtige Themen. Regionen am Rhein, Teile Bayerns, Manchester, Nordengland und London stehen im Zusammenhang mit Hochwasserschutz und belasteter Infrastruktur."],
+ ["USA und Kanada","ELIAS SPIRIT sieht Waldbrände und extreme Wetterlagen in Kalifornien, Florida, Texas und Alberta als wichtige Themen. Evakuierungsvorsorge, Luftqualität und Schutz von Wohngebieten stehen im Vordergrund."],
+ ["Südamerika","ELIAS SPIRIT sieht Naturgefahren in Brasilien, Chile und Peru als wichtige Themen. Überschwemmungen, Starkregen und Erdbebenvorsorge beschäftigen die betroffenen Regionen."],
+ ["Australien und Neuseeland","ELIAS SPIRIT sieht Waldbrandgefahr und starke Regenfälle in Teilen Australiens und Neuseelands als wichtige Themen. Schutz der Bevölkerung und die Widerstandsfähigkeit der Infrastruktur stehen im Mittelpunkt."],
+ ["Afrika und Nordafrika","ELIAS SPIRIT sieht Überschwemmungen und Waldbrandgefahr in Teilen Nigerias, Kenias, Südafrikas, Marokkos und Algeriens als wichtige Themen."],
+ ["Libanon, Syrien und Jordanien","ELIAS SPIRIT sieht im Libanon starke Regenfälle, mögliche Überschwemmungen und Waldbrandrisiken in Akkar und Chouf als wichtige Themen. Auch Syrien und Jordanien stehen im Zusammenhang mit Erdbebenvorsorge, Starkregen und dem Schutz älterer Gebäude im Blickpunkt."],
+ ["Wasser und Landwirtschaft","ELIAS SPIRIT sieht Wasserknappheit, Landwirtschaft und Lebensmittelversorgung als wichtige Zukunftsthemen. Dürren, Starkregen und beschädigte Ernten beeinflussen die öffentliche Debatte über Versorgung und Vorsorge."]
+ ],
+ ar:[
+ ["اليابان وإندونيسيا","إلياس سبيريت بيشوف مخاطر الطبيعة بشرق وجنوب شرق آسيا من المواضيع المهمة. اليابان وإندونيسيا رح يضلوا مناطق فيها اهتمام بالاستعداد للهزات وسلامة الأبنية وحماية السكان."],
+ ["الفلبين والصين وبنغلادش","إلياس سبيريت بيشوف الأمطار الغزيرة والفيضانات من أبرز التحديات. مانيلا ومناطق من غوانغدونغ والمناطق القريبة من دكا رح تكون حاضرة بملفات حماية السكان والوقاية من السيول."],
+ ["الهند وتركيا","إلياس سبيريت بيشوف مومباي ومناطق من تركيا أمام تحديات طبيعية ومناخية. البنية التحتية والنقل وحماية الناس رح يكونوا من المواضيع الأساسية."],
+ ["اليونان وإيطاليا","إلياس سبيريت بيشوف مخاطر حرائق الغابات بمناطق من اليونان وإيطاليا. أثينا وجزر بحر إيجه وصقلية ومحيط باليرمو رح يكونوا حاضرين بملف حماية الغابات والاستعداد."],
+ ["إسبانيا وفرنسا","إلياس سبيريت بيشوف الحر الشديد والجفاف وحرائق الغابات بمناطق من إسبانيا وجنوب فرنسا من الملفات المهمة. المدن والقرى رح تهتم بمخزون المياه وحماية المناطق السكنية."],
+ ["ألمانيا وبريطانيا","إلياس سبيريت بيشوف الأمطار الغزيرة ومخاطر الفيضانات من المواضيع الأساسية. مناطق الراين وبافاريا ومانشستر وشمال إنجلترا ولندن رح تكون حاضرة بملفات حماية الطرق والبنية التحتية."],
+ ["أميركا وكندا","إلياس سبيريت بيشوف حرائق الغابات والطقس القاسي بكاليفورنيا وفلوريدا وتكساس وألبرتا من أهم المواضيع. الاستعداد للإخلاء وجودة الهواء وحماية الأحياء السكنية رح يكونوا أساسيين."],
+ ["أميركا الجنوبية","إلياس سبيريت بيشوف البرازيل وتشيلي وبيرو أمام تحديات طبيعية. الفيضانات والأمطار والاستعداد للهزات الأرضية رح يكونوا من المواضيع المهمة."],
+ ["أستراليا ونيوزيلندا","إلياس سبيريت بيشوف حرائق الغابات والأمطار القوية بمناطق من أستراليا ونيوزيلندا. حماية السكان وتجهيز البنية التحتية رح يكونوا بواجهة الاهتمام."],
+ ["أفريقيا وشمال أفريقيا","إلياس سبيريت بيشوف الفيضانات وحرائق الغابات بمناطق من نيجيريا وكينيا وجنوب أفريقيا والمغرب والجزائر من المواضيع المهمة."],
+ ["لبنان وسوريا والأردن","إلياس سبيريت بيشوف بلبنان أمطار غزيرة وسيول ومخاطر حرائق بمناطق عكار والشوف. وسوريا والأردن رح يكونوا حاضرين بملفات الاستعداد للهزات والأمطار الغزيرة وسلامة الأبنية القديمة."],
+ ["المياه والزراعة","إلياس سبيريت بيشوف المياه والزراعة والغذاء من أهم ملفات المستقبل. الجفاف والأمطار القوية وتضرر المحاصيل رح يفتحوا نقاشات حول الأمن الغذائي والاستعداد."]
+ ]
+},
+{
+ id:"aviation",icon:"✈️",title:{de:"Flugverkehr und Diplomatie",ar:"الطيران والدبلوماسية"},
+ subtitle:{de:"Reisen, Botschaften und internationale Termine",ar:"السفر والسفارات والمواعيد الدولية"},
+ de:[
+ ["Internationale Reisen","ELIAS SPIRIT sieht 2027 eine stärkere Verbindung zwischen internationaler Politik und Flugverkehr. Politische Spannungen und diplomatische Entscheidungen beeinflussen Reisepläne, Flugpläne und die Organisation internationaler Besuche."],
+ ["Botschaften und Konsulate","ELIAS SPIRIT sieht Botschaften und Konsulate im Mittelpunkt öffentlicher Aufmerksamkeit. Änderungen bei Öffnungszeiten, Reisehinweisen und konsularischen Dienstleistungen werden wichtige Themen für Reisende und im Ausland lebende Familien."],
+ ["Europa und Flughäfen","ELIAS SPIRIT sieht europäische Flughäfen mit besonderer Aufmerksamkeit für Verspätungen, organisatorische Änderungen und zusätzliche Sicherheitsprüfungen. Reisende verfolgen aktuelle Mitteilungen der Fluggesellschaften."],
+ ["Naher Osten","ELIAS SPIRIT sieht die Flugverbindungen zwischen Libanon, Syrien, Jordanien, Irak und den Golfstaaten im Zusammenhang mit regionalen Entwicklungen. Diplomatische Kontakte und Reiseorganisation bleiben wichtige Themen."],
+ ["Reisende und Auslandsfamilien","ELIAS SPIRIT sieht Familien, Studierende und Berufstätige im Ausland mit großem Interesse an verlässlichen Reiseinformationen. Die Bedeutung offizieller Mitteilungen und seriöser Informationsquellen wächst."]
+ ],
+ ar:[
+ ["السفر الدولي","إلياس سبيريت بيشوف سنة 2027 العلاقة بين السياسة الدولية وحركة الطيران رح تكون أوضح. التوترات والقرارات الدبلوماسية رح تأثر على برامج السفر والزيارات الرسمية."],
+ ["السفارات والقنصليات","إلياس سبيريت بيشوف السفارات والقنصليات بواجهة الاهتمام. تغييرات الخدمات القنصلية وإرشادات السفر ومواعيد العمل رح تكون مهمة للمسافرين والعائلات الموجودة بالخارج."],
+ ["أوروبا والمطارات","إلياس سبيريت بيشوف المطارات الأوروبية أمام اهتمام أكبر بالتأخيرات والتغييرات التنظيمية والإجراءات الإضافية. المسافرون رح يتابعوا بيانات شركات الطيران باستمرار."],
+ ["الشرق الأوسط","إلياس سبيريت بيشوف خطوط الطيران بين لبنان وسوريا والأردن والعراق ودول الخليج مرتبطة بالتطورات الإقليمية. الاتصالات الدبلوماسية وتنظيم السفر رح يضلوا من الملفات المهمة."],
+ ["المسافرون والعائلات بالخارج","إلياس سبيريت بيشوف العائلات والطلاب والموظفين بالخارج بحاجة لمعلومات سفر واضحة وموثوقة. أهمية البيانات الرسمية والمصادر الموثوقة رح تزيد."]
+ ]
+},
+{
+ id:"security",icon:"🏛️",title:{de:"Sicherheit und öffentliche Einrichtungen",ar:"الأمن والمؤسسات العامة"},
+ subtitle:{de:"Schulen, Universitäten, Bahnhöfe und öffentliche Orte",ar:"المدارس والجامعات والمحطات والأماكن العامة"},
+ de:[
+ ["Schulen und Universitäten","ELIAS SPIRIT sieht die Sicherheit an Schulen und Universitäten 2027 als wichtiges gesellschaftliches Thema. Bildungseinrichtungen beschäftigen sich stärker mit Schutzkonzepten, Kommunikation mit Familien und dem Umgang mit Warnmeldungen. Der Schutz von Kindern, Jugendlichen und Lehrkräften steht im Mittelpunkt."],
+ ["Bahnhöfe und Flughäfen","ELIAS SPIRIT sieht Bahnhöfe und Flughäfen mit erhöhter Aufmerksamkeit für öffentliche Sicherheit, Reisendeninformation und Notfallorganisation. Bei Warnmeldungen stehen klare Informationen und der Schutz der Reisenden im Vordergrund."],
+ ["Einkaufszentren und Veranstaltungen","ELIAS SPIRIT sieht öffentliche Veranstaltungen und große Einkaufszentren mit stärkerer Aufmerksamkeit für Sicherheitsorganisation und Evakuierungsplanung. Veranstalter und Behörden müssen Besucher verständlich informieren."],
+ ["Krankenhäuser und öffentliche Dienste","ELIAS SPIRIT sieht Krankenhäuser und öffentliche Einrichtungen mit besonderem Augenmerk auf den Schutz von Patienten, Beschäftigten und Besuchern. Notfallkommunikation und verlässliche Abläufe bleiben wichtige Themen."],
+ ["Internationale Sicherheitsdebatte","ELIAS SPIRIT sieht 2027 eine internationale Debatte über öffentliche Sicherheit und den Schutz ziviler Einrichtungen. Die Prognose beschreibt allgemeine spekulative Szenarien und keine bestätigten Bedrohungen gegen konkrete Einrichtungen oder Personen."]
+ ],
+ ar:[
+ ["المدارس والجامعات","إلياس سبيريت بيشوف أمن المدارس والجامعات بسنة 2027 من المواضيع الاجتماعية المهمة. المؤسسات التعليمية رح تهتم أكتر بخطط الحماية والتواصل مع الأهالي والتعامل مع التنبيهات. سلامة الطلاب والمعلمين رح تكون الأساس."],
+ ["محطات القطارات والمطارات","إلياس سبيريت بيشوف محطات القطارات والمطارات تحت اهتمام أكبر بموضوع السلامة العامة وإرشاد المسافرين وتنظيم الطوارئ. المعلومات الواضحة وحماية المسافرين رح يكونوا أولوية."],
+ ["المراكز التجارية والفعاليات","إلياس سبيريت بيشوف الفعاليات العامة والمراكز التجارية الكبيرة أمام اهتمام أكبر بتنظيم السلامة وخطط الإخلاء. الجهات المنظمة رح تكون مطالبة بتوضيح المعلومات للزوار."],
+ ["المستشفيات والخدمات العامة","إلياس سبيريت بيشوف المستشفيات والمؤسسات العامة مع اهتمام خاص بحماية المرضى والعاملين والزوار. التواصل وقت الطوارئ وتنظيم الخدمات رح يضلوا من المواضيع الأساسية."],
+ ["النقاش الأمني الدولي","إلياس سبيريت بيشوف سنة 2027 فيها نقاش دولي حول الأمن العام وحماية المؤسسات المدنية. هيدي سيناريوهات توقعية عامة، ومش معلومات مؤكدة عن تهديدات ضد مؤسسات أو أشخاص محددين."]
+ ]
+},
+{
+ id:"celebrities",icon:"⭐",title:{de:"Prominente und Unterhaltung",ar:"المشاهير والفن"},
+ subtitle:{de:"Internationale und arabische Stars",ar:"نجوم عالميون وعرب"},
+ de:[
+ ["Internationale Stars","ELIAS SPIRIT sieht 2027 bei internationalen Stars eine starke öffentliche Aufmerksamkeit für persönliche Veränderungen und neue Lebensabschnitte. Namen wie Taylor Swift, Kim Kardashian, Jennifer Lopez, Selena Gomez, Justin Bieber, Ariana Grande und Brad Pitt stehen in dieser symbolischen Prognose im Mittelpunkt."],
+ ["Taylor Swift und Kim Kardashian","ELIAS SPIRIT sieht bei Taylor Swift und Kim Kardashian eine Phase öffentlicher Aufmerksamkeit für persönliche Entscheidungen und Veränderungen. Die Prognose ist eine symbolische Deutung und keine Behauptung über private Tatsachen."],
+ ["Jennifer Lopez, Selena Gomez und Justin Bieber","ELIAS SPIRIT sieht bei Jennifer Lopez, Selena Gomez und Justin Bieber öffentliche Gespräche über persönliche Prioritäten, Privatsphäre und neue Lebensabschnitte."],
+ ["Ariana Grande und Brad Pitt","ELIAS SPIRIT sieht bei Ariana Grande und Brad Pitt eine Phase, in der persönliche Entscheidungen und öffentliche Aufmerksamkeit eine Rolle spielen."],
+ ["Arabische Künstlerinnen und Künstler","ELIAS SPIRIT sieht bei arabischen Stars wie Elissa, Nancy Ajram, Assala, Haifa Wehbe, Nawal al-Zoghbi, Mohammed Ramadan und Cyrine Abdelnour großes öffentliches Interesse an neuen Projekten und persönlichen Veränderungen."],
+ ["Tarot und symbolische Deutung","ELIAS SPIRIT verwendet in dieser symbolischen Lesart Tarotkarten als Bilder für Veränderungen. Der Turm und der Tod stehen hier für das Ende einer Lebensphase und den Beginn einer neuen. Sie sind keine Vorhersage des tatsächlichen Todes einer Person."]
+ ],
+ ar:[
+ ["المشاهير العالميون","إلياس سبيريت بيشوف سنة 2027 اهتمام إعلامي كبير بحياة المشاهير والتغييرات الشخصية. أسماء تايلور سويفت وكيم كارداشيان وجينيفر لوبيز وسيلينا غوميز وجاستن بيبر وأريانا غراندي وبراد بيت رح تكون حاضرة بهالقراءة الرمزية."],
+ ["تايلور سويفت وكيم كارداشيان","إلياس سبيريت بيشوف عند تايلور سويفت وكيم كارداشيان مرحلة فيها اهتمام إعلامي بالقرارات الشخصية والتغييرات. هيدي قراءة رمزية، ومش ادعاء عن تفاصيل حياتهم الخاصة."],
+ ["جينيفر لوبيز وسيلينا غوميز وجاستن بيبر","إلياس سبيريت بيشوف عند جينيفر لوبيز وسيلينا غوميز وجاستن بيبر اهتمام بالخصوصية وترتيب الأولويات وبداية مراحل جديدة."],
+ ["أريانا غراندي وبراد بيت","إلياس سبيريت بيشوف عند أريانا غراندي وبراد بيت مرحلة فيها قرارات شخصية واهتمام إعلامي بالتغييرات."],
+ ["الفنانين العرب","إلياس سبيريت بيشوف اهتمام كبير بأسماء إليسا ونانسي عجرم وأصالة وهيفاء وهبي ونوال الزغبي ومحمد رمضان وسيرين عبد النور، مع أخبار عن مشاريع جديدة وتغييرات شخصية."],
+ ["التاروت والقراءة الرمزية","إلياس سبيريت بيستخدم أوراق التاروت بهالقراءة كرموز للتغيير. ورقة البرج وورقة الموت بترمز لنهاية مرحلة وبداية مرحلة جديدة، وما بتعني وفاة شخص."]
+ ]
+}
 ];
 
-function ageOf(d){
- const n=new Date();let a=n.getFullYear()-d.getFullYear();
- if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;
- return a;
-}
-function zodiac(d){
- const m=d.getMonth()+1,day=d.getDate();
- if((m==3&&day>=21)||(m==4&&day<=19))return ["Widder","الحمل"];
- if((m==4&&day>=20)||(m==5&&day<=20))return ["Stier","الثور"];
- if((m==5&&day>=21)||(m==6&&day<=20))return ["Zwillinge","الجوزاء"];
- if((m==6&&day>=21)||(m==7&&day<=22))return ["Krebs","السرطان"];
- if((m==7&&day>=23)||(m==8&&day<=22))return ["Löwe","الأسد"];
- if((m==8&&day>=23)||(m==9&&day<=22))return ["Jungfrau","العذراء"];
- if((m==9&&day>=23)||(m==10&&day<=22))return ["Waage","الميزان"];
- if((m==10&&day>=23)||(m==11&&day<=21))return ["Skorpion","العقرب"];
- if((m==11&&day>=22)||(m==12&&day<=21))return ["Schütze","القوس"];
- if((m==12&&day>=22)||(m==1&&day<=19))return ["Steinbock","الجدي"];
- if((m==1&&day>=20)||(m==2&&day<=18))return ["Wassermann","الدلو"];
- return ["Fische","الحوت"];
-}
+let lang="de",currentAge=null,currentZodiac="",waitTimer=null;
+const $=id=>document.getElementById(id);
 function setLanguage(l){
- language=l;
- document.documentElement.lang=l==="ar"?"ar":"de";
- document.documentElement.dir=l==="ar"?"rtl":"ltr";
- const t=translations[l];
- const map={subtitle:"subtitle",created:"created",welcome:"welcome",birthIntro:"birthIntro",birthLabel:"birthLabel",birthButton:"birthButton",ageNotice:"ageNotice",waitHeading:"waitHeading",waitIntro:"waitIntro",waitInfo:"waitInfo",libraryTitle:"libraryTitle",libraryIntro:"libraryIntro",libraryDate:"libraryDate",statsTitle:"statsTitle",visitsLabel:"visitsLabel",readsLabel:"readsLabel",uniqueLabel:"uniqueLabel",statsNote:"statsNote"};
- Object.keys(map).forEach(id=>$(id).textContent=t[map[id]]);
- if(!$("waiting").classList.contains("hidden"))showWaitMessage();
- if(!$("library").classList.contains("hidden"))renderPages();
+ lang=l;
+ document.documentElement.lang=l;
+ document.body.classList.toggle("ar",l==="ar");
+ const ar=l==="ar";
+ $("headerSubtitle").textContent=ar?"توقعات · تنبؤات · 2027":"PROGNOSEN · VORHERSAGEN · 2027";
+ $("gateTitle").textContent=ar?"نظرة إلى ما وراء الأفق":"Ein Blick hinter den Horizont";
+ $("gateIntro").textContent=ar?"أهلا وسهلا في صفحة إلياس سبيريت. أدخل تاريخ ميلادك لتعرف عمرك وبرجك.":"Willkommen bei ELIAS SPIRIT. Gib dein Geburtsdatum ein, um dein Alter und dein Sternzeichen zu erfahren.";
+ $("birthLabel").textContent=ar?"تاريخ الميلاد":"Geburtsdatum";
+ $("birthButton").textContent=ar?"تأكيد تاريخ الميلاد":"Geburtsdatum bestätigen";
+ $("waitTitle").textContent=ar?"توقعاتك لسنة 2027":"Dein Blick auf 2027";
+ $("waitNote").textContent=ar?"بهالوقت فيك تتعرف على برجك ولمحة صغيرة عن سنة 2027.":"Du kannst in dieser Zeit dein Sternzeichen und den kleinen Ausblick auf 2027 ansehen.";
+ $("mainTitle").textContent=ar?"إلياس سبيريت – توقعات 2027":"ELIAS SPIRIT – Prognosen 2027";
+ $("mainIntro").textContent=ar?"اختار البلد أو الموضوع. كل عنوان بيفتح صفحة قراءة خاصة فيه.":"Wähle ein Land oder ein Thema. Jedes Kapitel öffnet seine eigene Leseseite.";
+ $("writtenDate").textContent=ar?"تمت كتابة هذه التوقعات منذ 15.08.2026.":"Die Prognose wurde seit dem 15.08.2026 geschrieben.";
+ $("chapterTitle").textContent=ar?"أقسام التوقعات":"Die Prognosekapitel";
+ $("backButton").textContent=ar?"العودة إلى كل التوقعات ←":"← Zurück zu allen Prognosen";
+ $("footerText").textContent=ar?"كل شي بإيد الله.":"Die Zukunft liegt in Gottes Hand.";
+ $("disclaimer").textContent=ar?
+ "هيدي قراءة حدسية وسيناريوهات توقعية من إلياس سبيريت، ومش حقائق مؤكدة. المستقبل بالنهاية بإيد الله.":
+ "Die Texte sind persönliche intuitive Deutungen und spekulative Zukunftsszenarien von ELIAS SPIRIT. Sie sind keine bestätigten Tatsachen. Die Zukunft liegt letztlich in Gottes Hand.";
+ $("visitCount").textContent=ar?"الزيارات على هالجهاز: "+localStorage.getItem("es_visits"):"Besuche auf diesem Gerät: "+localStorage.getItem("es_visits");
+ $("readCount").textContent=ar?"الفصول المقروءة على هالجهاز: "+localStorage.getItem("es_reads"):"Gelesene Kapitel auf diesem Gerät: "+localStorage.getItem("es_reads");
+ renderGrid();
+ if(!$("reader").classList.contains("hidden") && currentChapter!==null) openChapter(currentChapter,false);
 }
-function checkBirthday(){
- const value=$("birth").value;
- if(!value){$("birthStatus").textContent=translations[language].invalid;return}
- const d=new Date(value+"T12:00:00"),now=new Date();
- if(Number.isNaN(d.getTime())||d>now){$("birthStatus").textContent=translations[language].invalid;return}
- const age=ageOf(d);
- if(age<18){$("birthStatus").textContent=translations[language].under;return}
- birth=d;
+function getZodiac(d){
+ const m=d.getUTCMonth()+1,day=d.getUTCDate();
+ const signs=[
+ ["Steinbock","الجدي"],["Wassermann","الدلو"],["Fische","الحوت"],["Widder","الحمل"],
+ ["Stier","الثور"],["Zwillinge","الجوزاء"],["Krebs","السرطان"],["Löwe","الأسد"],
+ ["Jungfrau","العذراء"],["Waage","الميزان"],["Skorpion","العقرب"],["Schütze","القوس"]
+ ];
+ let i;
+ if((m===3&&day>=21)||(m===4&&day<=19))i=3;
+ else if((m===4&&day>=20)||(m===5&&day<=20))i=4;
+ else if((m===5&&day>=21)||(m===6&&day<=20))i=5;
+ else if((m===6&&day>=21)||(m===7&&day<=22))i=6;
+ else if((m===7&&day>=23)||(m===8&&day<=22))i=7;
+ else if((m===8&&day>=23)||(m===9&&day<=22))i=8;
+ else if((m===9&&day>=23)||(m===10&&day<=22))i=9;
+ else if((m===10&&day>=23)||(m===11&&day<=21))i=10;
+ else if((m===11&&day>=22)||(m===12&&day<=21))i=11;
+ else if((m===12&&day>=22)||(m===1&&day<=19))i=0;
+ else if((m===1&&day>=20)||(m===2&&day<=18))i=1;
+ else i=2;
+ return signs[i];
+}
+function checkBirth(){
+ const val=$("birth").value;
+ if(!val){$("birthResult").textContent=lang==="ar"?"رجاء أدخل تاريخ ميلادك.":"Bitte gib dein Geburtsdatum ein.";return}
+ const dob=new Date(val+"T00:00:00");
+ const now=new Date();
+ if(dob>now){$("birthResult").textContent=lang==="ar"?"تاريخ الميلاد غير صحيح.":"Das Geburtsdatum ist ungültig.";return}
+ let age=now.getFullYear()-dob.getFullYear();
+ const md=now.getMonth()-dob.getMonth();
+ if(md<0||(md===0&&now.getDate()<dob.getDate()))age--;
+ if(age<18){$("birthResult").textContent=lang==="ar"?"هذه الصفحة مخصصة لمن بلغوا 18 سنة أو أكثر.":"Diese Seite ist für Personen ab 18 Jahren bestimmt.";return}
+ currentAge=age;
+ const z=getZodiac(new Date(val+"T12:00:00Z"));
+ currentZodiac=z;
+ $("birthResult").textContent=lang==="ar"?
+ "إيه، عمرك "+age+" سنة. الله يطوّل بعمرك ويعطيك الصحة وراحة البال. برجك "+z[1]+".":
+ "Aha, ja, stimmt! Du bist "+age+" Jahre alt und über 18. Ich wünsche dir von Herzen ein langes Leben voller Gesundheit, Freude und schöner Tage. Dein Sternzeichen: "+z[0]+".";
+ $("verify").classList.remove("hidden");
  $("birthButton").disabled=true;
- $("birthStatus").textContent=translations[language].checking;
- const start=Date.now();
- const verify=setInterval(()=>{
-  const elapsed=Date.now()-start;
-  $("birthBar").style.width=Math.min(100,elapsed/4000*100)+"%";
-  if(elapsed>=4000){
-   clearInterval(verify);
-   const t=translations[language],z=zodiac(d);
-   $("birthStatus").textContent=t.ageResult+age+" · "+t.zodiac+(language==="de"?z[0]:z[1])+". "+t.blessing;
-   $("birthday").classList.add("hidden");
-   $("waiting").classList.remove("hidden");
+ let t=0;
+ const iv=setInterval(()=>{
+  t+=100;
+  $("bar").style.width=Math.min(100,t/40)+"%";
+  if(t>=4000){
+   clearInterval(iv);
+   $("gate").classList.add("hidden");
    startWaiting();
   }
  },100);
 }
-let messageNumber=0,messageRotation=null;
-function showWaitMessage(){
- $("waitMessage").textContent=translations[language].messages[messageNumber%translations[language].messages.length];
-}
 function startWaiting(){
- const t=translations[language],z=zodiac(birth);
- $("zodiac").textContent=t.zodiac+(language==="de"?z[0]:z[1]);
- const start=Date.now();
- messageNumber=0;showWaitMessage();
- messageRotation=setInterval(()=>{messageNumber++;showWaitMessage()},5500);
- waitInterval=setInterval(()=>{
-  const elapsed=Date.now()-start;
-  const left=Math.max(0,30000-elapsed);
-  $("countdown").textContent=Math.ceil(left/1000);
-  $("waitBar").style.width=Math.min(100,elapsed/30000*100)+"%";
-  if(left<=0){
-   clearInterval(waitInterval);clearInterval(messageRotation);
-   $("waiting").classList.add("hidden");
-   $("library").classList.remove("hidden");
-   renderPages();
-   window.scrollTo({top:0,behavior:"smooth"});
+ $("waiting").classList.remove("hidden");
+ const zodiac=lang==="ar"?currentZodiac[1]:currentZodiac[0];
+ $("zodiacInfo").textContent=lang==="ar"?
+ "برجك: "+zodiac+" – سنة 2027 فيها تركيز على ترتيب الأولويات والراحة والتوازن.":
+ "Dein Sternzeichen: "+zodiac+" – 2027 steht in diesem kleinen Ausblick symbolisch für neue Prioritäten, Ruhe und Ausgewogenheit.";
+ let left=30;
+ let messageIndex=0;
+ $("countdown").textContent=left;
+ $("waitMessage").textContent=messages[lang][0];
+ waitTimer=setInterval(()=>{
+  left--;
+  $("countdown").textContent=left;
+  $("waitBar").style.width=((30-left)/30*100)+"%";
+  if(left%4===0){
+   messageIndex=(messageIndex+1)%messages[lang].length;
+   $("waitMessage").textContent=messages[lang][messageIndex];
   }
- },100);
+  if(left<=0){
+   clearInterval(waitTimer);
+   $("waiting").classList.add("hidden");
+   $("forecastHome").classList.remove("hidden");
+   const v=Number(localStorage.getItem("es_visits")||0)+1;
+   localStorage.setItem("es_visits",v);
+   updateCounters();
+  }
+ },1000);
 }
-function getCount(key){return Number(localStorage.getItem(prefix+key)||0)}
-function putCount(key,value){localStorage.setItem(prefix+key,String(value))}
-function updateStats(){
- $("visits").textContent=getCount("visits");
- $("reads").textContent=getCount("reads");
- const list=JSON.parse(localStorage.getItem(prefix+"unique")||"[]");
- $("unique").textContent=list.length;
+function updateCounters(){
+ const v=localStorage.getItem("es_visits")||0;
+ const r=localStorage.getItem("es_reads")||0;
+ $("visitCount").textContent=lang==="ar"?"الزيارات على هالجهاز: "+v:"Besuche auf diesem Gerät: "+v;
+ $("readCount").textContent=lang==="ar"?"الفصول المقروءة على هالجهاز: "+r:"Gelesene Kapitel auf diesem Gerät: "+r;
 }
-function renderPages(){
- const nav=$("countryNavigation"),pages=$("pages");
- nav.innerHTML="";pages.innerHTML="";
- data.forEach(country=>{
-  const title=language==="de"?country.de:country.ar;
-  const b=document.createElement("button");
-  b.textContent=country.flag+" "+title;
-  b.onclick=()=>openCountry(country.id);
-  nav.appendChild(b);
-  const section=document.createElement("section");
-  section.id="page-"+country.id;
-  section.className="panel";
-  const h=document.createElement("h1");h.textContent=country.flag+" "+title;
-  section.appendChild(h);
-  const stamp=document.createElement("p");stamp.className="gold center";
-  stamp.textContent=language==="de"?"Prognosen von ELIAS SPIRIT · Beginn 15.08.2026":"توقعات إلياس سبيريت · البداية 15.08.2026";
-  section.appendChild(stamp);
-  country.chapters.forEach((chapter,i)=>{
-   const article=document.createElement("article");article.className="chapter";
-   const ch=document.createElement("h3");ch.textContent=(i+1)+". "+chapter[0];article.appendChild(ch);
-   const p=document.createElement("p");p.textContent=language==="de"?chapter[1]:chapter[2];article.appendChild(p);
-   const read=document.createElement("button");read.textContent=translations[language].read;
-   read.onclick=()=>recordRead(country.id+"-"+i);
-   article.appendChild(read);
-   section.appendChild(article);
-  });
-  pages.appendChild(section);
+function renderGrid(){
+ const grid=$("chapterGrid");grid.innerHTML="";
+ chapters.forEach((c,i)=>{
+  const b=document.createElement("button");b.className="chapter";
+  const title=document.createElement("strong");title.textContent=c.icon+" "+c.title[lang];
+  const sub=document.createElement("span");sub.textContent=c.subtitle[lang];
+  b.append(title,sub);b.onclick=()=>openChapter(i,true);grid.appendChild(b);
  });
- updateStats();
 }
-function recordRead(id){
- putCount("reads",getCount("reads")+1);
- const arr=JSON.parse(localStorage.getItem(prefix+"unique")||"[]");
- if(!arr.includes(id)){arr.push(id);localStorage.setItem(prefix+"unique",JSON.stringify(arr))}
- updateStats();
+let currentChapter=null;
+function openChapter(i,countRead=true){
+ currentChapter=i;
+ const c=chapters[i],ar=lang==="ar";
+ $("forecastHome").classList.add("hidden");
+ $("reader").classList.remove("hidden");
+ const container=$("articleContainer");container.innerHTML="";
+ const head=document.createElement("div");head.className="article-head";
+ head.innerHTML="<div class='symbol'>"+c.icon+"</div>";
+ const h=document.createElement("h1");h.textContent=c.title[lang];
+ const sub=document.createElement("p");sub.textContent=c.subtitle[lang];
+ head.append(h,sub);container.appendChild(head);
+ const entries=ar?c.ar:c.de;
+ entries.forEach((entry,j)=>{
+  const sec=document.createElement("article");sec.className="article active";
+  const h3=document.createElement("h3");h3.textContent=entry[0];
+  const p=document.createElement("p");p.textContent=entry[1];
+  if(j===0)p.className="lead";
+  sec.append(h3,p);container.appendChild(sec);
+ });
+ if(countRead){
+  const read=Number(localStorage.getItem("es_reads")||0)+1;
+  localStorage.setItem("es_reads",read);updateCounters();
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function openCountry(id){
- const target=$("page-"+id);
- if(!target)return;
- target.scrollIntoView({behavior:"smooth"});
- recordRead("country-"+id);
+function goHome(){
+ $("reader").classList.add("hidden");
+ $("forecastHome").classList.remove("hidden");
+ currentChapter=null;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-putCount("visits",getCount("visits")+1);
-$("birth").max=new Date().toISOString().slice(0,10);
+const today=new Date();
+$("birth").max=today.toISOString().split("T")[0];
+localStorage.setItem("es_visits",localStorage.getItem("es_visits")||"0");
+localStorage.setItem("es_reads",localStorage.getItem("es_reads")||"0");
 setLanguage("de");
 </script>
 </body>
