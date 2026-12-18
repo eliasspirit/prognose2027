@@ -3,555 +3,584 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
 <title>ELIAS SPIRIT – Prognosen 2027</title>
 <style>
 :root{
- --bg:#090b18;--panel:#15182b;--panel2:#1d2037;
- --gold:#d8b56b;--goldlight:#f5dfa8;--white:#f4f0e8;
- --muted:#c0bdca;--line:#d8b56b55;
+  --gold:#d9b66d;
+  --gold-light:#f6dfa3;
+  --bg:#070a16;
+  --panel:rgba(20,25,45,.88);
+  --text:#f4f0e8;
+  --muted:#b9b6c1;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
- margin:0;background:
- radial-gradient(ellipse at 50% 0%,#51406a55,transparent 55%),
- radial-gradient(ellipse at 90% 60%,#173b4a44,transparent 45%),
- var(--bg);
- color:var(--white);font-family:Georgia,"Times New Roman",serif;
- min-height:100vh;
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%,#26304c 0%,transparent 42%),
+    radial-gradient(ellipse at 80% 75%,#30213c 0%,transparent 35%),
+    var(--bg);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background-image:
- radial-gradient(2px 2px at 10% 20%,#fff9 50%,transparent 100%),
- radial-gradient(1px 1px at 80% 10%,#fff9 50%,transparent 100%),
- radial-gradient(2px 2px at 55% 70%,#e5c98699 50%,transparent 100%),
- radial-gradient(1px 1px at 25% 90%,#fff8 50%,transparent 100%);
- background-size:300px 300px,400px 400px,500px 500px,350px 350px;
+  content:"";
+  position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,#fff 90%,transparent),
+    radial-gradient(1px 1px at 75% 30%,#e9d39b 90%,transparent),
+    radial-gradient(2px 2px at 40% 75%,#fff 90%,transparent),
+    radial-gradient(1px 1px at 90% 85%,#fff 90%,transparent);
+  background-size:190px 190px;
+  opacity:.45;
 }
-button{font:inherit;cursor:pointer}
-a{color:var(--goldlight)}
-.hidden{display:none!important}
 header{
- position:sticky;top:0;z-index:20;
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;padding:15px 5%;
- background:#090b18ed;backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line);
+  position:relative;
+  text-align:center;
+  padding:24px 16px;
+  border-bottom:1px solid rgba(217,182,109,.25);
 }
-.logo{font:800 17px Arial,sans-serif;letter-spacing:4px;color:var(--goldlight)}
-.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
-.lang{display:flex;gap:7px}
-.lang button,.btn{
- border:1px solid var(--gold);border-radius:30px;padding:10px 16px;
- color:var(--goldlight);background:transparent;
+.brand{
+  color:var(--gold-light);
+  letter-spacing:6px;
+  font-size:clamp(22px,5vw,36px);
+  text-shadow:0 0 25px #c59b4c66;
 }
-.lang button.active,.btn.primary{
- color:#171321;background:linear-gradient(135deg,#a77b38,#f2d89a);
- font-weight:bold;
+.tagline{
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:11px;
+  margin-top:9px;
 }
-.hero{text-align:center;padding:75px 20px 50px}
-.symbol{font-size:44px;color:var(--gold);margin-bottom:18px}
-.kicker{font:12px Arial,sans-serif;letter-spacing:4px;color:var(--gold)}
-h1{font-size:clamp(38px,7vw,72px);font-weight:normal;color:var(--goldlight);margin:18px 0}
-.hero p{max-width:780px;margin:auto;color:var(--muted);line-height:1.9;font-size:17px}
-.wrap{width:min(1120px,92%);margin:auto}
-.notice{
- background:#19192dcc;border:1px solid var(--line);border-radius:16px;
- padding:22px;text-align:center;line-height:1.9;color:#ddd8ce;margin:15px auto 35px;
+.language{
+  position:absolute;right:15px;top:20px;
+  display:flex;gap:6px;
 }
-.notice strong{color:var(--goldlight)}
-.section-heading{text-align:center;color:var(--goldlight);font-weight:normal;font-size:30px;margin:55px 0 12px}
-.section-intro{text-align:center;max-width:800px;margin:0 auto 25px;color:var(--muted);line-height:1.9}
-.nav{
- display:flex;flex-wrap:wrap;justify-content:center;gap:9px;
- margin:25px auto 40px;
+button,select,input{
+  font:inherit;
 }
-.nav a{
- text-decoration:none;color:var(--goldlight);border:1px solid var(--line);
- border-radius:30px;padding:9px 14px;background:#17192a;font:13px Arial,sans-serif;
+.language button,.action{
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  background:#11172a;
+  border-radius:30px;
+  padding:10px 16px;
+  cursor:pointer;
 }
-.nav a:hover{background:#d8b56b;color:#171321}
-.category{
- margin:35px 0;padding:25px;border:1px solid var(--line);
- border-radius:20px;background:linear-gradient(145deg,#191b30ed,#101322f2);
- box-shadow:0 12px 35px #0004;scroll-margin-top:90px;
+.language button.active,.action{
+  background:linear-gradient(120deg,#a77a34,#e5ca87);
+  color:#17111a;
 }
-.category h2{color:var(--goldlight);font-size:27px;font-weight:normal;margin:0 0 10px}
-.category .lead{color:#d4c8ad;line-height:1.8;font-size:16px}
-.prose{line-height:1.95;color:#e6e2eb;font-size:16px}
-.prose p{margin:15px 0}
-.prose h3{color:var(--goldlight);font-size:20px;font-weight:normal;margin:26px 0 8px}
-.subtopic{
- margin-top:17px;border-top:1px solid #d8b56b30;padding-top:13px;
+main{
+  position:relative;
+  width:min(950px,92%);
+  margin:35px auto 80px;
 }
-.subtopic h3{margin-top:8px}
-.label{
- display:inline-block;border:1px solid var(--line);border-radius:20px;
- color:var(--goldlight);padding:5px 11px;font:11px Arial,sans-serif;
+.panel{
+  background:var(--panel);
+  border:1px solid rgba(217,182,109,.35);
+  border-radius:20px;
+  padding:clamp(22px,5vw,48px);
+  box-shadow:0 20px 70px #0008;
+  backdrop-filter:blur(12px);
 }
-.social{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}
-.social a{
- text-decoration:none;color:var(--goldlight);border:1px solid var(--line);
- border-radius:30px;padding:12px 18px;background:#191b2e;font:14px Arial,sans-serif;
+h1,h2,h3{
+  color:var(--gold-light);
+  font-weight:normal;
 }
-.social a:hover{background:var(--gold);color:#171321}
-footer{text-align:center;padding:40px 15px;border-top:1px solid var(--line);color:var(--muted);line-height:2;margin-top:55px}
-footer strong{letter-spacing:4px;color:var(--goldlight)}
-.overlay{
- position:fixed;inset:0;z-index:100;background:#070914f5;
- display:flex;align-items:center;justify-content:center;padding:18px;
+h1{font-size:clamp(28px,6vw,48px);text-align:center}
+h2{font-size:27px}
+p{line-height:1.85}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.gold{color:var(--gold-light)}
+input{
+  width:100%;padding:14px;margin:12px 0 20px;
+  background:#080d1b;color:white;
+  border:1px solid #78633d;border-radius:10px;
 }
-.gate{
- width:min(540px,100%);padding:34px 25px;text-align:center;
- background:linear-gradient(145deg,#24213d,#101426);
- border:1px solid #d8b56baa;border-radius:22px;
- box-shadow:0 20px 90px #000b;
+.action{font-size:16px;padding:14px 25px;margin-top:10px}
+.hidden{display:none!important}
+.progress{
+  height:7px;background:#25283a;border-radius:20px;
+  overflow:hidden;margin:25px 0;
 }
-.gate h2{font-size:29px;font-weight:normal;color:var(--goldlight)}
-.gate p{line-height:1.85;color:#ddd9e4}
-.gate input{
- display:block;margin:20px auto;padding:13px;width:min(290px,100%);
- border:1px solid var(--gold);border-radius:9px;background:#101426;color:white;
+.progress span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#9a7138,#ffe4a3);
+  transition:width .2s linear;
 }
-.error{min-height:23px;color:#ffaaa5;font:13px Arial,sans-serif}
-.count{font-size:43px;color:var(--goldlight);margin:16px}
-.progress{height:7px;background:#fff2;border-radius:9px;overflow:hidden;margin:20px 0}
-.progress span{display:block;height:100%;width:0;background:var(--gold)}
-.wait-message{
- min-height:70px;color:var(--goldlight);font-size:18px;line-height:1.7;
- padding:8px 0;
+.countdown{
+  color:var(--gold-light);font-size:48px;
+  margin:20px 0;
 }
-.wait-social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:17px 0 22px}
-.wait-social a{font:12px Arial,sans-serif;text-decoration:none;padding:9px 12px;border:1px solid var(--line);border-radius:20px}
-button:disabled{opacity:.35;cursor:not-allowed}
-[dir="rtl"]{text-align:right}
-[dir="rtl"] header{direction:rtl}
-[dir="rtl"] .lang{direction:ltr}
-[dir="rtl"] .category{direction:rtl}
-[dir="rtl"] .notice,[dir="rtl"] .hero,[dir="rtl"] .section-intro{text-align:center}
+.socials{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:12px;margin:25px 0;
+}
+.socials a{
+  color:var(--gold-light);border:1px solid #a88a53;
+  padding:11px 18px;border-radius:30px;
+  text-decoration:none;
+}
+.zodiac{
+  border:1px solid #806b45;border-radius:14px;
+  padding:18px;margin:25px 0;
+  background:#0b1120;
+}
+nav{
+  display:flex;gap:9px;flex-wrap:wrap;
+  justify-content:center;margin:25px 0;
+}
+nav button{
+  background:#151b2d;color:var(--gold-light);
+  border:1px solid #6f5c3c;border-radius:25px;
+  padding:10px 15px;cursor:pointer;
+}
+.chapter{
+  background:rgba(8,13,27,.75);
+  border:1px solid rgba(217,182,109,.25);
+  border-radius:16px;padding:23px;margin:20px 0;
+}
+.chapter h3{margin-top:0}
+.forecast-text{
+  white-space:pre-line;
+  line-height:2;
+  font-size:17px;
+  direction:rtl;
+  text-align:right;
+  font-family:Tahoma,Arial,sans-serif;
+}
+footer{
+  text-align:center;color:#8f8b99;
+  padding:30px 15px;border-top:1px solid #403a30;
+  font-size:13px;
+}
+.small{font-size:13px;color:var(--muted)}
+[dir="rtl"] .panel{text-align:right}
 @media(max-width:600px){
- header{padding:13px 4%}.logo{font-size:14px;letter-spacing:2px}
- .hero{padding-top:48px}.category{padding:19px}
- .category h2{font-size:23px}.prose{font-size:15px}
+  .language{position:static;justify-content:center;margin-top:15px}
+  header{padding-top:18px}
+  .panel{padding:22px 17px}
 }
 </style>
 </head>
 <body>
-
-<!-- Altersabfrage -->
-<div class="overlay" id="ageGate">
- <div class="gate">
-  <div class="symbol">✧</div>
-  <div class="kicker">ELIAS SPIRIT</div>
-  <h2 id="ageTitle">Willkommen bei ELIAS SPIRIT</h2>
-  <p id="ageDescription">Diese Website ist für Personen ab 18 Jahren bestimmt. Bitte gib dein Geburtsdatum ein, um fortzufahren.</p>
-  <input type="date" id="birthDate" aria-label="Geburtsdatum">
-  <div class="error" id="ageError"></div>
-  <button class="btn primary" id="ageConfirm" onclick="checkAge()">Bestätigen und weiter</button>
-  <p style="font-size:12px" id="privacyText">Dein Geburtsdatum wird nicht gespeichert.</p>
- </div>
-</div>
-
-<!-- Begrüßung und 30 Sekunden Wartezeit -->
-<div class="overlay hidden" id="waitGate">
- <div class="gate">
-  <div class="symbol">✧</div>
-  <div class="kicker">ELIAS SPIRIT</div>
-  <h2 id="waitTitle">Ein besonderer Moment für dich</h2>
-  <p id="waitDescription">Schön, dass du hier bist. Bevor du die Prognosen entdeckst, möchten wir dir ein paar Gedanken mitgeben.</p>
-  <div class="count" id="countdown">30</div>
-  <div class="progress"><span id="progressBar"></span></div>
-  <div class="wait-message" id="waitMessage"></div>
-  <p id="followLabel">Du kannst Elias hier folgen:</p>
-  <div class="wait-social">
-   <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
-   <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
-   <a href="https://www.instagram.com/elias.spirit/" target="_blank" rel="noopener">Instagram</a>
-   <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
-  </div>
-  <button class="btn primary" id="enterButton" disabled onclick="enterSite()">Bitte einen Moment warten …</button>
- </div>
-</div>
-
 <header>
- <div class="logo">ELIAS SPIRIT<small id="brandSub">GEDANKEN · INTUITION · ZUKUNFT</small></div>
- <div class="lang">
-  <button id="deButton" class="active" onclick="setLanguage('de')">DE</button>
-  <button id="arButton" onclick="setLanguage('ar')">عربي</button>
- </div>
+  <div class="brand">ELIAS SPIRIT</div>
+  <div class="tagline" id="tagline">DIE ZUKUNFT LIEGT HINTER DEM HORIZONT</div>
+  <div class="language">
+    <button id="deBtn" class="active" onclick="setLanguage('de')">Deutsch</button>
+    <button id="arBtn" onclick="setLanguage('ar')">العربية</button>
+  </div>
 </header>
 
 <main>
- <section class="hero">
-  <div class="symbol">✧ ◇ ✧</div>
-  <div class="kicker" id="heroKicker">EIN BLICK IN DAS JAHR 2027</div>
-  <h1 id="heroTitle">Die Prognosen 2027</h1>
-  <p id="heroIntro">Gedanken, Eindrücke und persönliche Zukunftsdeutungen von ELIAS SPIRIT. Entdecke die Prognosen für die Welt und verschiedene Länder.</p>
- </section>
+<section id="ageScreen" class="panel center">
+  <h1 id="welcomeTitle">Manches liegt noch hinter dem Horizont.</h1>
+  <p id="welcomeText">Willkommen bei ELIAS SPIRIT. Gib dein Geburtsdatum ein, um die Prognoseseite zu betreten.</p>
+  <label id="birthLabel" for="birth">Dein Geburtsdatum</label>
+  <input type="date" id="birth">
+  <p class="small" id="ageNotice">Diese Seite ist für Personen ab 18 Jahren bestimmt.</p>
+  <button class="action" id="verifyBtn" onclick="verifyAge()">Geburtsdatum bestätigen</button>
+  <p id="ageError" class="gold"></p>
+</section>
 
- <div class="wrap">
-  <div class="notice">
-   <strong id="disclaimerTitle">Bitte vor dem Lesen beachten</strong><br>
-   <span id="disclaimerText">Alle Prognosen auf dieser Website sind persönliche Gedanken, Einschätzungen, Intuitionen und hellseherische Deutungen von Elias. Sie sind keine gesicherten Tatsachen und keine Garantie für zukünftige Ereignisse. Eine Vorhersage kann eintreffen, teilweise eintreffen oder sich ganz anders entwickeln. Was geschehen wird, liegt letztlich im Schicksal und in Gottes Hand. Elias möchte niemandem Angst machen. Er teilt seine Gedanken und Wahrnehmungen, damit du sie in Ruhe lesen und dir deine eigene Meinung bilden kannst.</span>
+<section id="checkingScreen" class="panel center hidden">
+  <h2 id="checkingTitle">Dein Alter wird überprüft …</h2>
+  <p id="checkingText">Einen kleinen Augenblick bitte.</p>
+  <div class="progress"><span id="checkProgress"></span></div>
+  <p id="checkingStatus" class="gold">Prüfung läuft …</p>
+</section>
+
+<section id="waitingScreen" class="panel center hidden">
+  <h1 id="waitingTitle">Ein Blick hinter den Horizont</h1>
+  <p id="waitingMessage">ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen. Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!</p>
+  <div class="countdown" id="timer">30</div>
+  <div class="progress"><span id="waitProgress"></span></div>
+  <div class="zodiac">
+    <h2 id="zodiacTitle">Dein Sternzeichen</h2>
+    <h3 id="zodiacName">–</h3>
+    <p id="zodiacOutlook"></p>
+    <p class="small" id="zodiacNote">ELIAS SPIRIT wird seinen ausführlichen Ausblick für alle Sternzeichen veröffentlichen.</p>
+  </div>
+  <p id="waitRotating" class="gold"></p>
+  <div class="socials">
+    <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
+  </div>
+  <p class="small" id="waitFreedom">Du entscheidest selbst, ob du warten möchtest. Niemand ist verpflichtet zu bleiben.</p>
+</section>
+
+<section id="forecastScreen" class="hidden">
+  <div class="panel center">
+    <h1 id="forecastTitle">Prognosen 2027</h1>
+    <p id="forecastIntro">Persönliche intuitive Gedanken und Vorhersagen von ELIAS SPIRIT.</p>
+    <p class="small" id="fateText">Die Zukunft ist nicht garantiert. Am Ende liegt alles in Gottes Hand und im Schicksal.</p>
+  </div>
+  <nav id="chapterNav">
+    <button onclick="showChapter('lebanon')">لبنان 2027</button>
+    <button onclick="showChapter('world')">العالم 2027</button>
+    <button onclick="showChapter('syria')">سوريا 2027</button>
+    <button onclick="showChapter('iraq')">العراق 2027</button>
+    <button onclick="showChapter('kuwait')">الكويت 2027</button>
+  </nav>
+
+  <div id="lebanon" class="chapter">
+    <h2>توقعات لبنان 2027</h2>
+    <p class="small">النصوص المتاحة من توقعات لبنان – باللهجة اللبنانية</p>
+
+    <h3>السياسة والحكومة والشارع</h3>
+    <div class="forecast-text">
+أحداث رح تقلب البلد! 2027 لبنان بسنة رح يعيش أحداث متلاحقة، وفي أخبار رح تنزل متل الصاعقة على اللبنانيين! بشوف سنة فيها قرارات مفاجئة، مظاهرات كبيرة، حرائق، هزّات أرضية، أزمات سياسية، وأحداث رح تخلي اسم لبنان يتصدر الأخبار.
+
+ببلّش من بيروت… بشوف مظاهرة كبيرة رح تتحول إلى يوم غضب، وشوارع رح تتسكر، وحركة السير رح تتوقف بمناطق أساسية. رح نشوف تجمعات قدّام السراي الحكومي ومجلس النواب، وهتافات عالية، ومطالبات باستقالة مسؤولين. ورح يطلع تصريح سياسي يزيد غضب الشارع بدل ما يهدّيه!
+
+وبشوف تحرك جديد من جمهور حزب الله، ورح يكون في تصعيد بالمواقف ضد الحكومة، ورح نسمع عن دعوات لتحركات إضافية وإقفال طرقات. وبالمقابل، رح تنزل أصوات معارضة لهالتحركات، ورح نشوف مظاهرات مضادة ومطالبات واضحة بحصرية السلاح بيد الدولة. بيروت رح تكون قدّام مشهد انقسام شعبي كبير!
+
+أما ملف السلاح، فبشوف قرار رح يفجّر نقاش سياسي واسع. رح نسمع عن خطوة جديدة من الحكومة باتجاه تنفيذ خطة حصر السلاح، ورح تطلع مواقف نارية من قيادات سياسية. وبشوف اجتماع رح ينعقد على عجل، واتصالات رح تستمر لساعات، واسم نبيه بري رح يرجع بقوة بملف الوساطات. ورح يكون في كلام عن ترتيبات سياسية وأمنية محددة، والخلاف رح يكون على الشروط والضمانات والمرحلة اللي بعدها.
+
+وبشوف تصريح لنعيم قاسم رح يعمل ضجة كبيرة، ورح تتوالى الردود السياسية عليه. وبنفس الوقت، جوزاف عون رح يكون أمام قرار مهم، ونواف سلام رح يواجه عاصفة من الاعتراضات داخل الحكومة وخارجها.
+
+وفي مفاجأة سياسية… بشوف خلاف علني بين حليفين قدامى، ورح تطلع تصريحات تكشف إنو العلاقة بيناتهم وصلت إلى مرحلة صعبة. ورح نشوف انسحاب من اجتماع، وبيان سياسي مفاجئ، واتصالات لمحاولة منع الخلاف من التوسع.
+
+أما الانتخابات والتحالفات، فبشوف أسماء رح تعود إلى الواجهة، وأسماء جديدة رح تعلن دخولها المعترك السياسي. رح نشوف خلافات داخل أحزاب، ولقاءات سرية، وتحالفات رح تفاجئ جمهورها. ورح يطلع تصريح من شخصية معروفة يقلب الحسابات الإعلامية ويعمل ردود فعل واسعة.
+
+وبشوف زيارة خارجية مهمة إلى بيروت، رح تكون محط اهتمام سياسي وإعلامي. رح تنعقد اجتماعات مع الرؤساء والقيادات، ورح يرجع الحديث عن المساعدات وإعادة الإعمار والإصلاحات. وبنفس الفترة، رح نشهد سجالاً حول الشروط المطلوبة من لبنان مقابل الدعم الخارجي.
+    </div>
+
+    <h3>الجنوب والحدود وإعادة الإعمار</h3>
+    <div class="forecast-text">
+وبالجنوب، بشوف أخبار متلاحقة من بنت جبيل والخيام والناقورة ومارون الراس. رح نسمع عن توتر جديد على الحدود، وعن قرى رح تعيش حالة استنفار، ورح ترجع صور الدمار والبيوت المتضررة إلى الواجهة. وفي تحرك دولي رح يثير اهتمام اللبنانيين، مع زيارة ولقاءات تتعلق بالوضع الحدودي ومستقبل الوجود الدولي بالجنوب.
+
+وبشوف قرية جنوبية رح تخطف اهتمام الإعلام بعد حدث كبير يثير قلق الأهالي، ورح نشوف مطالبات عاجلة بإعادة الإعمار وتأمين عودة السكان. ورح يرجع ملف الأراضي الزراعية وبساتين الزيتون إلى الواجهة، مع اعتراضات على استمرار الأضرار.
+
+الجنوب اللبناني رح يكون تحت الأضواء بشكل كبير خلال سنة 2027. منشوف تصعيد بيرجع فجأة، ومنسمع عن توتر بالقرى الحدودية، والعيون رح تكون على بنت جبيل، عيترون، مارون الراس، عيتا الشعب ورميش.
+
+منشوف الحدود اللبنانية الإسرائيلية ترجع للواجهة بقوة. توتر، تحذيرات، تصريحات متبادلة، وتحركات بتخلي سكان القرى الحدودية يعيشوا حالة ترقّب. رح يكون في ضغط كبير على ملف التهدئة، وكل خرق رح يتحوّل لمادة أساسية بالإعلام والسياسة.
+
+وبشوف ملف النزوح يرجع يفرض حاله. عائلات بتترك بيوتها لفترات، وناس بتنتقل من القرى الحدودية باتجاه صور وصيدا وبيروت، ومراكز إيواء بتصير تحت الضغط. منشوف خلافات حول المساعدات، وحول الجهة المسؤولة عن تأمين الاحتياجات، وحول إعادة الأهالي لبيوتهم. وبيصير سؤال العودة من أكبر الأسئلة المطروحة بالبلد.
+
+منشوف ضربة بتثير جدلاً واسعاً حول طبيعة الرد، ومنسمع مواقف متناقضة بين الدعوة للتهدئة والتشدد. وبيصير في اجتماعات طارئة، واتصالات خارجية، وتحركات دبلوماسية لمحاولة منع توسّع المواجهة. فرنسا، الولايات المتحدة، والأمم المتحدة رح يكونوا حاضرين بقوة على خط الاتصالات المتعلقة بالجنوب.
+
+الناقورة رح ترجع تكون بمركز الاهتمام، والعيون رح تكون على اجتماعات وآليات مراقبة الحدود. منشوف نقاشات حول دور اليونيفيل، وحول انتشار الجيش اللبناني، وحول تطبيق التفاهمات المتعلقة بالمنطقة الحدودية. وبيكبر الجدل حول السلاح، وحول الجهة اللي رح تمسك القرار الأمني بالمناطق الحساسة.
+
+أما ملف تسليم السلاح، فرح يكون من أكثر الملفات إثارة للانقسام. منشوف ضغوط سياسية، ومواقف متشددة، واجتماعات طويلة، ومطالب بجدول واضح للخطوات المقبلة. وبالمقابل منشوف اعتراضات ومواجهات سياسية وإعلامية حول طريقة التنفيذ، والضمانات، ومستقبل القرى الحدودية. الملف رح يترك أثره على الحكومة وعلى العلاقة بين القوى السياسية.
+
+منشوف أهالي الجنوب يرفعوا الصوت بسبب الأضرار، وتعويضات إعادة الإعمار، وتأخر ترميم البيوت والطرقات. وبتحدث تحركات واعتصامات، وبيصير في ضغط على المسؤولين لتوضيح مصير المساعدات والتمويل. مشهد العودة رح يكون حاضراً بقوة، بس معه أسئلة كبيرة عن الأمان وإعادة الحياة للقرى.
+    </div>
+
+    <h3>البقاع والشمال والخدمات</h3>
+    <div class="forecast-text">
+أما البقاع، فبشوف خبر أمني رح يعمل ضجة، ورح تكون العيون على الهرمل والقاع ورأس بعلبك. رح نسمع عن إجراءات أمنية مشددة وعن تحركات على الحدود الشرقية، ورح يرجع ملف التهريب والمعابر إلى الواجهة. وبشوف ملف لبناني سوري رح يفتح ملفات قديمة ويعمل سجال سياسي وإعلامي.
+
+وبطرابلس، بشوف تحرك شعبي كبير بسبب الوضع المعيشي، ورح نشوف تجمعات واعتصامات ومطالبات بتأمين فرص العمل والخدمات. وفي قضية اجتماعية رح تنتشر أخبارها بكل لبنان، ورح تتحول إلى قضية رأي عام.
+
+وبشوف أزمة جديدة بملف الكهرباء، ورح يصير في غضب بمناطق بسبب انقطاع طويل بالخدمة. ورح نشوف احتجاجات قدّام مؤسسة رسمية، وتصريحات ووعود جديدة، ورح يرجع السؤال نفسه: وين راحت الوعود؟
+
+وبملف المصارف، بشوف تحرك كبير للمودعين، ورح نشوف اعتصامات ومطالبات باستعادة الأموال. ورح يطلع مشروع مالي جديد يعمل انقسام، ورح يكون في اعتراضات على طريقة معالجة الودائع. وفي خبر عن مصرف لبناني رح ينتشر بسرعة ويعمل حالة إرباك بين الزبائن، قبل ما تصدر توضيحات رسمية.
+
+وبشوف ارتفاع مفاجئ بأسعار بعض المواد الأساسية، ورح تنتشر صور الطوابير والاعتراضات على مواقع التواصل. ورح يكون في إضراب لقطاع حيوي، ورح تتعطل مصالح الناس لساعات، ورح تتحرك الحكومة تحت ضغط الشارع.
+    </div>
+
+    <h3>المرفأ والمطار والطبيعة</h3>
+    <div class="forecast-text">
+أما مرفأ بيروت، فبشوف عودة قضية قديمة إلى الواجهة، مع تطور قضائي رح يعمل ضجة كبيرة. رح نسمع عن جلسات وتحقيقات ومواقف متناقضة، ورح ترجع أسماء ومسؤوليات إلى التداول الإعلامي. ورح يكون في تحرك شعبي يطالب بكشف الحقيقة.
+
+وبشوف خبر مفاجئ بمطار بيروت، ورح تنتشر أخبار عن تأخير رحلات وتغييرات ببرنامج السفر خلال فترة توتر. ورح نشوف تشديد بالإجراءات، ورح يكون في قلق بين المسافرين والمغتربين، خصوصاً مع انتشار أخبار متضاربة على مواقع التواصل.
+
+وبالنسبة للحرائق… بشوف مشاهد نيران بأحراج لبنانية رح تشغل البلد. عكار رح تكون تحت الأنظار، والشوف رح يرجع إلى الواجهة، واسم تنورين رح ينذكر مع أخبار عن أضرار بالأحراج. رح نشوف فرق الدفاع المدني عم تتدخل، وأهالي عم يراقبوا النار بخوف، ونداءات للمساعدة بتطويق الحرائق. ورح تطلع قضية الإهمال وتجهيزات الإطفاء إلى الواجهة، ورح يصير في غضب بسبب خسارة مساحات حرجية.
+
+وبشوف حريق بمنطقة قريبة من تجمعات سكنية رح يثير حالة استنفار، ورح نشوف إخلاء احترازياً لبعض المنازل ضمن مشهد درامي، مع انتشار صور الدخان بكثافة على مواقع التواصل.
+
+أما الهزّات الأرضية، فبشوف هزّة رح يشعر فيها سكان بيروت وجبل لبنان ومناطق من الشمال، ورح تنتشر الأخبار خلال دقائق. رح نشوف اتصالات بين الأهالي، وناس تنزل إلى الشوارع، وبلديات تطلب الكشف على الأبنية القديمة. ورح يرجع ملف السلامة الزلزالية إلى الواجهة، ورح تنفتح قضية المباني المتصدعة والتراخيص والرقابة الهندسية.
+
+وبشوف عاصفة قوية رح تضرب لبنان، وأمطار غزيرة رح تتسبب بسيول وقطع طرقات. رح نشوف مشاهد من طرابلس وعكار والبقاع عن تجمع المياه، ورح تكون الطرقات الجبلية تحت الضغط. وبعدها رح نشهد موجة برد وثلوج على المرتفعات، وقرى رح تواجه صعوبة بالتنقل.
+
+وفي حدث بيئي تاني، بشوف أزمة مياه رح تثير اعتراضات بعدد من المناطق. رح نسمع عن انقطاع المياه وعن تراجع مخزون بعض الينابيع، ورح نشوف مطالبات بتحسين التوزيع ومحاسبة المسؤولين عن الهدر والتعديات.
+    </div>
+
+    <h3>القضايا الاجتماعية والثقافة والرياضة</h3>
+    <div class="forecast-text">
+وبشوف قضية كبيرة رح تطلع من أحد المخيمات الفلسطينية، ورح تتحرك الاتصالات السياسية والأمنية لاحتواء التوتر. اسم عين الحلوة رح يرجع إلى الأخبار، ورح يكون في نقاش جديد حول السلاح داخل المخيمات وتنظيم الوضع الأمني فيها.
+
+وفي خبر رح يعمل ضجة على مواقع التواصل، بشوف تسريب تسجيل أو وثيقة منسوبة إلى شخصية سياسية، ورح تنقسم الآراء حول صحتها. رح تطلع بيانات توضيح ونفي، ورح يصير سجال بين محطات التلفزيون والمنصات الإلكترونية.
+
+وبشوف قضية فساد جديدة رح تطلع إلى العلن، مرتبطة بعقد أو مشروع أو أموال عامة. رح نشوف اتهامات ومطالبات بتحقيق قضائي، ورح يطلع مسؤولون للدفاع عن أنفسهم، ورح تتحول القضية إلى حديث الناس لأيام.
+
+وبشوف تحرك مفاجئ من نقابات وموظفين، ورح نشهد إضراباً يطال مؤسسة أو قطاعاً أساسياً. رح تتعطل معاملات الناس، ورح يكون في اعتصام أمام مبنى رسمي، ورح ترتفع المطالبات بزيادة الرواتب وتصحيح الأجور.
+
+وفي مفاجأة اجتماعية، بشوف قضية بتخص مستشفى أو مؤسسة صحية رح تتحول إلى قضية رأي عام، ورح نشوف اعتراضات ومطالبات بتوضيح المسؤوليات. وبشوف كمان أزمة بقطاع التعليم، مع تحركات طالبية واعتراضات على الرسوم والقرارات المدرسية والجامعية.
+
+وبالنسبة للفن، بشوف حفلة كبيرة بلبنان رح تتحول إلى حديث الناس، ورح يكون في جدل حول إقامتها وسط الظروف الصعبة. ورح نشوف فنان لبناني يعلن عن مشروع جديد، وخبر انفصال أو خلاف فني رح يشغل مواقع التواصل.
+
+وبشوف مفاجأة رياضية رح تفرّح اللبنانيين، مع إنجاز أو نتيجة رح تعمل احتفالات بالشوارع. وبالمقابل، رح يكون في جدل حول إدارة نادٍ أو اتحاد رياضي، ورح تطلع اعتراضات ومواقف إعلامية.
+
+وفي آخر التوقعات، بشوف لبنان قدّام حدث سياسي رح يفرض نفسه على كل الملفات. اجتماع استثنائي، قرار حكومي، ومواقف رح تعيد فتح النقاش حول مستقبل البلد. ورح نشوف الشارع عم يراقب، والناس عم تسأل شو رح يصير بالمرحلة الجاية.
+    </div>
+
+    <h3>الملفات الأمنية والعدالة</h3>
+    <div class="forecast-text">
+2027 سنة بملف الاغتيالات، بشوف إنو سنة رح يرجع هالعنوان بقوة إلى الواجهة اللبنانية. رح نشهد حالة استنفار حول شخصيات سياسية معروفة، ورح نسمع عن تشديد الحماية وإلغاء مواعيد وتأجيل لقاءات بسبب مخاوف أمنية. ورح تنتشر أخبار عن تهديدات وتحقيقات وملفات قديمة رح ترجع تنفتح.
+
+بشوف اسم جوزاف عون رح يكون حاضر بأخبار أمنية وسياسية، واسم نواف سلام رح يكون تحت الأضواء مع تصاعد الخلافات حول قرارات الحكومة. ورح نشوف نبيه بري يدخل على خط اتصالات حساسة، بينما رح تكون مواقف نعيم قاسم ووليد جنبلاط وسمير جعجع وجبران باسيل وسليمان فرنجية محور سجالات كبيرة.
+
+ورح يكون في خبر أمني رح يعمل صدمة بلبنان، ورح تنتشر روايات متناقضة عنه قبل ما تتضح التفاصيل. ورح يرجع اللبنانيون يتذكروا مرحلة الاغتيالات القديمة، ورح ترتفع المطالبات بكشف الحقيقة ومحاسبة المسؤولين. والعيون رح تكون على التحقيقات وعلى الإجراءات الأمنية حول الشخصيات والمؤسسات السياسية.
+
+منشوف انفجار بملف قديم بيرجع للواجهة، وتحقيقات بتتحرك من جديد، وأسماء وشخصيات سياسية بتدخل على خط السجال. وبشوف ملف الاغتيالات القديمة يرجع بقوة، مع مطالب بكشف الحقيقة وفتح التحقيقات، وقلق أمني حوالين شخصيات عامة. هالجو رح يخلق تغييرات بالمواقف، وتشديد بالحماية، وتبديلات بالمشهد السياسي.
+
+اسم مرفأ بيروت بيرجع للواجهة مع تطورات قضائية وإدارية جديدة، ومنشوف مطالبات بكشف نتائج التحقيقات ومحاسبة المسؤولين. كمان منشوف نقاشات حول المطار والمرافئ والمعابر، وتشديد بالإجراءات الأمنية، لأن أي توتر بالمنطقة رح ينعكس مباشرة على حركة السفر والتجارة.
+
+وبآخر هالمشهد، لبنان رح يكون أمام سنة مليانة أسئلة صعبة: شو رح يصير بملف السلاح؟ ومين رح يتحمل مسؤولية إعادة إعمار القرى؟ الجنوب رح يضلّ في قلب المشهد، وكل تطور أمني رح تكون إلو انعكاسات سياسية وشعبية على البلد كله.
+    </div>
+
+    <h3>من 2027 إلى 2028 – الحقوق والكرامة</h3>
+    <div class="forecast-text">
+من هون لسنة 2028، منشوف ملف المثليين جنسياً والمتحوّلين جنسياً بلبنان يرجع بقوة إلى الواجهة، ومنشوف مطالبات واضحة بحقوق وحماية قانونية لأشخاص عاشوا لسنوات تحت الخوف والتمييز.
+
+بشوف إنو هالموضوع رح يتحوّل إلى قضية رأي عام، ورح نسمع أصوات تطالب الدولة تكون مسؤولة عن حماية كل مواطن، مش بس أصحاب النفوذ والمناصب. ألنو مش منطق يكون السياسي وأقاربه عندهم حرية يعيشوا بالطريقة اللي بدهم ياها، بينما أشخاص تانيين بيخافوا يعبّروا عن هويتهم أو يعيشوا حياتهم بكرامة.
+
+منشوف تحركات حقوقية ببيروت، ومطالبات بتعديل قوانين، وبحماية الناس من التهديد والابتزاز والعنف والتمييز. ومنسمع عن قضايا قضائية بتفتح نقاش كبير حول المادة 534 من قانون العقوبات، وحول حق الإنسان بخصوصيته وحريته الشخصية.
+
+ياخد مساحة أكبر، خصوصاً بموضوع الأوراق الرسمية، والاعتراف القانوني بالهوية، وبشوف ملف المتحوّلين جنسياً والحماية من الإقصاء، وحق الوصول إلى الخدمات من دون إهانة أو تمييز.
+
+رح يكون في اعتراضات ومواقف سياسية ودينية واجتماعية، ورح نشوف سجالات قوية على الشاشات ومواقع التواصل. بس السؤال اللي رح يفرض حاله: هل المواطنة بلبنان حق متساوٍ للجميع، أو الحرية بتتغيّر حسب اسم العائلة وموقع الشخص ونفوذه؟
+
+ومن هون لسنة 2028، منشوف مطالبات أكبر بأن تكون الحماية حقاً لكل إنسان، وبأن القانون يحمي الشخص من الاعتداء والتهديد، مهما كانت هويته أو ميوله. ألنو ما في مواطن درجة أولى ومواطن درجة تانية، وما لازم تكون الحرية امتيازاً محصوراً بالسياسيين وأقاربهم.
+
+والرسالة اللي رح ترتفع بهالنقاش: كرامة الإنسان مش منّة من حدا، والحقوق مش ملك السياسيين، والحماية لازم تكون للجميع.
+    </div>
   </div>
 
-  <nav class="nav" id="navigation"></nav>
-  <div id="forecastContent"></div>
-
-  <div class="notice">
-   <strong id="lastTitle">Die Zukunft liegt nicht allein in unseren Händen.</strong><br>
-   <span id="lastText">Lies diese Prognosen mit Ruhe und Offenheit. Lass dich nicht von Angst leiten. Was kommen wird, liegt im Schicksal und in Gottes Hand.</span>
+  <div id="world" class="chapter hidden">
+    <h2>توقعات العالم 2027</h2>
+    <p>هذا القسم مخصص للنص الأصلي الكامل لتوقعات العالم 2027. أضف النص الذي أرسلته سابقاً عند توفره مجدداً.</p>
   </div>
-
-  <h2 class="section-heading" id="socialHeading">Folge ELIAS SPIRIT</h2>
-  <div class="social">
-   <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
-   <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
-   <a href="https://www.instagram.com/elias.spirit/" target="_blank" rel="noopener">Instagram</a>
-   <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
-   <a href="https://eliasspirit.online/" target="_blank" rel="noopener">Website</a>
+  <div id="syria" class="chapter hidden">
+    <h2>توقعات سوريا 2027</h2>
+    <p>هذا القسم مخصص للنص الأصلي الكامل لتوقعات سوريا 2027.</p>
   </div>
- </div>
+  <div id="iraq" class="chapter hidden">
+    <h2>توقعات العراق 2027</h2>
+    <p>هذا القسم مخصص للنص الأصلي الكامل لتوقعات العراق 2027.</p>
+  </div>
+  <div id="kuwait" class="chapter hidden">
+    <h2>توقعات الكويت 2027</h2>
+    <p>هذا القسم مخصص للنص الأصلي الكامل لتوقعات الكويت 2027.</p>
+  </div>
+</section>
 </main>
 
 <footer>
- <strong>ELIAS SPIRIT</strong><br>
- Inspiration · إلهام<br>
- <span id="footerText">Manchmal trifft die Eingebung nicht sofort.</span><br>
- © <span id="year"></span> ELIAS SPIRIT
+  <div>ELIAS SPIRIT</div>
+  <p id="footerText">Persönliche intuitive Prognosen – keine Garantie für zukünftige Ereignisse.</p>
+  <p>Am Ende liegt alles in Gottes Hand.</p>
+  <a href="https://eliasspirit.online/" style="color:#d9b66d">eliasspirit.online</a>
 </footer>
 
 <script>
-const data={
+let language="de";
+let birthDate=null;
+let age=0;
+let waitInterval=null;
+let checkInterval=null;
+let waitSeconds=30;
+
+const translations={
 de:{
- ageTitle:"Willkommen bei ELIAS SPIRIT",
- ageDescription:"Diese Website ist für Personen ab 18 Jahren bestimmt. Bitte gib dein Geburtsdatum ein, um fortzufahren.",
- privacyText:"Dein Geburtsdatum wird nicht gespeichert.",
- ageConfirm:"Bestätigen und weiter",
- ageInvalid:"Bitte gib ein gültiges Geburtsdatum ein.",
- ageYoung:"Der Zugang ist nur für Personen ab 18 Jahren möglich.",
- waitTitle:"Ein besonderer Moment für dich",
- waitDescription:"Schön, dass du hier bist. Bevor du die Prognosen entdeckst, möchten wir dir ein paar Gedanken mitgeben.",
- followLabel:"Du kannst Elias hier folgen:",
- enterWait:"Bitte einen Moment warten …",
- enterReady:"Jetzt die Prognosen entdecken",
- brandSub:"GEDANKEN · INTUITION · ZUKUNFT",
- heroKicker:"EIN BLICK IN DAS JAHR 2027",
- heroTitle:"Die Prognosen 2027",
- heroIntro:"Gedanken, Eindrücke und persönliche Zukunftsdeutungen von ELIAS SPIRIT. Entdecke die Prognosen für die Welt und verschiedene Länder.",
- disclaimerTitle:"Bitte vor dem Lesen beachten",
- disclaimerText:"Alle Prognosen auf dieser Website sind persönliche Gedanken, Einschätzungen, Intuitionen und hellseherische Deutungen von Elias. Sie sind keine gesicherten Tatsachen und keine Garantie für zukünftige Ereignisse. Eine Vorhersage kann eintreffen, teilweise eintreffen oder sich ganz anders entwickeln. Was geschehen wird, liegt letztlich im Schicksal und in Gottes Hand. Elias möchte niemandem Angst machen. Er teilt seine Gedanken und Wahrnehmungen, damit du sie in Ruhe lesen und dir deine eigene Meinung bilden kannst.",
- lastTitle:"Die Zukunft liegt nicht allein in unseren Händen.",
- lastText:"Lies diese Prognosen mit Ruhe und Offenheit. Lass dich nicht von Angst leiten. Was kommen wird, liegt im Schicksal und in Gottes Hand.",
- socialHeading:"Folge ELIAS SPIRIT",
- footerText:"Manchmal trifft die Eingebung nicht sofort.",
- waitMessages:[
-  "Denk daran: Das sind Prognosen und Vorhersagen, keine sicheren Tatsachen.",
-  "ELIAS SPIRIT lässt dich gleich seine Gedanken und Prognosen entdecken.",
-  "Elias möchte dir keine Angst machen. Er teilt nur das, was er denkt und wahrnimmt.",
-  "Lies alles in Ruhe und bilde dir deine eigene Meinung.",
-  "Was auch immer die Zukunft bringt: Am Ende liegt alles in Gottes Hand und im Schicksal.",
-  "Nicht jede Vorhersage muss eintreffen. Die Zukunft kann immer einen anderen Weg nehmen.",
-  "Danke, dass du ELIAS SPIRIT besuchst. Schön, dass du da bist."
- ],
- sections:[
-  {id:"allgemein",icon:"🌍",title:"Allgemeine Weltprognosen 2027",lead:"Ein Blick auf internationale Entwicklungen, politische Veränderungen und Themen, die weltweit Aufmerksamkeit erhalten könnten.",parts:[
-   ["Die internationale Lage","In meinen Gedanken erscheint 2027 als ein Jahr, in dem die internationale Lage immer wieder in Bewegung geraten könnte. Entscheidungen großer Staaten, diplomatische Gespräche und neue politische Konstellationen könnten die Nachrichten prägen. Besonders die Beziehungen zwischen den Vereinigten Staaten, China, Russland und europäischen Ländern könnten unter genauer Beobachtung stehen. Manche Gespräche könnten länger dauern als erwartet, andere Entwicklungen könnten überraschend schnell vorankommen. Ich sehe ein Jahr, in dem Regierungen ihre Positionen überdenken und internationale Partner neu aufeinander zugehen könnten."],
-   ["Europa und politische Veränderungen","Auch Europa könnte vor wichtigen Diskussionen stehen. Politische Verantwortung, wirtschaftliche Belastungen, Migration, Energie und Sicherheit könnten in mehreren Ländern zum Gesprächsthema werden. In einzelnen Staaten könnten sich politische Mehrheiten verändern oder Regierungsentscheidungen für öffentliche Diskussionen sorgen. Die Menschen könnten stärker nach Stabilität, klaren Antworten und wirtschaftlicher Sicherheit verlangen. Diese Eindrücke sind keine Feststellung eines konkreten Ereignisses, sondern meine persönliche Deutung möglicher Entwicklungen."],
-   ["USA, China und die Weltmächte","Die Beziehungen zwischen den großen Wirtschaftsmächten könnten 2027 weiterhin angespannt und zugleich von Verhandlungen geprägt sein. Handelsfragen, Technologie, internationale Einflussbereiche und Sicherheitsinteressen könnten eine wichtige Rolle spielen. Entscheidungen aus Washington und Peking könnten weit über die jeweiligen Länder hinaus Auswirkungen auf Märkte und internationale Beziehungen haben. Auch die Frage, wie Staaten miteinander konkurrieren und gleichzeitig zusammenarbeiten, könnte besonders sichtbar werden."],
-   ["Russland, Ukraine und Friedensbemühungen","Der Krieg und seine politischen Folgen könnten weiterhin internationale Aufmerksamkeit erhalten. In meiner Deutung bleiben Verhandlungen, diplomatische Kontakte und die Suche nach einer tragfähigen Lösung wichtige Themen. Es könnte Phasen geben, in denen Hoffnungen auf Gespräche entstehen, und andere Phasen, in denen die Lage wieder schwieriger erscheint. Ob und wann eine dauerhafte Entspannung möglich wird, kann ich nicht als sichere Tatsache vorhersagen."],
-   ["Naher Osten und internationale Aufmerksamkeit","Der Nahe Osten könnte 2027 weiterhin im Mittelpunkt internationaler Gespräche stehen. Politische Entscheidungen, regionale Beziehungen, Grenzfragen und Bemühungen um Stabilität könnten die Entwicklung beeinflussen. Die Lage könnte sich in einzelnen Momenten verändern und neue diplomatische Initiativen auslösen. Für die Menschen in der Region bleibt die Hoffnung auf Sicherheit, Alltag und eine friedlichere Zukunft besonders wichtig."],
-   ["Wirtschaft, Geld und Finanzmärkte","Wirtschaftliche Unsicherheit, Inflation, Energiepreise und die Entwicklung der Währungen könnten viele Menschen beschäftigen. Gold, Dollar und andere Finanzwerte könnten Schwankungen erleben. Auch Banken und internationale Finanzinstitutionen könnten vor wichtigen Entscheidungen stehen. Meine Prognose ist keine Anlageempfehlung und keine Aussage über sichere Kursentwicklungen. Sie beschreibt lediglich meine persönliche Einschätzung, dass wirtschaftliche Fragen 2027 viel Aufmerksamkeit erhalten könnten."],
-   ["Energie, Öl und Handelswege","Die Versorgung mit Energie und die Sicherheit internationaler Handelswege könnten wichtige Themen bleiben. Öl, Gas, Schifffahrt und strategisch bedeutende Meerengen könnten in politischen und wirtschaftlichen Diskussionen eine große Rolle spielen. Veränderungen bei Lieferketten oder internationale Entscheidungen könnten Auswirkungen auf Preise und Versorgung haben."],
-   ["Die Welt und ihre Zukunft","Insgesamt nehme ich 2027 als ein Jahr wahr, in dem Veränderungen, Unsicherheit und neue Möglichkeiten nebeneinanderstehen könnten. Nicht alles wird so verlaufen, wie Menschen es erwarten. Einige Entwicklungen könnten sich beruhigen, andere könnten neue Fragen aufwerfen. Meine Gedanken sollen zum Nachdenken anregen, nicht Angst erzeugen. Was tatsächlich geschieht, bleibt offen und liegt letztlich nicht in unserer Kontrolle."]
-  ]},
-  {id:"libanon",icon:"🇱🇧",title:"Libanon 2027",lead:"Politik, Gesellschaft, Wirtschaft, Beirut, Süden, Bekaa und die Zukunft des Landes.",parts:[
-   ["Politik und staatliche Entscheidungen","Für den Libanon sehe ich in meiner persönlichen Deutung ein Jahr mit wichtigen politischen Diskussionen und Entscheidungen. Die Frage nach der Zukunft des Staates, der Verantwortung politischer Kräfte und der Zusammenarbeit zwischen Institutionen könnte erneut stark in den Mittelpunkt rücken. Es könnte Gespräche geben, die zunächst schwierig erscheinen, und Entscheidungen, die unterschiedliche Reaktionen in der Bevölkerung auslösen. Die Menschen könnten weiterhin klare Antworten und verlässliche Lösungen erwarten."],
-   ["Beirut und gesellschaftliche Stimmung","Beirut könnte 2027 erneut ein wichtiger Mittelpunkt politischer und gesellschaftlicher Entwicklungen sein. Öffentliche Debatten, Demonstrationen und Forderungen nach Veränderungen könnten Aufmerksamkeit erhalten. Themen wie Lebenshaltungskosten, öffentliche Dienstleistungen, Arbeitsplätze und Vertrauen in staatliche Institutionen könnten die Stimmung beeinflussen. Ich sehe in dieser Deutung eine Bevölkerung, die trotz vieler Schwierigkeiten nicht aufhört, über eine bessere Zukunft nachzudenken."],
-   ["Der Süden und die Grenzregion","Die Lage im Süden könnte weiterhin von Sicherheitsfragen und der Hoffnung auf Stabilität geprägt sein. Grenzthemen und regionale Entwicklungen könnten die politische Aufmerksamkeit auf sich ziehen. Für die Menschen vor Ort stehen Sicherheit, ein normaler Alltag und die Möglichkeit, in ihren Häusern zu leben, an erster Stelle. Meine Prognose beschreibt eine sensible Lage, aber sie ist keine Gewissheit über konkrete Ereignisse."],
-   ["Bekaa, Norden und weitere Regionen","Auch die Bekaa und der Norden könnten mit wirtschaftlichen und gesellschaftlichen Herausforderungen beschäftigt sein. Infrastruktur, Versorgung, Landwirtschaft und Arbeitsmöglichkeiten könnten wichtige Themen bleiben. In verschiedenen Regionen könnten Menschen bessere öffentliche Dienstleistungen und mehr wirtschaftliche Perspektiven verlangen."],
-   ["Banken, Geld und Lebenshaltungskosten","Die finanzielle Lage könnte weiterhin eine der größten Sorgen vieler Menschen sein. Banken, Ersparnisse, Währung und der Zugang zu Geld könnten in Diskussionen eine wichtige Rolle spielen. Auch Preise für Lebensmittel, Energie und alltägliche Dienstleistungen könnten die Haushalte belasten. In meiner Deutung bleibt die wirtschaftliche Erholung ein zentrales Thema, dessen Entwicklung von politischen und finanziellen Entscheidungen abhängen könnte."],
-   ["Strom, Infrastruktur und Alltag","Die Stromversorgung und die Qualität öffentlicher Dienstleistungen könnten weiterhin große Herausforderungen darstellen. Fragen rund um Energie, Wasser, Verkehr, Gesundheitsversorgung und Bildung könnten immer wieder diskutiert werden. Gleichzeitig könnten lokale Initiativen und neue Projekte versuchen, Lücken zu schließen. Die Hoffnung auf einen zuverlässigeren Alltag bleibt für viele Menschen entscheidend."],
-   ["Meine Gesamtdeutung für den Libanon","Ich sehe den Libanon 2027 als ein Land, das weiterhin zwischen Herausforderungen und Hoffnung steht. Politische und wirtschaftliche Entscheidungen könnten das Leben der Menschen stark beeinflussen. Es könnte Momente geben, in denen neue Möglichkeiten sichtbar werden, aber auch Zeiten, in denen Geduld gefragt ist. Ich wünsche dem Libanon und seinen Menschen vor allem Sicherheit, Stabilität und eine bessere Zukunft."]
-  ]},
-  {id:"syrien",icon:"🇸🇾",title:"Syrien 2027",lead:"Politische Zukunft, Wiederaufbau, Damaskus, Aleppo, Homs, Küste und Süden.",parts:[
-   ["Politische Entwicklung","Für Syrien nehme ich 2027 als ein Jahr wahr, in dem politische Fragen und die Zukunft staatlicher Institutionen weiter im Mittelpunkt stehen könnten. Entscheidungen über Verwaltung, politische Verantwortung und die Zusammenarbeit verschiedener Kräfte könnten das Land beschäftigen. Die Bevölkerung könnte nach mehr Klarheit, Stabilität und verlässlichen Perspektiven verlangen."],
-   ["Damaskus und wichtige Städte","Damaskus könnte als politisches Zentrum weiterhin eine besondere Rolle spielen. Auch Aleppo und Homs könnten durch Fragen des Wiederaufbaus, der Versorgung und der wirtschaftlichen Entwicklung Aufmerksamkeit erhalten. In den Städten könnten die Menschen vor allem auf Sicherheit, Arbeitsplätze, Wohnraum und funktionierende Dienstleistungen hoffen."],
-   ["Küste, Süden und regionale Unterschiede","Die verschiedenen Regionen Syriens könnten unterschiedliche Herausforderungen erleben. An der Küste, im Süden und in anderen Landesteilen könnten lokale Fragen und die Beziehungen zwischen Gemeinden und staatlichen Stellen wichtig bleiben. Meine Deutung richtet den Blick auf die schwierige Aufgabe, Vertrauen und Zusammenhalt zu stärken."],
-   ["Wiederaufbau und Wirtschaft","Der Wiederaufbau könnte weiterhin zu den wichtigsten Aufgaben gehören. Wohnungen, Straßen, Krankenhäuser, Schulen, Stromversorgung und Arbeitsplätze könnten große Investitionen und langfristige Planung benötigen. Auch internationale Unterstützung und wirtschaftliche Beziehungen könnten eine Rolle spielen. Eine schnelle Lösung aller Probleme erscheint in dieser persönlichen Einschätzung nicht sicher."],
-   ["Grenzen und Beziehungen zu Nachbarstaaten","Die Beziehungen zu Nachbarstaaten könnten für Syrien besonders wichtig bleiben. Grenzverkehr, Handel, Rückkehrbewegungen und Sicherheitsfragen könnten politische Gespräche beeinflussen. Eine stabile regionale Zusammenarbeit könnte Chancen für die Bevölkerung schaffen."],
-   ["Meine Gesamtdeutung für Syrien","Ich sehe 2027 als ein Jahr mit vielen offenen Fragen und dem Wunsch nach einem neuen Alltag. Die Zukunft Syriens hängt von zahlreichen politischen, wirtschaftlichen und gesellschaftlichen Faktoren ab. Meine Gedanken sind keine Gewissheit und keine Garantie. Ich wünsche den Menschen in Syrien vor allem Frieden, Sicherheit und die Möglichkeit, ihr Leben neu aufzubauen."]
-  ]},
-  {id:"irak",icon:"🇮🇶",title:"Irak 2027",lead:"Politik, Sicherheit, Bagdad, Grenzregionen, Wirtschaft und öffentliche Versorgung.",parts:[
-   ["Politik und Entscheidungen","Für den Irak könnten 2027 politische Entscheidungen und die Zusammenarbeit staatlicher Institutionen besonders wichtig werden. Diskussionen über Regierungsverantwortung, öffentliche Mittel und die Zukunft verschiedener Regionen könnten erneut Aufmerksamkeit erhalten. Die Bevölkerung könnte konkrete Verbesserungen bei Dienstleistungen und Lebensbedingungen erwarten."],
-   ["Bagdad und staatliche Institutionen","Bagdad könnte als politisches und administratives Zentrum im Mittelpunkt wichtiger Entwicklungen stehen. Die Arbeit staatlicher Einrichtungen, öffentliche Projekte und Fragen der Sicherheit könnten die Nachrichten prägen. Meine Deutung sieht ein Jahr, in dem offizielle Entscheidungen und politische Erklärungen genau beobachtet werden."],
-   ["Grenzregionen und Nachbarstaaten","Die Beziehungen zu den Nachbarstaaten könnten eine wichtige Rolle spielen. Grenzregionen und die Zusammenarbeit bei Sicherheit und Handel könnten in Gesprächen auftauchen. Auch die Beziehungen zu Iran, der Türkei und Syrien könnten für die regionale Entwicklung von Bedeutung sein. Konkrete Sicherheitsereignisse lassen sich daraus nicht zuverlässig ableiten."],
-   ["Anbar und weitere Regionen","In Anbar und anderen Regionen könnten Infrastruktur, wirtschaftliche Entwicklung und die Versorgung der Bevölkerung wichtige Themen bleiben. Straßen, Schulen, Gesundheitsversorgung und Arbeitsmöglichkeiten könnten stärker in den Mittelpunkt rücken. Die Menschen könnten sich mehr Stabilität und langfristige Perspektiven wünschen."],
-   ["Wasser, Energie und Wirtschaft","Wasserknappheit, Landwirtschaft, Energieversorgung und die Entwicklung der Ölwirtschaft könnten wichtige Herausforderungen bleiben. Entscheidungen über Investitionen und öffentliche Dienstleistungen könnten das tägliche Leben beeinflussen. Auch die Frage nach einer gerechteren Verteilung von Ressourcen könnte diskutiert werden."],
-   ["Meine Gesamtdeutung für den Irak","Ich sehe den Irak 2027 als ein Land, in dem politische Entscheidungen, regionale Beziehungen und wirtschaftliche Fragen eng miteinander verbunden bleiben. Es könnte Veränderungen und neue Gespräche geben, doch nicht jede Entwicklung wird sofort eine Lösung bringen. Meine Prognose ist eine persönliche Einschätzung und keine sichere Aussage über die Zukunft."]
-  ]},
-  {id:"kuwait",icon:"🇰🇼",title:"Kuwait 2027",lead:"Staatsangehörigkeit, Politik, Wahlen, Verwaltung und wirtschaftliche Entwicklung.",parts:[
-   ["Staatsangehörigkeit und Verwaltung","Für Kuwait könnte das Thema Staatsangehörigkeit 2027 weiterhin eine große gesellschaftliche Bedeutung haben. Verwaltungsentscheidungen, Überprüfungen und Forderungen nach Klarheit könnten viele Menschen beschäftigen. Betroffene könnten auf transparente Verfahren und nachvollziehbare Entscheidungen hoffen. Dieses Thema könnte auch politische Diskussionen auslösen."],
-   ["Politik und parlamentarische Entwicklung","Die politische Lage könnte von Debatten über staatliche Verantwortung, parlamentarische Prozesse und mögliche Veränderungen geprägt sein. Fragen zur Zusammenarbeit zwischen Regierung und politischen Vertretern könnten erneut in den Mittelpunkt rücken. Die Erwartungen an klare Entscheidungen und stabile Institutionen könnten hoch bleiben."],
-   ["Wirtschaft und Energie","Kuwaits wirtschaftliche Entwicklung könnte weiterhin eng mit Energie, Investitionen und staatlichen Projekten verbunden sein. Die Zukunft der Energieversorgung und die Entwicklung neuer Wirtschaftsbereiche könnten diskutiert werden. Auch die Frage, wie das Land seine Wirtschaft breiter aufstellen kann, könnte an Bedeutung gewinnen."],
-   ["Alltag, Wohnen und öffentliche Dienstleistungen","Wohnraum, Lebenshaltungskosten und die Qualität öffentlicher Dienstleistungen könnten wichtige Themen bleiben. Digitale Verwaltung und moderne Infrastruktur könnten weitere Aufmerksamkeit erhalten. Die Bevölkerung könnte Verbesserungen erwarten, die im Alltag spürbar werden."],
-   ["Meine Gesamtdeutung für Kuwait","Ich sehe Kuwait 2027 als ein Land, in dem politische und gesellschaftliche Fragen neben wirtschaftlichen Zukunftsthemen stehen. Entscheidungen in Verwaltungs- und Staatsangehörigkeitsfragen könnten besonders aufmerksam verfolgt werden. Wie sich diese Themen entwickeln, bleibt offen."]
-  ]},
-  {id:"natur",icon:"🌦️",title:"Natur, Klima und Umwelt",lead:"Erdbeben, Unwetter, Hitze, Überschwemmungen und Waldbrände als allgemeine Themen meiner Deutung.",parts:[
-   ["Erdbeben und geologische Aktivität","In meinen Gedanken erscheinen Naturereignisse 2027 als ein Thema, das international Aufmerksamkeit erhalten könnte. Erdbeben und geologische Veränderungen könnten in verschiedenen Regionen wieder in den Nachrichten sein. Solche Ereignisse sind jedoch nicht zuverlässig auf einen bestimmten Zeitpunkt oder Ort vorherzusagen. Diese Prognose ist keine wissenschaftliche Erdbebenvorhersage."],
-   ["Starke Regenfälle und Überschwemmungen","Starke Regenfälle und Überschwemmungen könnten in einigen Regionen Herausforderungen verursachen. Städte und Gemeinden könnten sich mit überlasteten Entwässerungssystemen, beschädigter Infrastruktur und schwierigen Verkehrsbedingungen beschäftigen. Vorsorge, Warnsysteme und schnelle Hilfe könnten besonders wichtig sein."],
-   ["Hitze und Waldbrände","Längere Hitzeperioden und Waldbrandgefahr könnten in verschiedenen Ländern ein Thema bleiben. Hohe Temperaturen könnten Menschen, Landwirtschaft und Natur belasten. Der Schutz gefährdeter Gebiete und die Vorbereitung auf extreme Wetterlagen könnten stärker in den Mittelpunkt rücken."],
-   ["Natur und Verantwortung","Meine Gesamtdeutung richtet den Blick nicht nur auf mögliche Naturereignisse, sondern auch auf die Verantwortung der Menschen. Gute Vorbereitung, verlässliche Informationen und gegenseitige Unterstützung können helfen, Risiken zu verringern. Die Natur folgt nicht unseren Erwartungen, und niemand kann jedes Ereignis sicher vorhersagen."]
-  ]},
-  {id:"cyber",icon:"🔐",title:"Cyberangriffe, Strom und Banken",lead:"Digitale Sicherheit, technische Störungen, Kommunikationsnetze und Finanzsysteme.",parts:[
-   ["Digitale Systeme und Cyberrisiken","Für 2027 sehe ich digitale Sicherheit als ein wichtiges internationales Thema. Unternehmen, Behörden und öffentliche Einrichtungen könnten sich stärker mit Cyberrisiken und dem Schutz sensibler Daten beschäftigen. Technische Störungen könnten Auswirkungen auf alltägliche Dienstleistungen haben. Die konkrete Ursache oder ein bestimmter Zeitpunkt lässt sich daraus nicht vorhersagen."],
-   ["Stromversorgung und Infrastruktur","Stromversorgung und technische Infrastruktur könnten in verschiedenen Ländern Aufmerksamkeit erhalten. Störungen könnten Diskussionen über die Zuverlässigkeit von Netzen, die Modernisierung von Anlagen und Notfallpläne auslösen. Besonders wichtig bleibt, dass öffentliche Einrichtungen und Versorger auf Ausfälle vorbereitet sind."],
-   ["Banken und Telekommunikation","Banken und Telekommunikationsunternehmen könnten sich mit digitalen Risiken, technischen Veränderungen und dem Schutz ihrer Kundendaten befassen. Auch die Abhängigkeit von digitalen Dienstleistungen könnte stärker diskutiert werden. Für Verbraucher bleiben sichere Zugänge und klare Informationen wichtig."],
-   ["Technologie und künstliche Intelligenz","Künstliche Intelligenz könnte in immer mehr Lebensbereichen eingesetzt werden. Gleichzeitig könnten Fragen zu Datenschutz, Arbeitsplätzen, Urheberrechten und der Verantwortung für automatisierte Entscheidungen entstehen. Ich sehe 2027 als ein Jahr, in dem die Gesellschaft stärker über Chancen und Grenzen dieser Technologie diskutieren könnte."]
-  ]},
-  {id:"politik",icon:"🏛️",title:"Politik, Sicherheit und internationale Krisen",lead:"Diplomatie, politische Spannungen, Botschaften, Grenzen und öffentliche Sicherheit.",parts:[
-   ["Politische Spannungen und Entscheidungen","Meine Deutung sieht mögliche politische Spannungen und kurzfristige Entscheidungen in verschiedenen Regionen. Regierungen könnten ihre Sicherheitsmaßnahmen überprüfen und diplomatische Kontakte intensivieren. Öffentliche Erklärungen und politische Treffen könnten kurzfristig verändert oder verschoben werden."],
-   ["Botschaften und internationale Beziehungen","Diplomatische Vertretungen könnten in angespannten Situationen ihre Sicherheitsvorkehrungen anpassen. Internationale Beziehungen könnten durch politische Erklärungen und Verhandlungen beeinflusst werden. Solche Entwicklungen sind nicht automatisch ein Zeichen für ein bestimmtes Ereignis, sondern können Teil normaler diplomatischer Vorsorge sein."],
-   ["Öffentliche Sicherheit","Sicherheitsfragen an öffentlichen Orten könnten 2027 in der öffentlichen Diskussion bleiben. Behörden und Veranstalter könnten Schutzmaßnahmen, Notfallplanung und Kommunikation überprüfen. Ich beschreibe hier ein allgemeines Thema meiner Wahrnehmung und keine konkrete Warnung vor einem bestimmten Ort oder Ereignis."],
-   ["Hoffnung auf Deeskalation","Neben Spannungen könnten auch Bemühungen um Verständigung und Entspannung entstehen. Gespräche, Vermittlung und internationale Zusammenarbeit könnten helfen, Konflikte einzudämmen. Ich hoffe, dass 2027 nicht nur von Krisen, sondern auch von konstruktiven Entscheidungen geprägt wird."]
-  ]},
-  {id:"reisen",icon:"✈️",title:"Flugverkehr, Reisen und internationale Mobilität",lead:"Flughäfen, Flugrouten, Reiseplanung und mögliche organisatorische Veränderungen.",parts:[
-   ["Internationale Flughäfen","In meiner Deutung könnten internationale Flughäfen 2027 durch technische, organisatorische oder politische Entwicklungen stärker in die Nachrichten geraten. Verspätungen, Änderungen im Flugplan und organisatorische Herausforderungen könnten Reisende beschäftigen. Solche Situationen können viele Ursachen haben und müssen nicht auf eine Krise hindeuten."],
-   ["Flugrouten und diplomatische Entwicklungen","Politische Veränderungen könnten in einzelnen Fällen Auswirkungen auf Flugrouten und Reiseplanung haben. Fluggesellschaften könnten Strecken anpassen oder Flüge aus organisatorischen Gründen verschieben. Reisende sollten sich deshalb auf offizielle Informationen der Fluggesellschaften und Flughäfen verlassen."],
-   ["Reisen und persönliche Planung","Ich sehe Reisen als ein Thema, bei dem Flexibilität wichtig bleiben könnte. Wer 2027 unterwegs ist, sollte aktuelle Reisehinweise prüfen und ausreichend Zeit einplanen. Meine Prognose ist keine konkrete Reisewarnung und ersetzt keine offiziellen Informationen."]
-  ]},
-  {id:"gesellschaft",icon:"👥",title:"Gesellschaft, Proteste und Alltag",lead:"Lebenshaltungskosten, Arbeit, Bildung, öffentliche Debatten und gesellschaftliche Veränderungen.",parts:[
-   ["Lebenshaltungskosten und soziale Fragen","Die Kosten des täglichen Lebens könnten in vielen Ländern weiterhin ein zentrales Thema sein. Wohnen, Lebensmittel, Energie und Gesundheit könnten politische Debatten beeinflussen. Menschen könnten stärker nach konkreten Verbesserungen und sozialer Sicherheit verlangen."],
-   ["Proteste und öffentliche Diskussionen","In einigen Ländern könnten öffentliche Demonstrationen und gesellschaftliche Bewegungen Aufmerksamkeit erhalten. Themen wie politische Verantwortung, wirtschaftliche Chancen und soziale Gerechtigkeit könnten Menschen mobilisieren. Wie sich solche Diskussionen entwickeln, hängt von den jeweiligen Umständen ab."],
-   ["Junge Menschen und Zukunft","Junge Menschen könnten ihre Erwartungen an Bildung, Arbeitsplätze und politische Beteiligung deutlicher äußern. Digitale Plattformen könnten dabei eine wichtige Rolle spielen. Ich sehe darin auch eine Möglichkeit für neue Ideen und gesellschaftliche Veränderungen."]
-  ]},
-  {id:"prominente",icon:"🎤",title:"Prominente, Musik und Unterhaltung",lead:"Eine unterhaltsame Deutung zu bekannten Persönlichkeiten, Beziehungen und kreativen Projekten.",parts:[
-   ["Bekannte Persönlichkeiten","In dieser unterhaltsamen Deutung könnten bekannte Persönlichkeiten 2027 mit neuen Projekten und persönlichen Veränderungen Aufmerksamkeit erhalten. Manche Namen könnten durch neue Veröffentlichungen, öffentliche Auftritte oder überraschende Kooperationen wieder stärker in den Mittelpunkt rücken."],
-   ["Liebe und Beziehungen in der Promiwelt","Auch Beziehungen und persönliche Geschichten bekannter Menschen könnten öffentlich diskutiert werden. Neue Partnerschaften, Trennungen oder Veränderungen im Privatleben könnten Schlagzeilen machen. Diese Gedanken sind eine Unterhaltungsvorhersage und keine Behauptung über das Privatleben einer bestimmten Person."],
-   ["Musik, Film und Medien","Musik, Film und digitale Medien könnten durch neue Technologien und internationale Zusammenarbeit Veränderungen erleben. Künstliche Intelligenz, kreative Rechte und neue Veröffentlichungsformen könnten die Branche beschäftigen. Künstlerinnen und Künstler könnten neue Wege suchen, ihr Publikum zu erreichen."]
-  ]},
-  {id:"menschheit",icon:"🔮",title:"Die Zukunft der Menschheit",lead:"Ein abschließender Blick auf Wandel, Verantwortung, Hoffnung und die kommenden Jahre.",parts:[
-   ["Eine Welt im Wandel","Wenn ich auf 2027 blicke, sehe ich ein Jahr, in dem viele Menschen über die Zukunft nachdenken könnten. Politische, wirtschaftliche und technologische Veränderungen könnten den Alltag beeinflussen. Manche Entwicklungen könnten zunächst beunruhigend wirken, gleichzeitig könnten neue Möglichkeiten entstehen."],
-   ["Verantwortung und Zusammenhalt","Die Zukunft wird nicht nur durch große politische Entscheidungen geprägt, sondern auch durch das Verhalten einzelner Menschen. Zusammenhalt, Mitgefühl, Verantwortung und gegenseitige Hilfe bleiben wichtige Werte. In schwierigen Zeiten können kleine positive Schritte viel bedeuten."],
-   ["Meine abschließenden Gedanken","Ich teile diese Prognosen nicht, um Angst zu verbreiten. Ich teile meine Gedanken, Eindrücke und meine persönliche Wahrnehmung. Niemand kennt die Zukunft mit absoluter Sicherheit. Nicht jede Vorhersage muss eintreffen. Was kommen wird, liegt letztlich im Schicksal und in Gottes Hand. Bewahre Ruhe, prüfe Informationen und bilde dir immer deine eigene Meinung."]
-  ]}
- ]
+tagline:"DIE ZUKUNFT LIEGT HINTER DEM HORIZONT",
+welcomeTitle:"Manches liegt noch hinter dem Horizont.",
+welcomeText:"Willkommen bei ELIAS SPIRIT. Gib dein Geburtsdatum ein, um die Prognoseseite zu betreten.",
+birthLabel:"Dein Geburtsdatum",
+ageNotice:"Diese Seite ist für Personen ab 18 Jahren bestimmt.",
+verifyBtn:"Geburtsdatum bestätigen",
+checkingTitle:"Dein Alter wird überprüft …",
+checkingText:"Einen kleinen Augenblick bitte.",
+checkingStatus:"Prüfung läuft …",
+waitingTitle:"Ein Blick hinter den Horizont",
+waitingMessage:"ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen. Bleib noch einen kleinen Augenblick – deine Prognose wird gleich freigeschaltet!",
+zodiacTitle:"Dein Sternzeichen",
+zodiacNote:"ELIAS SPIRIT wird seinen ausführlichen Ausblick für alle Sternzeichen veröffentlichen.",
+waitFreedom:"Du entscheidest selbst, ob du warten möchtest. Niemand ist verpflichtet zu bleiben.",
+forecastTitle:"Prognosen 2027",
+forecastIntro:"Persönliche intuitive Gedanken und Vorhersagen von ELIAS SPIRIT.",
+fateText:"Die Zukunft ist nicht garantiert. Am Ende liegt alles in Gottes Hand und im Schicksal.",
+footerText:"Persönliche intuitive Prognosen – keine Garantie für zukünftige Ereignisse.",
+error:"Bitte gib ein gültiges Geburtsdatum ein. Du musst mindestens 18 Jahre alt sein.",
+tooYoung:"Diese Seite ist für Personen ab 18 Jahren bestimmt.",
+messages:[
+"ELIAS SPIRIT gibt dir gleich die Möglichkeit, seine persönlichen Prognosen und Vorhersagen anzusehen.",
+"Bitte entschuldige, dass du einen kleinen Augenblick warten musst. Elias hat diesen Ablauf für seine Prognoseseite so festgelegt.",
+"Du entscheidest selbst, ob du die 30 Sekunden warten möchtest. Niemand ist verpflichtet zu bleiben.",
+"Nutze die kurze Zeit, um dein Sternzeichen und seinen kleinen Ausblick auf 2027 anzusehen.",
+"Vielleicht entdeckst du gleich eine Prognose, die dich besonders interessiert.",
+"Elias möchte seine Gedanken und intuitiven Vorhersagen mit dir teilen. Denk daran: Die Zukunft liegt letztlich in Gottes Hand.",
+"Danke für deine Geduld! Deine Möglichkeit, die Prognosen anzusehen, wird gleich freigeschaltet."
+],
+blessing:"Ich wünsche dir von Herzen ein langes Leben voller Gesundheit, Freude und schöner Tage."
 },
 ar:{
- ageTitle:"أهلاً وسهلاً في ELIAS SPIRIT",
- ageDescription:"هالموقع مخصّص للأشخاص اللي عمرن 18 سنة وفوق. لو سمحت حط تاريخ ميلادك لتكمّل.",
- privacyText:"تاريخ ميلادك ما رح ينحفظ.",
- ageConfirm:"تأكيد ومتابعة",
- ageInvalid:"لو سمحت حط تاريخ ميلاد صحيح.",
- ageYoung:"الدخول متاح بس للي عمرن 18 سنة وفوق.",
- waitTitle:"لحظة حلوة إلك",
- waitDescription:"أهلاً فيك! قبل ما تكتشف التوقّعات، بدنا نشاركك كم فكرة صغيرة.",
- followLabel:"فِيك تتابع إلياس هون:",
- enterWait:"ناطرين شوي …",
- enterReady:"اكتشف التوقّعات هلّق",
- brandSub:"أفكار · حدس · المستقبل",
- heroKicker:"نظرة على سنة 2027",
- heroTitle:"توقّعات سنة 2027",
- heroIntro:"أفكار وانطباعات وقراءات شخصية للمستقبل من ELIAS SPIRIT. اكتشف التوقّعات عن العالم ومختلف البلدان.",
- disclaimerTitle:"ملاحظة مهمّة قبل القراءة",
- disclaimerText:"كل التوقّعات الموجودة بهالموقع هي أفكار وقراءات شخصية مبنية على حدس إلياس وبصيرته. مش حقائق مؤكّدة، وما في ضمانة إنو الأحداث رح تصير متل ما انذكرت. ممكن التوقّع يتحقّق، يتحقّق جزئياً، أو يصير شي مختلف تماماً. بالنهاية كل شي بالمكتوب وبإيد الله. إلياس مش قصده يخوّف حدا، هو بس عم يشارك أفكاره وانطباعاته وتوقّعاته. إقرأ بهدوء وكون رأيك الخاص.",
- lastTitle:"المستقبل مش بإيدنا لحالنا.",
- lastText:"إقرأ التوقّعات بهدوء ومن دون خوف. بالنهاية كل شي بالمكتوب وبإيد الله.",
- socialHeading:"تابع ELIAS SPIRIT",
- footerText:"أوقات الإلهام ما بيجي فوراً.",
- waitMessages:[
-  "تذكّر إنو هيدي توقّعات، مش حقائق أكيدة.",
-  "ELIAS SPIRIT رح يخلّيك تكتشف أفكاره وتوقّعاته بعد شوي.",
-  "إلياس مش بدّه يخوّفك. هو بس عم يشاركك شو عم يفكّر وشو حاسس.",
-  "إقرأ كل شي على مهلك وكون رأيك الخاص.",
-  "مهما صار بالمستقبل، بالنهاية كل شي بالمكتوب وبإيد الله.",
-  "مش ضروري كل توقّع يتحقّق. المستقبل ممكن ياخد طريق تاني.",
-  "شكراً لزيارتك ELIAS SPIRIT. نورت الموقع."
- ],
- sections:[
-  {id:"allgemein",icon:"🌍",title:"توقّعات عامة عن العالم 2027",lead:"نظرة على التطوّرات الدولية والتغييرات السياسية والمواضيع اللي ممكن تشغل العالم.",parts:[
-   ["الوضع الدولي","بحسب أفكاري، سنة 2027 ممكن تكون سنة فيها تغييرات بالعلاقات بين الدول وقرارات سياسية مهمّة. المفاوضات بين الدول الكبيرة ممكن تتأخّر أوقات، وبأوقات تانية ممكن نشوف اتصالات جديدة وتفاهمات غير متوقّعة. العلاقات بين أميركا والصين وروسيا والدول الأوروبية رح تضل تحت الأضواء. بعض الحكومات ممكن تعيد حساباتها ومواقفها حسب التطوّرات."],
-   ["أوروبا والتغييرات السياسية","أوروبا ممكن تشهد نقاشات سياسية واجتماعية مهمّة. الاقتصاد والطاقة والهجرة والأمن وفرص العمل ممكن يكونوا من المواضيع اللي بتشغل الناس. ببعض البلدان ممكن تتغيّر التحالفات أو تطلع قرارات حكومية تعمل نقاش واسع. الناس ممكن تطالب باستقرار أكبر وبحلول واضحة للمشاكل اليومية."],
-   ["أميركا والصين والقوى العالمية","العلاقة بين القوى الاقتصادية الكبيرة ممكن تضلّ حسّاسة. التجارة والتكنولوجيا والنفوذ الدولي والمصالح الأمنية ممكن يكونوا من أهم الملفات. القرارات اللي بتطلع من واشنطن أو بكين ممكن يكون إلها تأثير على الأسواق وعلى علاقات دول كتيرة. وبنفس الوقت، ممكن نشوف منافسة وتعاون بين الدول حسب كل ملف."],
-   ["روسيا وأوكرانيا ومحاولات السلام","الحرب وتداعياتها السياسية ممكن تضلّ محط اهتمام دولي. بحسب قراءتي، المفاوضات والاتصالات الدبلوماسية ومحاولات الوصول لحل سياسي رح تضل من المواضيع المهمة. ممكن تمرّ فترات يطلع فيها أمل بالحوار، وفترات تانية ترجع فيها الأمور تصير أصعب. ما فيني أكّد إذا أو إمتى رح يصير اتفاق نهائي."],
-   ["الشرق الأوسط والاهتمام الدولي","الشرق الأوسط ممكن يضلّ بمنطقة اهتمام العالم خلال 2027. القرارات السياسية والعلاقات الإقليمية وملفات الحدود ومحاولات الاستقرار ممكن تأثّر على المنطقة. ممكن نشوف مبادرات واتصالات دبلوماسية جديدة، بس الوضع بيضل مرتبط بعوامل كتيرة وما في نتيجة مضمونة."],
-   ["الاقتصاد والمال والأسواق","الاقتصاد والأسعار والتضخّم والطاقة ممكن يضلّوا من أكبر هموم الناس. الذهب والدولار والأسواق المالية ممكن يشهدوا تقلّبات. المصارف والمؤسسات المالية ممكن تواجه قرارات وتحدّيات جديدة. هيدي قراءة شخصية، مش نصيحة استثمارية ولا تأكيد عن أسعار أو أرباح."],
-   ["الطاقة والنفط وطرق التجارة","ملف النفط والغاز وإمدادات الطاقة وطرق التجارة البحرية ممكن ياخد اهتمام كبير. أي تغيّر بسلاسل التوريد أو بالقرارات الدولية ممكن ينعكس على الأسعار والتجارة. الممرّات البحرية المهمة وحركة الشحن ممكن يضلّوا جزء من النقاش الاقتصادي والسياسي."],
-   ["نظرتي العامة للعالم","بشكل عام، بحس إنو سنة 2027 ممكن تجمع بين التغيير وعدم الاستقرار وبين فرص جديدة. مش كل شي رح يصير متل ما الناس متوقّعة. في أمور ممكن تهدأ، وأمور تانية ممكن تفتح أسئلة جديدة. قصدي من هالتوقّعات إنّها تخلّي القارئ يفكّر، مش إنّها تزرع الخوف. المستقبل مش مضمون، وكل شي بالنهاية بإيد الله."]
-  ]},
-  {id:"libanon",icon:"🇱🇧",title:"لبنان 2027",lead:"السياسة والمجتمع والاقتصاد وبيروت والجنوب والبقاع ومستقبل البلد.",parts:[
-   ["السياسة وقرارات الدولة","بحسب إحساسي، لبنان قدّام سنة فيها نقاشات سياسية وقرارات مهمّة. مستقبل الدولة ومسؤولية القوى السياسية والتعاون بين المؤسسات ممكن يرجعوا بقوة على الواجهة. ممكن تصير حوارات صعبة، وممكن تطلع قرارات تعمل ردود فعل مختلفة بين الناس. اللبنانيين رح يضلّوا ناطرين حلول واضحة وثقة أكبر بالمؤسسات."],
-   ["بيروت والشارع اللبناني","بيروت ممكن ترجع تكون مركز أساسي للأخبار والنقاشات والتحرّكات الاجتماعية. مواضيع غلاء المعيشة والخدمات وفرص العمل والثقة بالدولة ممكن تأثّر على مزاج الناس. ممكن نشوف مطالبات بتغييرات وتحسينات، والناس رح تضلّها تطالب بحياة أكرم ومستقبل أوضح."],
-   ["الجنوب والحدود","الوضع بالجنوب ممكن يضلّ مرتبط بملف الأمن والاستقرار والتطوّرات بالمنطقة. موضوع الحدود والاتصالات السياسية ممكن ياخد اهتمام. بالنسبة للناس هونيك، الأهم هو الأمان والقدرة يعيشوا حياة طبيعية ويرجعوا على بيوتن. هيدي قراءة شخصية عن وضع حسّاس، مش تأكيد عن حدث معيّن."],
-   ["البقاع والشمال والمناطق","البقاع والشمال ومناطق تانية ممكن يضلّوا يواجهوا تحدّيات اقتصادية واجتماعية. الزراعة والبنية التحتية والخدمات وفرص العمل ممكن يكونوا من الملفات المهمة. الناس ممكن تطالب بمشاريع فعلية وتحسينات بتوصل لكل المناطق."],
-   ["المصارف والمال وغلاء المعيشة","الوضع المالي ممكن يضلّ من أكبر هموم اللبنانيين. المصارف والودائع والعملة والوصول للمصاري ممكن يرجعوا للنقاش. كمان أسعار الأكل والطاقة والخدمات ممكن تضلّ ضاغطة على العائلات. التعافي الاقتصادي رح يكون مرتبط بقرارات مالية وسياسية كتيرة، وما في حل مضمون أو سريع."],
-   ["الكهرباء والبنية التحتية","الكهرباء والمياه والنقل والصحة والتعليم ممكن يضلّوا من أهم تحدّيات الحياة اليومية. ممكن نشوف نقاشات ومشاريع لتحسين الخدمات، ومبادرات محلية تحاول تسدّ بعض الفراغ. الناس بدها خدمات ثابتة وحياة يومية أقل تعب."],
-   ["قراءتي العامة للبنان","بشوف لبنان بسنة 2027 بين التحدّيات والأمل. القرارات السياسية والاقتصادية ممكن يكون إلها تأثير كبير على حياة الناس. ممكن تمرّ لحظات تفتح باب لفرص جديدة، وممكن تمرّ فترات بدها صبر. بتمنّى للبنان وأهله الأمان والاستقرار ومستقبل أحسن."]
-  ]},
-  {id:"syrien",icon:"🇸🇾",title:"سوريا 2027",lead:"المستقبل السياسي وإعادة الإعمار ودمشق وحلب وحمص والساحل والجنوب.",parts:[
-   ["التطوّرات السياسية","بالنسبة لسوريا، بحس إنو سنة 2027 ممكن تحمل أسئلة سياسية كبيرة. مستقبل مؤسسات الدولة والقرارات الإدارية والتعاون بين القوى المختلفة ممكن يضلّوا من المواضيع الأساسية. الناس رح تكون بحاجة لوضوح واستقرار وفرص حقيقية لحياة أفضل."],
-   ["دمشق والمدن الأساسية","دمشق ممكن تضلّ مركز مهم للقرارات السياسية. وحلب وحمص كمان ممكن يكون عندن حضور بملفات إعادة الإعمار والخدمات والاقتصاد. الناس بالمدن رح يكون همّها الأمان والسكن وفرص العمل والكهرباء والخدمات الأساسية."],
-   ["الساحل والجنوب والمناطق المختلفة","كل منطقة بسوريا ممكن يكون عندها تحدّياتها الخاصة. بالساحل والجنوب ومناطق تانية، ممكن تضلّ ملفات الخدمات والعلاقات المحلية والاستقرار حاضرة. برأيي بناء الثقة والتفاهم بين الناس والمؤسسات رح يكون مهم كتير."],
-   ["إعادة الإعمار والاقتصاد","إعادة الإعمار ممكن تضلّ من أكبر الملفات. البيوت والطرقات والمستشفيات والمدارس والكهرباء وفرص العمل كلها بحاجة لوقت واستثمارات وخطط طويلة. العلاقات الاقتصادية والدعم الخارجي ممكن يكون إلهم دور، بس ما في شي بيضمن إنو كل المشاكل تنحل بسرعة."],
-   ["الحدود والعلاقات مع الجوار","العلاقات مع الدول المجاورة ممكن تضلّ أساسية لمستقبل سوريا. التجارة وحركة الحدود وعودة الناس والملفات الأمنية ممكن تكون مواضيع للمفاوضات. التعاون الإقليمي ممكن يفتح فرص لتحسين حياة الناس."],
-   ["قراءتي العامة لسوريا","بشوف سوريا قدّام سنة فيها أسئلة كتيرة ورغبة بحياة جديدة. المستقبل مرتبط بعوامل سياسية واقتصادية واجتماعية معقّدة. هيدي توقّعات شخصية مش حقائق مؤكّدة. بتمنّى لكل السوريين السلام والأمان وفرصة يبنوا حياتن من جديد."]
-  ]},
-  {id:"irak",icon:"🇮🇶",title:"العراق 2027",lead:"السياسة والأمن وبغداد والمناطق الحدودية والاقتصاد والخدمات العامة.",parts:[
-   ["السياسة والقرارات","العراق ممكن يشهد سنة فيها قرارات سياسية ونقاشات عن مسؤولية المؤسسات الحكومية. ملفات الإدارة والمال العام والخدمات ممكن ترجع بقوة. الناس رح تطالب بتحسينات ملموسة بحياتها اليومية وبخدمات تكون أوثق."],
-   ["بغداد والمؤسسات الرسمية","بغداد ممكن تضلّ مركز القرارات السياسية والإدارية. عمل المؤسسات والمشاريع العامة وملفات الاستقرار ممكن يكونوا من أبرز المواضيع. قرارات رسمية واجتماعات سياسية ممكن تنحط تحت المجهر."],
-   ["الحدود والعلاقات مع الدول المجاورة","العلاقة مع الدول المجاورة ممكن تلعب دور مهم. التنسيق الحدودي والتجارة والتعاون الأمني ممكن يكونوا مواضيع أساسية. العلاقات مع إيران وتركيا وسوريا ممكن تأثّر على الوضع الإقليمي وعلى ملفات كتيرة."],
-   ["الأنبار والمناطق التانية","الأنبار ومناطق تانية ممكن يضلّوا بحاجة لمشاريع وخدمات وفرص عمل. الطرق والمدارس والمستشفيات والبنية التحتية ممكن تكون من المطالب الأساسية. الناس بدها استقرار وفرص للمستقبل."],
-   ["المياه والطاقة والاقتصاد","المياه والزراعة والطاقة والنفط ممكن يضلّوا من أكبر التحدّيات. القرارات المتعلقة بالاستثمار والخدمات العامة ممكن تأثّر على حياة الناس. كمان توزيع الموارد بشكل عادل ممكن يكون موضوع للنقاش."],
-   ["قراءتي العامة للعراق","بحس إنو العراق بسنة 2027 رح يضلّ بين ملفات السياسة والعلاقات الإقليمية والاقتصاد. ممكن نشوف تغييرات واتصالات جديدة، بس مش كل مشكلة رح تلاقي حل بسرعة. هيدي قراءة شخصية مش تأكيد عن أحداث مستقبلية."]
-  ]},
-  {id:"kuwait",icon:"🇰🇼",title:"الكويت 2027",lead:"ملف الجنسية والسياسة والانتخابات والإدارة والتطوّر الاقتصادي.",parts:[
-   ["ملف الجنسية والإدارة","ملف الجنسية بالكويت ممكن يضلّ من المواضيع الحسّاسة والمهمة خلال 2027. القرارات الإدارية والمراجعات والمطالبات بتوضيح الملفات ممكن تشغل ناس كتير. الأشخاص المعنيين ممكن يكونوا ناطرين إجراءات واضحة وقرارات مفهومة وعادلة."],
-   ["السياسة والحياة البرلمانية","الوضع السياسي ممكن يشهد نقاشات عن مسؤولية الدولة والحياة البرلمانية والتعاون بين الحكومة والجهات السياسية. موضوع المشاركة السياسية والقرارات الحكومية ممكن يرجع للواجهة. الناس رح تراقب التطوّرات ونتائجها."],
-   ["الاقتصاد والطاقة","الاقتصاد الكويتي ممكن يضلّ مرتبط بملف الطاقة والاستثمارات والمشاريع الحكومية. مستقبل مصادر الطاقة وتوسيع مجالات الاقتصاد ممكن يكونوا من المواضيع المهمة. كمان تطوير قطاعات جديدة ممكن ياخد اهتمام أكبر."],
-   ["السكن والخدمات والحياة اليومية","السكن وغلاء المعيشة وجودة الخدمات العامة ممكن يضلّوا من المواضيع الأساسية. الإدارة الرقمية وتطوير البنية التحتية ممكن يساعدوا بتحسين الحياة اليومية. الناس رح تتطلّع لقرارات بتعمل فرق حقيقي."],
-   ["قراءتي العامة للكويت","بشوف الكويت بسنة 2027 قدّام ملفات سياسية واجتماعية واقتصادية. موضوع الجنسية والقرارات الإدارية ممكن ياخد اهتمام خاص، إلى جانب الاقتصاد والخدمات. كيف رح تتطوّر هالمواضيع بعده مش محسوم."]
-  ]},
-  {id:"natur",icon:"🌦️",title:"الطبيعة والمناخ والبيئة",lead:"الزلازل والطقس القاسي والفيضانات والحرائق كمواضيع عامة بالتوقّعات.",parts:[
-   ["الزلازل والنشاط الطبيعي","أفكاري لسنة 2027 بتتوجّه كمان للأحداث الطبيعية اللي ممكن تلفت انتباه العالم. الزلازل والتغيّرات الجيولوجية ممكن يرجعوا للأخبار بمناطق مختلفة. بس ما في طريقة موثوقة لتحديد زلزال معيّن بمكان ووقت محدّد من خلال هالنوع من التوقّعات. هيدي مش نشرة علمية ولا إنذار رسمي."],
-   ["الأمطار والفيضانات","الأمطار الغزيرة والفيضانات ممكن تعمل تحدّيات ببعض المناطق. شبكات تصريف المياه والطرقات والبنية التحتية ممكن تتعرّض لضغط كبير. أنظمة الإنذار والاستعداد والمساعدة السريعة رح يضلّوا مهمّين لحماية الناس."],
-   ["الحرارة والحرائق","موجات الحر وخطر الحرائق ممكن يضلّوا من المواضيع المهمة ببلدان مختلفة. الحرارة العالية ممكن تأثّر على الناس والزراعة والطبيعة. الوقاية وحماية المناطق المعرضة للخطر والاستعداد للطقس القاسي رح يكونوا ضروريين."],
-   ["الطبيعة ومسؤولية الإنسان","قراءتي مش بس عن الأحداث الطبيعية، كمان عن مسؤولية الإنسان والاستعداد. المعلومات الصحيحة والتخطيط والمساعدة بين الناس ممكن يخفّفوا المخاطر. الطبيعة ما بتمشي حسب توقّعاتنا، وما حدا بيقدر يعرف كل شي مسبقاً."]
-  ]},
-  {id:"cyber",icon:"🔐",title:"الاختراقات والكهرباء والمصارف",lead:"الأمن الرقمي والأعطال التقنية وشبكات الاتصال والأنظمة المالية.",parts:[
-   ["العالم الرقمي والأمن الإلكتروني","بحس إنو الأمن الرقمي ممكن يكون من أهم مواضيع 2027. الشركات والمؤسسات والدوائر الرسمية ممكن تزيد اهتمامها بحماية المعلومات والأنظمة. الأعطال التقنية ممكن تأثّر على خدمات الناس اليومية، ولهيك الحماية الرقمية رح تكون ضرورية."],
-   ["الكهرباء والبنية التحتية","الكهرباء والبنية التحتية ممكن يرجعوا للواجهة ببلدان مختلفة. أي عطل بالخدمات ممكن يفتح نقاش عن تحديث الشبكات وخطط الطوارئ. الاستعداد المسبق والتواصل الواضح مع الناس رح يكونوا مهمّين."],
-   ["المصارف والاتصالات","المصارف وشركات الاتصالات ممكن تواجه تحدّيات تقنية وأسئلة عن حماية بيانات الزبائن. اعتماد الناس الكبير على الخدمات الرقمية ممكن يخلي هالموضوع أكثر أهمية. حماية الحسابات والمعلومات الشخصية رح تضلّ مسؤولية أساسية."],
-   ["الذكاء الاصطناعي","الذكاء الاصطناعي ممكن يدخل أكتر بحياتنا اليومية والشغل والتعليم. وبنفس الوقت رح تزيد الأسئلة عن الخصوصية والوظائف وحقوق أصحاب الأعمال والمحتوى. بحس إنو سنة 2027 ممكن تكون سنة نقاش واسع عن حدود التكنولوجيا ومسؤوليتها."]
-  ]},
-  {id:"politik",icon:"🏛️",title:"السياسة والأمن والأزمات الدولية",lead:"الدبلوماسية والتوترات السياسية والسفارات والحدود والسلامة العامة.",parts:[
-   ["التوترات والقرارات السياسية","بحسب قراءتي، ممكن نشوف توترات سياسية وقرارات سريعة ببعض المناطق. الحكومات ممكن تراجع إجراءاتها الأمنية وتزيد الاتصالات الدبلوماسية. اجتماعات وزيارات رسمية ممكن تتأجّل أو تتغيّر حسب الظروف."],
-   ["السفارات والعلاقات الدولية","السفارات والبعثات الدبلوماسية ممكن تعدّل إجراءات الحماية بظروف التوتر. العلاقات بين الدول ممكن تتأثّر بالتصريحات والمفاوضات. هالشي مش بالضرورة يعني وقوع حدث معيّن، أوقات بيكون جزء من الاحتياط الدبلوماسي العادي."],
-   ["السلامة بالأماكن العامة","السلامة بالأماكن العامة ممكن تضلّ موضوع مهم بالنقاش العام. الجهات المعنية والمنظّمين ممكن يراجعوا إجراءات الحماية وخطط الطوارئ والتواصل. هيدي فكرة عامة ضمن توقّعاتي، مش تحذير من مكان محدّد أو حدث معيّن."],
-   ["الأمل بالتهدئة","رغم وجود توترات، ممكن كمان نشوف محاولات تفاهم وتهدئة. الحوار والوساطة والتعاون الدولي ممكن يساعدوا بتخفيف الخلافات. بتمنّى تكون سنة 2027 مش بس سنة أزمات، بل كمان سنة قرارات إيجابية."]
-  ]},
-  {id:"reisen",icon:"✈️",title:"الطيران والسفر والتنقّل",lead:"المطارات والرحلات وتغيير المسارات والتطوّرات الدولية.",parts:[
-   ["المطارات الدولية","بحسب إحساسي، المطارات الدولية ممكن تشهد تحدّيات تنظيمية أو تقنية خلال 2027. تأخير الرحلات وتغيير المواعيد ومشاكل التنسيق ممكن تشغل المسافرين. هالأمور ممكن يكون إلها أسباب مختلفة، ومش بالضرورة تكون مرتبطة بأزمة كبيرة."],
-   ["مسارات الطيران والتطوّرات السياسية","التغيّرات السياسية ممكن تأثّر أوقات على مسارات الطيران وخطط السفر. شركات الطيران ممكن تعدّل بعض الرحلات أو تغيّر مواعيدها لأسباب تنظيمية. المسافر لازم يعتمد على المعلومات الرسمية من شركة الطيران والمطار."],
-   ["السفر والتخطيط الشخصي","بحس إنو المرونة بالتخطيط للسفر رح تضلّ مهمة. اللي رح يسافر بسنة 2027 الأفضل يتابع الإرشادات الرسمية ويتأكد من تفاصيل رحلته. هيدي مش نشرة تحذيرات سفر، إنما قراءة عامة عن احتمالات."]
-  ]},
-  {id:"gesellschaft",icon:"👥",title:"المجتمع والاحتجاجات والحياة اليومية",lead:"غلاء المعيشة والشغل والتعليم والنقاشات والتغييرات الاجتماعية.",parts:[
-   ["غلاء المعيشة والمواضيع الاجتماعية","تكلفة الحياة ممكن تضلّ من أكبر هموم الناس ببلدان كتيرة. السكن والأكل والطاقة والصحة ممكن يكونوا من أهم الملفات بالنقاش السياسي. الناس ممكن تطالب بحلول ملموسة وأمان اجتماعي أكبر."],
-   ["الاحتجاجات والنقاشات العامة","ببعض البلدان ممكن نشوف تحرّكات ومطالبات اجتماعية تلفت الانتباه. مواضيع مثل المسؤولية السياسية والعدالة الاجتماعية وفرص العمل ممكن تجمع الناس حول مطالب مشتركة. كيف رح تتطوّر هالتحركات بيعتمد على ظروف كل بلد."],
-   ["الشباب والمستقبل","الشباب ممكن يعبّروا بشكل أوضح عن طموحاتن بالتعليم والشغل والمشاركة بالحياة العامة. المنصات الرقمية ممكن تلعب دور كبير بنقل الأفكار. وبشوف بهالشي فرصة لأفكار جديدة وتغييرات إيجابية."]
-  ]},
-  {id:"prominente",icon:"🎤",title:"المشاهير والفن والترفيه",lead:"قراءة ترفيهية عن الفنانين والعلاقات والمشاريع الإبداعية.",parts:[
-   ["المشاهير والأسماء المعروفة","بهالقراءة الترفيهية، ممكن نشوف أسماء معروفة ترجع بقوة للأضواء خلال 2027 من خلال أعمال ومشاريع جديدة. بعض الفنانين ممكن يلفتوا الانتباه بإصدارات أو ظهورات أو تعاونات فنية."],
-   ["الحب والعلاقات بحياة المشاهير","العلاقات الشخصية للمشاهير ممكن تضلّ من المواضيع اللي بتشغل الإعلام. ممكن نسمع عن علاقات جديدة أو تغييرات بحياة بعض الأشخاص المعروفين. هيدي قراءة ترفيهية، ومش ادّعاء عن الحياة الخاصة لشخص معيّن."],
-   ["الموسيقى والسينما والإعلام","الموسيقى والسينما والإعلام الرقمي ممكن يتغيّروا مع استخدام التكنولوجيا والذكاء الاصطناعي. حقوق المحتوى والأصوات والصور وطرق نشر الأعمال ممكن تكون من المواضيع المهمة. الفنانين ممكن يلاقوا طرق جديدة للتواصل مع جمهورهم."]
-  ]},
-  {id:"menschheit",icon:"🔮",title:"مستقبل البشرية",lead:"نظرة أخيرة على التغيير والمسؤولية والأمل والسنوات الجاية.",parts:[
-   ["عالم عم يتغيّر","لما بفكّر بسنة 2027، بحس إنو كتير ناس رح يرجعوا يفكّروا بمستقبل العالم. التغيّرات السياسية والاقتصادية والتكنولوجية ممكن تأثّر على حياتنا اليومية. في أمور ممكن تبين صعبة، وبنفس الوقت ممكن تفتح فرص جديدة."],
-   ["المسؤولية والتضامن","المستقبل مش بس قرارات دول وحكومات، كمان تصرّفات كل شخص فينا. التضامن والرحمة والمسؤولية ومساعدة بعضنا بيضلّوا قيم مهمّة. حتى بأصعب الأوقات، خطوة إيجابية صغيرة ممكن تعمل فرق."],
-   ["كلمتي الأخيرة","أنا مش عم شارك هالتوقّعات كرمال خوّف حدا. عم شارك أفكاري وانطباعاتي وحدسي. ما حدا بيعرف المستقبل بشكل أكيد، ومش ضروري كل توقّع يتحقّق. بالنهاية كل شي بالمكتوب وبإيد الله. خليك هادي، تأكّد من الأخبار، ودايماً كون رأيك الخاص."]
-  ]}
- ]
+tagline:"المستقبل بعده مخبّى ورا الأفق",
+welcomeTitle:"في أشياء بعدها مخبّاية ورا الأفق.",
+welcomeText:"أهلاً وسهلاً فيك بصفحة إلياس سبيريت. دخّل تاريخ ميلادك لتفوت على صفحة التوقعات.",
+birthLabel:"تاريخ ميلادك",
+ageNotice:"هالصفحة مخصّصة للأشخاص اللي عمرهم 18 سنة وفوق.",
+verifyBtn:"تأكيد تاريخ الميلاد",
+checkingTitle:"عم نتأكد من عمرك …",
+checkingText:"ضلّ معنا لحظة صغيرة.",
+checkingStatus:"عم تتمّ المراجعة …",
+waitingTitle:"نظرة ورا الأفق",
+waitingMessage:"إلياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته. ضلّ معنا لحظات صغيرة، توقعاتك رح تصير متاحة قريباً!",
+zodiacTitle:"برجك",
+zodiacNote:"إلياس سبيريت رح ينشر قريباً توقعاته المفصّلة لكل الأبراج.",
+waitFreedom:"إنت حرّ إذا بدك تنطر. ما حدا مجبورك تضلّ.",
+forecastTitle:"توقعات 2027",
+forecastIntro:"أفكار وتوقعات حدسية شخصية من إلياس سبيريت.",
+fateText:"المستقبل مش مضمون. وبالآخر كل شي بإيد الله وبالمكتوب.",
+footerText:"توقعات حدسية شخصية، ومش ضمان لأحداث المستقبل.",
+error:"دخّل تاريخ ميلاد صحيح. لازم يكون عمرك 18 سنة على الأقل.",
+tooYoung:"هالصفحة مخصّصة للأشخاص اللي عمرهم 18 سنة وفوق.",
+messages:[
+"إلياس سبيريت رح يعطيك بعد شوي الفرصة لتشوف توقعاته وتنبؤاته الشخصية.",
+"منعتذر منك لأنك مضطر تنطر شوي. إلياس حاطط هالنظام بصفحة التوقعات.",
+"إنت حرّ إذا بدك تنطر الـ30 ثانية أو لا. ما حدا مجبورك تضلّ.",
+"بهالوقت فيك تتعرّف أكتر على برجك وتشوف لمحة عن توقعاته لسنة 2027.",
+"يمكن تلاقي بين التوقعات شي بيلفت انتباهك وبيهمّك.",
+"إلياس حابب يشاركك أفكاره وتوقعاته الحدسية. وتذكّر إنو كل شي بإيد الله.",
+"شكراً لصبرك! بعد لحظات رح تقدر تشوف توقعات إلياس."
+],
+blessing:"الله يطوّل بعمرك، ويعطيك الصحة وراحة البال، ويكون العمر كلّه فرح وخير يا رب."
 }
 };
 
-let language="de",timer=null,messageTimer=null;
-
-function t(){return data[language]}
 function setLanguage(lang){
  language=lang;
  document.documentElement.lang=lang==="ar"?"ar":"de";
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("deButton").classList.toggle("active",lang==="de");
- document.getElementById("arButton").classList.toggle("active",lang==="ar");
- const ids=["ageTitle","ageDescription","privacyText","ageConfirm",
- "waitTitle","waitDescription","followLabel","brandSub","heroKicker",
- "heroTitle","heroIntro","disclaimerTitle","disclaimerText",
- "lastTitle","lastText","socialHeading","footerText"];
- ids.forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t()[id]});
- const error=document.getElementById("ageError");
- if(error.textContent)error.textContent="";
- const enter=document.getElementById("enterButton");
- enter.textContent=enter.disabled?t().enterWait:t().enterReady;
- renderForecasts();
+ document.getElementById("deBtn").classList.toggle("active",lang==="de");
+ document.getElementById("arBtn").classList.toggle("active",lang==="ar");
+ const t=translations[lang];
+ const ids=["tagline","welcomeTitle","welcomeText","birthLabel","ageNotice",
+ "verifyBtn","checkingTitle","checkingText","checkingStatus","waitingTitle",
+ "waitingMessage","zodiacTitle","zodiacNote","waitFreedom","forecastTitle",
+ "forecastIntro","fateText","footerText"];
+ ids.forEach(id=>{
+  if(document.getElementById(id)) document.getElementById(id).textContent=t[id];
+ });
+ if(birthDate){
+  document.getElementById("zodiacOutlook").textContent=horoscope(zodiac(birthDate));
+ }
 }
-function checkAge(){
- const val=document.getElementById("birthDate").value;
- const error=document.getElementById("ageError");
- if(!val){error.textContent=t().ageInvalid;return}
- const birth=new Date(val+"T00:00:00"),now=new Date();
- if(Number.isNaN(birth.getTime())||birth>now){error.textContent=t().ageInvalid;return}
- let age=now.getFullYear()-birth.getFullYear();
- if(now.getMonth()<birth.getMonth()||
- (now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
- if(age<18){error.textContent=t().ageYoung;return}
- document.getElementById("ageGate").classList.add("hidden");
- startWait();
+
+function calculateAge(date){
+ const today=new Date();
+ let years=today.getFullYear()-date.getFullYear();
+ const m=today.getMonth()-date.getMonth();
+ if(m<0||(m===0&&today.getDate()<date.getDate()))years--;
+ return years;
 }
-function startWait(){
- const gate=document.getElementById("waitGate");
- gate.classList.remove("hidden");
- let seconds=30,index=0;
- const count=document.getElementById("countdown");
- const bar=document.getElementById("progressBar");
- const msg=document.getElementById("waitMessage");
- const enter=document.getElementById("enterButton");
- enter.disabled=true;enter.textContent=t().enterWait;
- msg.textContent=t().waitMessages[0];
- if(timer)clearInterval(timer);
- if(messageTimer)clearInterval(messageTimer);
- messageTimer=setInterval(()=>{
-  index=(index+1)%t().waitMessages.length;
-  msg.textContent=t().waitMessages[index];
- },4200);
- count.textContent=seconds;bar.style.width="0%";
- timer=setInterval(()=>{
-  seconds--;
-  count.textContent=seconds;
-  bar.style.width=((30-seconds)/30*100)+"%";
-  if(seconds<=0){
-   clearInterval(timer);clearInterval(messageTimer);
-   enter.disabled=false;enter.textContent=t().enterReady;
-   msg.textContent=t().waitMessages[(index+1)%t().waitMessages.length];
+
+function verifyAge(){
+ const val=document.getElementById("birth").value;
+ const error=document.getElementById("ageError");
+ if(!val){error.textContent=translations[language].error;return;}
+ const date=new Date(val+"T12:00:00");
+ if(Number.isNaN(date.getTime())||date>new Date()){
+  error.textContent=translations[language].error;return;
+ }
+ age=calculateAge(date);
+ if(age<18){error.textContent=translations[language].tooYoung;return;}
+ birthDate=date;
+ error.textContent="";
+ document.getElementById("ageScreen").classList.add("hidden");
+ document.getElementById("checkingScreen").classList.remove("hidden");
+ let elapsed=0;
+ checkInterval=setInterval(()=>{
+  elapsed+=100;
+  document.getElementById("checkProgress").style.width=(elapsed/4000*100)+"%";
+  if(elapsed>=4000){
+   clearInterval(checkInterval);
+   showWaiting();
+  }
+ },100);
+}
+
+function zodiac(d){
+ const day=d.getDate(),month=d.getMonth()+1;
+ if((month===3&&day>=21)||(month===4&&day<=19))return "Widder";
+ if((month===4&&day>=20)||(month===5&&day<=20))return "Stier";
+ if((month===5&&day>=21)||(month===6&&day<=20))return "Zwillinge";
+ if((month===6&&day>=21)||(month===7&&day<=22))return "Krebs";
+ if((month===7&&day>=23)||(month===8&&day<=22))return "Löwe";
+ if((month===8&&day>=23)||(month===9&&day<=22))return "Jungfrau";
+ if((month===9&&day>=23)||(month===10&&day<=22))return "Waage";
+ if((month===10&&day>=23)||(month===11&&day<=21))return "Skorpion";
+ if((month===11&&day>=22)||(month===12&&day<=21))return "Schütze";
+ if((month===12&&day>=22)||(month===1&&day<=19))return "Steinbock";
+ if((month===1&&day>=20)||(month===2&&day<=18))return "Wassermann";
+ return "Fische";
+}
+
+const arabicSigns={
+"Widder":"الحمل","Stier":"الثور","Zwillinge":"الجوزاء","Krebs":"السرطان",
+"Löwe":"الأسد","Jungfrau":"العذراء","Waage":"الميزان","Skorpion":"العقرب",
+"Schütze":"القوس","Steinbock":"الجدي","Wassermann":"الدلو","Fische":"الحوت"
+};
+
+function horoscope(sign){
+ const ar=language==="ar";
+ const forecasts={
+ "Widder":["2027 lädt dich ein, mutiger zu planen und deine Energie auf neue Ziele zu richten.","سنة 2027 بتدعوك تخطّط بشجاعة وتركّز طاقتك على أهداف جديدة."],
+ "Stier":["Ein Jahr, in dem Geduld, Stabilität und überlegte Entscheidungen wichtig werden.","سنة بتكون فيها الحكمة والصبر والاستقرار مهمّين بقراراتك."],
+ "Zwillinge":["Neue Gespräche und Ideen können dir 2027 neue Perspektiven eröffnen.","حوارات وأفكار جديدة ممكن تفتح قدّامك آفاق مختلفة بسنة 2027."],
+ "Krebs":["Achte auf dein Wohlbefinden und schenke den Menschen Zeit, die dir guttun.","اهتم براحتك وقرّب من الناس اللي بيعطوك محبة وراحة بال."],
+ "Löwe":["Nutze deine Kreativität und bleib offen für neue Möglichkeiten.","استعمل إبداعك وخليك منفتح على فرص وتجارب جديدة."],
+ "Jungfrau":["Ordnung und klare Prioritäten können dir helfen, deine Pläne voranzubringen.","التنظيم وترتيب الأولويات ممكن يساعدوك تتقدّم بخطواتك."],
+ "Waage":["2027 erinnert dich daran, auf Ausgleich und ehrliche Beziehungen zu achten.","سنة 2027 بتذكّرك بأهمية التوازن والعلاقات الصادقة."],
+ "Skorpion":["Veränderungen können eine Gelegenheit sein, alte Kapitel bewusst abzuschließen.","التغييرات ممكن تكون فرصة تسكّر صفحات قديمة وتبلّش من جديد."],
+ "Schütze":["Neugier und Lernen können dich zu neuen Erfahrungen führen.","فضولك وحبّك للتعلّم ممكن يفتحولك باب تجارب جديدة."],
+ "Steinbock":["Mit Ausdauer und realistischen Schritten kannst du deinen Vorhaben näherkommen.","بالمثابرة والخطوات المدروسة فيك تقرّب من أهدافك."],
+ "Wassermann":["Neue Ideen und Kontakte können deinen Blick auf die Zukunft erweitern.","أفكار وعلاقات جديدة ممكن توسّع نظرتك للمستقبل."],
+ "Fische":["Höre auf deine innere Stimme und achte zugleich auf klare Grenzen.","اسمع لحدسك، وبنفس الوقت حافظ على حدود واضحة بحياتك."]
+ };
+ return forecasts[sign][ar?1:0];
+}
+
+function showWaiting(){
+ document.getElementById("checkingScreen").classList.add("hidden");
+ document.getElementById("waitingScreen").classList.remove("hidden");
+ const sign=zodiac(birthDate);
+ document.getElementById("zodiacName").textContent=
+  language==="ar"?arabicSigns[sign]:sign;
+ document.getElementById("zodiacOutlook").textContent=horoscope(sign);
+ const t=translations[language];
+ let msg=0,remaining=30;
+ document.getElementById("waitRotating").textContent=t.messages[0];
+ waitInterval=setInterval(()=>{
+  remaining--;
+  document.getElementById("timer").textContent=remaining;
+  document.getElementById("waitProgress").style.width=((30-remaining)/30*100)+"%";
+  if(remaining%4===0){
+   msg=(msg+1)%t.messages.length;
+   document.getElementById("waitRotating").textContent=t.messages[msg];
+  }
+  if(remaining<=0){
+   clearInterval(waitInterval);
+   document.getElementById("waitingScreen").classList.add("hidden");
+   document.getElementById("forecastScreen").classList.remove("hidden");
+   window.scrollTo({top:0,behavior:"smooth"});
   }
  },1000);
 }
-function enterSite(){
- if(document.getElementById("enterButton").disabled)return;
- document.getElementById("waitGate").classList.add("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
+
+function showChapter(id){
+ document.querySelectorAll("#forecastScreen .chapter").forEach(el=>el.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
 }
-function renderForecasts(){
- const nav=document.getElementById("navigation");
- const content=document.getElementById("forecastContent");
- nav.replaceChildren();content.replaceChildren();
- t().sections.forEach((section,i)=>{
-  const link=document.createElement("a");
-  link.href="#"+section.id;link.textContent=section.icon+" "+section.title;
-  nav.appendChild(link);
-  const article=document.createElement("section");
-  article.className="category";article.id=section.id;
-  const heading=document.createElement("h2");
-  heading.textContent=section.icon+" "+section.title;
-  const lead=document.createElement("p");
-  lead.className="lead";lead.textContent=section.lead;
-  const label=document.createElement("span");
-  label.className="label";label.textContent="2027 · ELIAS SPIRIT";
-  article.append(heading,lead,label);
-  section.parts.forEach(part=>{
-   const block=document.createElement("div");
-   block.className="subtopic";
-   const h=document.createElement("h3");h.textContent=part[0];
-   const p=document.createElement("p");p.textContent=part[1];
-   p.className="prose";
-   block.append(h,p);article.appendChild(block);
-  });
-  content.appendChild(article);
- });
-}
-document.getElementById("year").textContent=new Date().getFullYear();
-setLanguage("de");
 </script>
 </body>
 </html>
